@@ -3,14 +3,14 @@ import { Icon } from "../components/ui.jsx";
 import { routineView } from "../data/routine.js";
 
 /** Today's routine: the part of the day it is now is open and marked "Now"; the others fold. */
-export function RoutineCard({ routine, done, onTick, onWhy }) {
+export function RoutineCard({ routine, done, onTick, onWhy, title = "Your routine today" }) {
   const slots = routineView(routine, done);
   const [openIds, setOpenIds] = useState(() => slots.filter((s) => s.current).map((s) => s.id));
   if (!slots.length) return null;
   const toggle = (id) => setOpenIds((x) => (x.includes(id) ? x.filter((y) => y !== id) : [...x, id]));
   return (
     <section className="routine" aria-labelledby="routine-h">
-      <h2 id="routine-h">Your routine today</h2>
+      <h2 id="routine-h">{title}</h2>
       {slots.map((s) => {
         const on = openIds.includes(s.id);
         const status = s.all ? "Done" : s.past || s.current ? `${s.n} of ${s.total} done` : `${s.total} thing${s.total === 1 ? "" : "s"}`;

@@ -32,6 +32,12 @@ async def main():
     card = await pg.locator(".setup-card").inner_text()
     assert "Let's check your dry mouth risk" in card and "isn't a diagnosis" in card, card
     assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
+    assert await pg.locator(".basics-box").count() == 1, "Dry mouth basics come first, before the risk check"
+    order = await pg.evaluate("() => { const b = document.querySelector('.basics-box'), c = document.querySelector('.setup-card'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); }")
+    assert order, "basics sit above the setup card"
+    await pg.locator("nav.tabbar").get_by_text("Learn", exact=True).click(); await pg.wait_for_timeout(300)
+    assert "Your situation" not in await pg.locator("main").inner_text(), "no situations before any answers"
+    await pg.locator("nav.tabbar").get_by_text("Today", exact=True).click(); await pg.wait_for_timeout(300)
     await pg.locator(".setup-card .btn").click(); await pg.wait_for_timeout(400)
     # Dry mouth questions: age and gender first (not filled in on the welcome screens here)
     assert "Part 1 of" in await pg.locator(".sheet-count").inner_text()
@@ -104,7 +110,24 @@ async def main():
     await pg.evaluate("document.documentElement.setAttribute('data-theme','dark')"); await pg.wait_for_timeout(150)
     await pg.screenshot(path=S + "6b-today-dark.png", full_page=True)
     await pg.evaluate(f"document.documentElement.setAttribute('data-theme','{t0 or 'light'}')")
-    assert await pg.locator(".planfrom").count() == 0 and await pg.locator(".routine").count() == 0
+    # Dry mouth basics: on Today once setup is done, the same for everyone; the person picks what to try
+    assert await pg.locator(".basics-box").count() == 1, "basics show on Today after setup"
+    await pg.locator(".basics-box").click(); await pg.wait_for_timeout(300)
+    await pg.screenshot(path=S + "1b-basics.png")
+    bs = await dlg.inner_text(); assert "same for everyone" in bs and "—" not in bs, bs
+    await dlg.get_by_role("button", name="Try this").nth(2).click(); await dlg.get_by_role("button", name="Try this").nth(4).click(); await pg.wait_for_timeout(150)
+    await pg.screenshot(path=S + "1c-basics-trying.png", full_page=True)
+    await dlg.get_by_role("button", name="See products in the Shop").nth(1).click(); await pg.wait_for_timeout(400)
+    assert "Saliva gels" in await pg.locator("main").inner_text(); await pg.screenshot(path=S + "1d-shop-gels.png")
+    await pg.locator("nav.tabbar").get_by_text("Today", exact=True).click(); await pg.wait_for_timeout(300)
+    assert "You're trying 2 of" in await pg.locator(".basics-box").inner_text()
+    await pg.locator(".basics-box").scroll_into_view_if_needed(); await pg.wait_for_timeout(150); await pg.screenshot(path=S + "1e-today-basics.png", full_page=True)
+    assert await pg.locator(".planfrom").count() == 0
+    await pg.locator("nav.tabbar").get_by_text("Learn", exact=True).click(); await pg.wait_for_timeout(300)
+    lt = await pg.locator("main").inner_text()
+    assert "Your situation" in lt and "Medicines" in lt and "Pregnancy" not in lt and "Sleep apnoea" not in lt, lt
+    await pg.locator("nav.tabbar").get_by_text("Today", exact=True).click(); await pg.wait_for_timeout(300)
+    assert "What I'm trying today" in await pg.locator(".routine").inner_text(), "before a plan, the ticks are the basics the person chose"
     assert await pg.locator(".today-tiles .tt").count() == 4
     assert await pg.locator(".today-top").count() == 1, "one box on top: show your answers to a professional"
     assert await pg.locator(".helpbar").count() == 1

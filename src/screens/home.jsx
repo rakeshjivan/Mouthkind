@@ -182,7 +182,12 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         </section>
       )}
 
-      {building ? <SetupCard setup={setup} onSetup={onSetup} clin={!!clin} who={who} /> : (<>
+      {building ? (<>
+        {/* New users get the basics straight away, then the risk check. */}
+        {clin?.basics}
+        <SetupCard setup={setup} onSetup={onSetup} clin={!!clin} who={who} />
+        {clin && routine.length > 0 && <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title="What I'm trying today" />}
+      </>) : (<>
         {clin ? (<>
           {/* One box on top for the step that matters now, then four boxes, then help. */}
           {clin.top}
@@ -206,8 +211,9 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
           <Icon name="chev" size={16} />
         </button>
         )}
+        {clin?.basics}
         {clin?.help}
-        <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} />
+        <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title={clin && !clin.plan ? "What I'm trying today" : undefined} />
       </>)}
     </div>
   );

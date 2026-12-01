@@ -17,6 +17,8 @@ import { scoreRisk } from "../data/risk.js";
 import { RiskFlow, dryModel } from "../screens/risk.jsx";
 import { profileAnswers } from "../data/person.js";
 import { about, theirs } from "../lib/voice.js";
+import { basicsRoutine } from "../data/basics.js";
+import { BasicsBox, BasicsSheet } from "../screens/basics.jsx";
 import { activeTreatment, inCancerCare } from "../data/journey.js";
 import { FrequencyPicker, LogReminder, PhFlow, Reminder, SipFlow } from "../screens/extras.jsx";
 import { Me } from "../screens/me.jsx";
@@ -207,7 +209,9 @@ export default function AppClin() {
   // What the patient sees: only the plan their professional signed.
   const signed = profile.clinPlan || null;
   const plan = useMemo(() => signed?.items || [], [signed]);
-  const routine = useMemo(() => (signed ? buildRoutine(plan, { noTeeth: model.noTeeth }) : []), [signed, plan, model.noTeeth]);
+  // Before a plan is signed, the ticks are the basics the person chose to try.
+  const trying = profile.trying || [];
+  const routine = useMemo(() => (signed ? buildRoutine(plan, { noTeeth: model.noTeeth }) : basicsRoutine(trying)), [signed, plan, model.noTeeth, trying]);
   const ticks = ticksToday(entries);
   const onTick = (id) => addEntry(tickEntry(entries, routine, id));
   const whyItem = whyId && plan.find((i) => i.id === whyId);
@@ -237,8 +241,9 @@ export default function AppClin() {
     <div className="app">
       <main className="main" id="main">
         {tab === "home" && <Home profile={profile} entries={view} prefs={prefs} phSkip={!!profile.phSkip} open={open} go={go} plan={plan} setup={setup} onSetup={continueSetup} onMe={() => go("me")}
-          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} /> }} />}
-        {tab === "shop" && <Shop forYou={[...new Set(plan.flatMap((it) => it.products || []))]} mineLabel="In your plan" />}
+          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} />,
+            basics: signed ? null : <BasicsBox trying={trying} who={who} onOpen={() => setSheet("basics")} /> }} />}
+        {tab === "shop" && <Shop key={focus || "s"} kind={focus} forYou={[...new Set(plan.flatMap((it) => it.products || []))]} mineLabel="In your plan" />}
         {tab === "learn" && <LearnPage key={focus || "l"} ctx={careCtx} focus={focus} profile={profile} setProfile={setProfile} onShop={() => go("shop")} clin={{ plan: signed }} />}
         {tab === "plan" && <PlanPage ctx={careCtx} plan={plan} profile={profile} setProfile={setProfile} open={open} setup={building ? setup : null} onSetup={continueSetup}
           onShop={() => go("shop")} onSend={send} clin={{ plan: signed, onOpen: () => setSheet("clinician") }} />}
@@ -281,6 +286,7 @@ export default function AppClin() {
       {(sheet === "setupq" || sheet === "refineq") && <SetupQuestions clin summary={fx && !fx.none && (
         <div className="setup-summary"><p><strong>{factorWords(fx)}.</strong> Each can affect saliva or make a dry mouth more likely. This is general information, not a result.</p>
           <button className="btn ghost" onClick={() => setSheet("riskresult")}>See what they are</button></div>)} q={q} m={model} left={qs.length} refining={sheet === "refineq"} profile={profile} setProfile={setProfile} onClose={close} onPlan={() => go("home")} />}
+      {sheet === "basics" && <BasicsSheet trying={trying} who={who} signed={!!signed} onChange={(t) => setProfile({ ...profile, trying: t })} onClose={close} onShop={(k) => go("shop", k)} />}
       {sheet === "journey" && <Journey general profile={profile} onClose={close} openTool={setSheet} onEdit={() => setSheet("situation")} />}
       {sheet === "jaw" && <JawTool plain entries={entries} onClose={close} onSave={addEntry} />}
       {sheet === "rtcard" && <RtCard profile={profile} onClose={close} />}

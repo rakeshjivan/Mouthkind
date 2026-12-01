@@ -36,6 +36,12 @@ export const SHOP_FLAVOURS = {
 };
 
 // The products shown on the Shop screen, in this order (ids from products.js).
+/** Kinds of product, for "See products in the Shop" from the dry mouth basics. */
+export const SHOP_KINDS = {
+  gel: { label: "Saliva gels", ids: ["gc-dmg"] },
+  creme: { label: "Calcium and phosphate tooth cremes", ids: ["gc-tm", "gc-tmp"] },
+  paste: { label: "Toothpastes", ids: ["oranurse", "neutrafluor", "neutrafluor-plus"] },
+};
 export const SHOP_PRODUCTS = ["gc-dmg", "gc-tmp", "gc-tm", "neutrafluor", "neutrafluor-plus", "oranurse", "sensodyne-brush", "colgate-slimsoft", "colgate-gentle"];
 // What each product has from Learn's "What to look for" lists, in the same words, so the
 // general information and the Shop line up without Learn naming a brand. Keep these to what

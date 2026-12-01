@@ -36,11 +36,14 @@ const CANCER_TILES = [
   { id: "thrush", label: "White patches", icon: "info" },
   { id: "rtlife", label: "Teeth after radiotherapy", icon: "tooth" },
 ];
+// Shown only when the person's own answers include that situation (nothing before setup,
+// no pregnancy or menopause for men). The topics themselves are the same for everyone.
+const anyOf = (c, pre) => [...(c?.f || [])].some((i) => pre.some((p) => i.startsWith(p)));
 const SITUATIONS = [
-  { id: "medicines", label: "Medicines" },
-  { id: "sleep", label: "Sleep apnoea or CPAP" },
-  { id: "pregnancy", label: "Pregnancy" },
-  { id: "menopause", label: "Menopause" },
+  { id: "medicines", label: "Medicines", mine: (c) => anyOf(c, ["meds.", "medTypes.", "medRep."]) },
+  { id: "sleep", label: "Sleep apnoea or CPAP", mine: (c) => anyOf(c, ["breathing."]) },
+  { id: "pregnancy", label: "Pregnancy", mine: (c) => anyOf(c, ["conditions.pregnant"]) },
+  { id: "menopause", label: "Menopause", mine: (c) => anyOf(c, ["conditions.menopause", "medTypes.hrt"]) },
 ];
 
 // How each section's list reads: things to do, things to avoid, or reasons to call.
@@ -100,6 +103,7 @@ export function Learn({ ctx, profile, setProfile, suggested = [], suggestedLabel
   const gi = t ? GUIDE.indexOf(t.id) : -1;
   const next = gi >= 0 && gi < GUIDE.length - 1 ? GUIDE[gi + 1] : null;
   const doneN = GUIDE.filter((id) => read.includes(id)).length;
+  const situ = SITUATIONS.filter((x) => x.mine(ctx));
   const sugg = suggested.map(byId).filter((x) => x && !GUIDE.includes(x.id));
   const Tile = ({ x }) => byId(x.id) && (
     <button type="button" className={`lt-tile${x.urgent ? " urgent" : ` tone-${topicTone(x.id)}`}`} onClick={() => openTopic(x.id)}>
@@ -136,8 +140,8 @@ export function Learn({ ctx, profile, setProfile, suggested = [], suggestedLabel
       <h2 className="list-h">What's bothering you?</h2>
       <div className="lt-grid">{TILES.map((x) => <Tile key={x.id} x={x} />)}</div>
 
-      <h2 className="list-h">Your situation</h2>
-      <div className="lt-chips">{SITUATIONS.map((x) => byId(x.id) && <button key={x.id} type="button" className={`chip lt-chip tone-${topicTone(x.id)}`} onClick={() => openTopic(x.id)}>{x.label}</button>)}</div>
+      {situ.length > 0 && <h2 className="list-h">Your situation</h2>}
+      {situ.length > 0 && <div className="lt-chips">{situ.map((x) => byId(x.id) && <button key={x.id} type="button" className={`chip lt-chip tone-${topicTone(x.id)}`} onClick={() => openTopic(x.id)}>{x.label}</button>)}</div>}
 
       {t && <TopicPage t={t} ctx={ctx} profile={profile} onClose={() => setOpenId(null)} onShop={onShop && (() => { setOpenId(null); onShop(); })}
         next={next} onNext={() => openTopic(next)} />}
