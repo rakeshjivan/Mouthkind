@@ -76,7 +76,8 @@ function SavedForDentist({ entry, onClose, onRedo, next, what }) {
       </>}>
       <div className="lite-saved"><span className="lite-saved-mark" aria-hidden="true"><Icon name="check" size={28} stroke={3} /></span>
         <h2 className="q">Saved</h2>
-        <p className="lede">Your answers from {fmtDate(entry.ts)} are saved on this phone. You can show them to a dentist, doctor, nurse or pharmacist, or send them from Today with "Send my results".</p></div>
+        <p className="lede">Saved on this phone, {fmtDate(entry.ts)}.</p></div>
+      {/* How to share them is said once, at the end of setup and on the hand-over page. */}
       {x && <DryFactors x={x} />}
       {entry?.kind === "teeth" && <TeethRec answers={entry.answers} />}
     </Sheet>
