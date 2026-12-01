@@ -7,7 +7,6 @@ import { Pick, TickRows } from "../components/kit.jsx";
 import { STAGES, TREATMENTS } from "../data/journey.js";
 import { infoFor } from "../data/optionInfo.js";
 import { GENDERS, ageFrom } from "../data/person.js";
-import { WorrySheet } from "./help.jsx";
 
 export const SITUATIONS = [
   { v: "cancer", label: "I'm having, or have had, cancer treatment" },
@@ -20,7 +19,6 @@ export const SITUATIONS = [
 export function Welcome({ profile, onDone }) {
   const [p, setP] = useState({ ...profile });
   const [step, setStep] = useState(0);
-  const [worry, setWorry] = useState(false);
   const set = (x) => setP({ ...p, ...x });
   const cancer = (p.situation || []).includes("cancer");
   const steps = ["who", "about", "why", ...(cancer ? ["tx", "dates", "team"] : [])];
@@ -121,11 +119,8 @@ export function Welcome({ profile, onDone }) {
         </>)}
 
         <div className="welcome-foot">
-          <button type="button" className="link-btn welcome-help" onClick={() => setWorry(true)}><Icon name="alert" size={16} /> Get help now</button>
           <button className="btn primary big" disabled={!canNext} onClick={next}>{last ? "Start" : "Next"}</button>
         </div>
-        {/* Urgent help is never behind the questions. */}
-        {worry && <WorrySheet profile={p} onClose={() => setWorry(false)} open={null} />}
       </div>
     </div>
   );
