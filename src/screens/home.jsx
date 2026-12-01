@@ -206,8 +206,8 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
           <Icon name="chev" size={16} />
         </button>
         )}
-        {clin?.help}
         {clin?.basics}
+        {clin?.help}
         <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title={clin && !clin.plan ? "What I'm trying today" : undefined} />
       </>)}
     </div>
