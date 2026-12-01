@@ -21,7 +21,8 @@ export function Welcome({ profile, onDone }) {
   const [step, setStep] = useState(0);
   const set = (x) => setP({ ...p, ...x });
   const cancer = (p.situation || []).includes("cancer");
-  const steps = ["who", "about", "why", ...(cancer ? ["tx", "dates", "team"] : [])];
+  // The treatment team's 24-hour number is asked once, in the Care team numbers step of setup.
+  const steps = ["who", "about", "why", ...(cancer ? ["tx", "dates"] : [])];
   const at = steps[step];
   const last = step === steps.length - 1;
   const finish = () => onDone({ ...p, onboarded: true });
@@ -108,16 +109,6 @@ export function Welcome({ profile, onDone }) {
           )}
         </>)}
 
-        {at === "team" && (<>
-          <h2 className="q">Your treatment team's number</h2>
-          <p className="lede tight">For the times you need to call quickly. Use the 24-hour number your team gave you.</p>
-          <label className="field"><span>Team or hospital</span>
-            <input value={p.team?.name || ""} onChange={(e) => set({ team: { ...p.team, name: e.target.value } })} placeholder="e.g. Sunshine Coast Cancer Care" /></label>
-          <label className="field"><span>24-hour phone number</span>
-            <input type="tel" inputMode="tel" value={p.team?.phone24 || ""} onChange={(e) => set({ team: { ...p.team, phone24: e.target.value } })} /></label>
-          <label className="field"><span>Your dentist's phone (optional)</span>
-            <input type="tel" inputMode="tel" value={p.dentist?.phone || ""} onChange={(e) => set({ dentist: { ...p.dentist, phone: e.target.value } })} /></label>
-        </>)}
 
         <div className="welcome-foot">
           <button className="btn primary big" disabled={!canNext} onClick={next}>{last ? "Start" : "Next"}</button>
