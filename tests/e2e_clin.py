@@ -30,7 +30,7 @@ async def main():
     await wl.get_by_role("button", name="My medicines are drying my mouth").click(); await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     await text("home setup"); await pg.screenshot(path=S + "1-home.png")
     card = await pg.locator(".setup-card").inner_text()
-    assert "Let's check your dry mouth risk" in card and "isn't a diagnosis" in card, card
+    assert "Let's look at what can affect your dry mouth" in card and "risk" not in card.lower().replace("isn't a diagnosis","") and "isn't a diagnosis" in card, card
     assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
     assert await pg.locator(".basics-box").count() == 1, "Dry mouth basics come first, before the risk check"
     order = await pg.evaluate("() => { const b = document.querySelector('.basics-box'), c = document.querySelector('.setup-card'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); }")

@@ -206,8 +206,8 @@ export function SetupCard({ setup, onSetup, slim, clin, who }) {
   );
   // Clinician edition: one plain invitation, not the list of steps.
   if (clin) return (
-    <section className="setup-card simple" aria-label="Check your dry mouth risk">
-      <h2>{setup.at ? `Let's finish checking ${who ? `${who}'s` : "your"} dry mouth risk` : `Let's check ${who ? `${who}'s` : "your"} dry mouth risk`}</h2>
+    <section className="setup-card simple" aria-label="What can affect your dry mouth">
+      <h2>{setup.at ? `Let's finish looking at what can affect ${who ? `${who}'s` : "your"} dry mouth` : `Let's look at what can affect ${who ? `${who}'s` : "your"} dry mouth`}</h2>
       <p className="setup-lede">{setup.at
         ? `Tap Continue to pick up where you left off. About ${setup.minsLeft} minute${setup.minsLeft === 1 ? "" : "s"} to go.`
         : "Tap Start when you're ready. It takes about 5 to 7 minutes."}</p>

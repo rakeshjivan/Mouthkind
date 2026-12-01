@@ -19,6 +19,7 @@ import { profileAnswers } from "../data/person.js";
 import { about, theirs } from "../lib/voice.js";
 import { basicsRoutine } from "../data/basics.js";
 import { BasicsBox, BasicsSheet } from "../screens/basics.jsx";
+import { ReportProblem } from "../screens/report.jsx";
 import { activeTreatment, inCancerCare } from "../data/journey.js";
 import { FrequencyPicker, LogReminder, PhFlow, Reminder, SipFlow } from "../screens/extras.jsx";
 import { Me } from "../screens/me.jsx";
@@ -58,7 +59,7 @@ const ABOUT = (
     <summary><h2 className="panel-title">About Mouthkind</h2><Icon name="chev" size={18} /></summary>
     <p><strong>What it's for.</strong> {PURPOSE}</p>
     <p><strong>How the questions work.</strong> Your answers stay on this phone until you show or send them. A dentist or another health professional uses them to choose your plan. The dry mouth assessment is five questions from the Summated Xerostomia Inventory, a validated measure of dry mouth symptoms (Thomson et al. 2011), added up by its fixed rules to a score from 5 to 15. Your first one is your baseline, and later ones are compared with it.</p>
-    <p><strong>Who made it.</strong> Dr Rakesh Jivan, a dentist. He is Scientific Affairs Manager at GC Australasia, which makes GC Tooth Mousse™, GC Tooth Mousse™ Plus, GC Dry Mouth Gel and GC Saliva-Check BUFFER. Products appear in your plan only when your professional chooses them.</p>
+    <p><strong>Who made it.</strong> Mouthkind is made by someone who works for GC Australasia, which makes GC Tooth Mousse™, GC Tooth Mousse™ Plus, GC Dry Mouth Gel and GC Saliva-Check BUFFER. Products appear in your plan only when your professional chooses them.</p>
     <p><strong>Where the information comes from.</strong> Guidelines and studies are listed under "Sources" on each topic.</p>
     <p><strong>Your privacy.</strong> Everything stays on this device. Nothing is sent anywhere unless you choose to share or back it up.</p>
   </details>
@@ -262,14 +263,14 @@ export default function AppClin() {
         ))}
       </nav>
 
-      {sheet === "risk" && <RiskFlow last={risk} model={{ ...dryModel(fromProfile), Result: (p) => <SavedForDentist {...p} who={who} what="Dry mouth risk questions" /> }} who={who} next={next} onClose={close} onSave={addEntry} />}
+      {sheet === "risk" && <RiskFlow last={risk} model={{ ...dryModel(fromProfile), Result: (p) => <SavedForDentist {...p} who={who} what="What can affect your dry mouth" /> }} who={who} next={next} onClose={close} onSave={addEntry} />}
       {sheet === "teeth" && <RiskFlow last={teeth} who={who} next={next} onClose={close}
         onSave={(e) => { addEntry(e); const d = denturesFrom(e.answers); if (d) setProfile({ ...profile, fu: { ...(profile.fu || {}), dentures: { v: d, ts: e.ts } } }); }}
         model={{ title: who ? `${who}'s teeth and gums` : "Your teeth and gums", draftKey: "teethDraft", questions: (a) => teethQuestions(a), info: (q, o) => infoFor(q.id, o.v),
           entry: (a, id) => ({ id: id || `t_${Date.now()}`, ts: Date.now(), kind: "teeth", answers: { ...a } }),
           Result: (p) => <SavedForDentist {...p} who={who} what="Teeth and gums" /> }} />}
       {sheet === "teethresult" && teeth && <SavedForDentist entry={teeth} who={who} what="Teeth and gums" onClose={close} onRedo={() => setSheet("teeth")} />}
-      {sheet === "riskresult" && risk && <SavedForDentist entry={risk} who={who} what="Dry mouth risk questions" onClose={close} onRedo={() => setSheet("risk")} />}
+      {sheet === "riskresult" && risk && <SavedForDentist entry={risk} who={who} what="What can affect your dry mouth" onClose={close} onRedo={() => setSheet("risk")} />}
       {sheet === "freq" && (
         <FrequencyPicker who={who} value={prefs.sipEvery} first={!!afterFreq} onClose={() => { setAfterFreq(null); close(); }}
           onPick={(d) => { setPrefs({ ...prefs, sipEvery: d }); setSheet(afterFreq); setAfterFreq(null); }} />
@@ -286,6 +287,7 @@ export default function AppClin() {
       {(sheet === "setupq" || sheet === "refineq") && <SetupQuestions clin summary={fx && !fx.none && (
         <div className="setup-summary"><p><strong>{factorWords(fx)}.</strong> Each can affect saliva or make a dry mouth more likely. This is general information, not a result.</p>
           <button className="btn ghost" onClick={() => setSheet("riskresult")}>See what they are</button></div>)} q={q} m={model} left={qs.length} refining={sheet === "refineq"} profile={profile} setProfile={setProfile} onClose={close} onPlan={() => go("home")} />}
+      {(sheet === "report" || sheet === "report-hp") && <ReportProblem professional={sheet === "report-hp"} onClose={close} />}
       {sheet === "basics" && <BasicsSheet trying={trying} who={who} signed={!!signed} onChange={(t) => setProfile({ ...profile, trying: t })} onClose={close} onShop={(k) => go("shop", k)} />}
       {sheet === "journey" && <Journey general profile={profile} onClose={close} openTool={setSheet} onEdit={() => setSheet("situation")} />}
       {sheet === "jaw" && <JawTool plain entries={entries} onClose={close} onSave={addEntry} />}
@@ -308,7 +310,7 @@ export default function AppClin() {
         } : null} />}
       {sheet === "worry" && <WorrySheet profile={profile} onClose={close} open={open} />}
       {sheet === "call" && <CallSheet profile={profile} onClose={close} open={open} />}
-      {sheet === "clinician" && <ClinicianSheet profile={profile} setProfile={setProfile} entries={view} options={options} ctx={careCtx} onClose={close} />}
+      {sheet === "clinician" && <ClinicianSheet profile={profile} setProfile={setProfile} entries={view} options={options} ctx={careCtx} onClose={close} onReport={() => setSheet("report-hp")} />}
       {whyItem && (
         <Sheet title="Why this is in your plan" onClose={() => setWhyId(null)}>
           {signed && <p className="planfrom-k inline">Chosen by {signed.by.name}, {signed.by.profession}, {fmtDate(signed.ts)}</p>}

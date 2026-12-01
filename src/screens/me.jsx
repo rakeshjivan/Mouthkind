@@ -20,7 +20,7 @@ export function Me({ profile, setProfile, prefs, setPrefs, open, onErase, about,
         <h2 className="panel-title">{profile.carer ? `About ${profile.firstName || "the person you care for"}` : "About you"}</h2>
         {profile.carer
           ? <div className="carer-note"><Icon name="info" size={18} /><p><b>These are their details, not yours.</b> The checks, results and plan are all about them.</p></div>
-          : <p className="soft-note tight">{ageNote || "Your age and gender are used in your risk checks, so they aren't asked again. All optional."}</p>}
+          : <p className="soft-note tight">{ageNote || "Your age and gender are used in the questions, so they aren't asked again. All optional."}</p>}
         <div className="field-row">
           <label className="field"><span>{profile.carer ? "Their first name" : "First name"}</span>
             <input value={profile.firstName ?? profile.name ?? ""} onChange={(e) => set({ firstName: e.target.value, name: e.target.value, ...(profile.carer ? { carerFor: e.target.value } : {}) })} autoComplete={profile.carer ? "off" : "given-name"} /></label>
@@ -101,6 +101,8 @@ export function Me({ profile, setProfile, prefs, setPrefs, open, onErase, about,
         <h2 className="panel-title">Your data</h2>
         <div className="set-row"><span><strong>Back up or move your results</strong><em>Save a file, optionally locked with a passphrase</em></span>
           <button className="btn ghost" onClick={() => open("backup")}>Open</button></div>
+        <div className="set-row"><span><strong>Report a problem or side effect</strong><em>With a product or with the app</em></span>
+          <button className="btn ghost" onClick={() => open("report")}>Open</button></div>
         <div className="set-row"><span><strong>Delete everything</strong><em>Removes all results from this device</em></span>
           {sure ? <button className="btn danger" onClick={() => { onErase(); setSure(false); }}>Yes, delete</button>
             : <button className="btn ghost" onClick={() => setSure(true)}>Delete</button>}</div>
@@ -108,7 +110,7 @@ export function Me({ profile, setProfile, prefs, setPrefs, open, onErase, about,
 
       {about || <details className="panel about">
         <summary><h2 className="panel-title">About Mouthkind</h2><Icon name="chev" size={18} /></summary>
-        <p><strong>Who made it.</strong> Dr Rakesh Jivan, a dentist with over 25 years in practice. He is Scientific Affairs Manager at GC Australasia, which makes GC Tooth Mousse™, GC Tooth Mousse™ Plus, GC Dry Mouth Gel and GC Saliva-Check BUFFER. Those products are recommended where they fit, alongside other brands and non-product advice.</p>
+        <p><strong>Who made it.</strong> Mouthkind is made by someone who works for GC Australasia, which makes GC Tooth Mousse™, GC Tooth Mousse™ Plus, GC Dry Mouth Gel and GC Saliva-Check BUFFER. Those products are recommended where they fit, alongside other brands and non-product advice.</p>
         <p><strong>How the checks work.</strong> The dry mouth assessment uses five questions from the Summated Xerostomia Inventory, a validated measure of dry mouth symptoms. The dry mouth and tooth decay risk checks are screening checks: they add up known risk factors from published research and guidelines (including CAMBRA), weighted by clinical judgement, and are not yet validated against saliva tests or dental examinations. Even the best-validated decay risk tools are only moderately accurate, so your dentist's examination comes first.</p>
         <p><strong>Where the advice comes from.</strong> Guidelines and studies are listed under "Sources" on each piece of advice.</p>
         <p><strong>Your privacy.</strong> Everything stays on this device. Nothing is sent anywhere unless you choose to share or back it up.</p>

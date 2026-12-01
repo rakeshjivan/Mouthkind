@@ -49,7 +49,7 @@ export function ShopItem({ p }) {
       )}
       {/* Mandatory statement, Therapeutic Goods Advertising Code: shown on each Pharmacist Only product.
           "Always read the label" is shown once, at the top of the Shop, for every product. */}
-      {p.pharmacist && <p className="shop-statement">ASK YOUR PHARMACIST – THEY MUST DECIDE IF THIS PRODUCT IS RIGHT FOR YOU.</p>}
+      {p.pharmacist && <p className="shop-statement">ASK YOUR PHARMACIST ABOUT THIS PRODUCT</p>}
 
       <div className="shop-buy">
         {flavours && (

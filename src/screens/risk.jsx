@@ -14,7 +14,7 @@ import { about, forCarer } from "../lib/voice.js";
 /** The dry mouth risk check. Answers already in Me (age, gender) are used instead of asked. */
 export function dryModel(fromProfile = {}) {
   return {
-    title: "Dry mouth risk check",
+    title: "What can affect your dry mouth",
     questions: (a) => visibleRiskQuestions({ ...a, ...fromProfile }).filter((q) => !(q.id in fromProfile)),
     entry: (a, id) => {
       const answers = { ...a, ...fromProfile };

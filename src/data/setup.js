@@ -7,7 +7,7 @@
 import { careContacts } from "./careTeam.js";
 
 export const SETUP_STEPS = [
-  { id: "risk", label: "Dry mouth risk check", short: "Dry mouth risk", sheet: "risk", mins: 2 },
+  { id: "risk", label: "What can affect your dry mouth", short: "What can affect a dry mouth", sheet: "risk", mins: 2 },
   { id: "sip", label: "Dry mouth assessment", short: "Dry mouth assessment", sheet: "sip", mins: 1 },
   { id: "teeth", label: "Your teeth and gums", short: "Teeth and gums", sheet: "teeth", mins: 2 },
   { id: "decay", label: "Tooth decay check", short: "Tooth decay check", sheet: "decay", mins: 2 },
