@@ -65,6 +65,7 @@ export function LearnPage({ ctx, focus, profile, setProfile, onShop, clin }) {
   return (
     <div className="screen">
       <header className="hero"><h1 className="display">Learn</h1></header>
+      {clin?.basics}
       <Learn ctx={ctx} profile={profile} setProfile={setProfile} focus={focus} onShop={onShop}
         suggested={mine.map((t) => t.id)} suggestedLabel={clin ? "Suggested in your plan" : "For you"} />
     </div>

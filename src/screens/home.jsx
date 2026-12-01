@@ -182,7 +182,7 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         </section>
       )}
 
-      {building ? (<><SetupCard setup={setup} onSetup={onSetup} clin={!!clin} who={who} />{clin?.basics}</>) : (<>
+      {building ? <SetupCard setup={setup} onSetup={onSetup} clin={!!clin} who={who} /> : (<>
         {clin ? (<>
           {/* One box on top for the step that matters now, then four boxes, then help. */}
           {clin.top}
@@ -207,7 +207,6 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         </button>
         )}
         {clin?.help}
-        {clin?.basics}
         <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title={clin && !clin.plan ? "What I'm trying today" : undefined} />
       </>)}
     </div>

@@ -22,7 +22,7 @@ export function BasicsSheet({ trying = [], onChange, onClose, onShop, signed, wh
       <h2 className="q">What helps most people with a dry mouth</h2>
       <p className="lede tight">This is general advice from dry mouth guidelines. It's the same for everyone and isn't based on your answers.
         {signed ? " Your health professional's plan comes first." : " Your health professional can tell you what suits you best."}</p>
-      <p className="soft-note">Tap <b>Try this</b> on anything you'd like to do{who ? ` for ${who}` : ""}. It's added to your ticks on Today.</p>
+      {!signed && <p className="soft-note">Tap <b>Try this</b> on anything you'd like to do{who ? ` for ${who}` : ""}. It's added to your ticks on Today.</p>}
       <ul className="basics-list">
         {BASICS.map((b) => {
           const on = trying.includes(b.id);
@@ -32,7 +32,7 @@ export function BasicsSheet({ trying = [], onChange, onClose, onShop, signed, wh
               <p className="basics-text"><strong>{b.text}</strong></p>
               <p className="basics-why">{b.why}</p>
               <div className="basics-acts">
-                {b.routine && (
+                {b.routine && !signed && (
                   <button type="button" className={`btn ${on ? "primary" : "ghost"} small`} aria-pressed={on} onClick={() => toggle(b.id)}>
                     {on ? <><Icon name="check" size={16} stroke={3} /> Trying</> : "Try this"}</button>
                 )}

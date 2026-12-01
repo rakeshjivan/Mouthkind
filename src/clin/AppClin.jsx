@@ -241,10 +241,9 @@ export default function AppClin() {
     <div className="app">
       <main className="main" id="main">
         {tab === "home" && <Home profile={profile} entries={view} prefs={prefs} phSkip={!!profile.phSkip} open={open} go={go} plan={plan} setup={setup} onSetup={continueSetup} onMe={() => go("me")}
-          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} />,
-            basics: signed ? null : <BasicsBox trying={trying} who={who} onOpen={() => setSheet("basics")} /> }} />}
+          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} /> }} />}
         {tab === "shop" && <Shop key={focus || "s"} kind={focus} forYou={[...new Set(plan.flatMap((it) => it.products || []))]} mineLabel="In your plan" />}
-        {tab === "learn" && <LearnPage key={focus || "l"} ctx={careCtx} focus={focus} profile={profile} setProfile={setProfile} onShop={() => go("shop")} clin={{ plan: signed }} />}
+        {tab === "learn" && <LearnPage key={focus || "l"} ctx={careCtx} focus={focus} profile={profile} setProfile={setProfile} onShop={() => go("shop")} clin={{ plan: signed, basics: <BasicsBox trying={signed ? [] : trying} who={who} onOpen={() => setSheet("basics")} /> }} />}
         {tab === "plan" && <PlanPage ctx={careCtx} plan={plan} profile={profile} setProfile={setProfile} open={open} setup={building ? setup : null} onSetup={continueSetup}
           onShop={() => go("shop")} onSend={send} clin={{ plan: signed, onOpen: () => setSheet("clinician") }} />}
         {tab === "tracker" && <Records entries={view} open={open} onDelete={delEntries} tiles={[
