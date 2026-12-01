@@ -130,8 +130,6 @@ export function Shop({ forYou = [], mineLabel = "Recommended for you", kind }) {
           </section>
         );
       })}
-      {/* Disclosure of interest: kept, at the foot of the page. */}
-      <p className="foot-note">GC products are made by GC Australasia, where the app's author works.</p>
       {open && (
         <Sheet title={open.name} onClose={() => setOpenId(null)}>
           <p className="shop-statement">ALWAYS READ THE LABEL AND FOLLOW THE DIRECTIONS FOR USE.</p>
