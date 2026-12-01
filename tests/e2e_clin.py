@@ -166,6 +166,7 @@ async def main():
     assert not await go.is_disabled()
     await go.click(); await pg.wait_for_timeout(400)
     await pg.screenshot(path=S + "9-clinician.png", full_page=True)
+    open(S + "9-clinician.txt", "w").write(await dlg.inner_text())
     body = await dlg.inner_text()
     assert "does not replace your clinical judgement" in body and "Dry mouth risk:" in body and "Plan options" in body
     assert await dlg.locator(".clin-table").count() >= 1
