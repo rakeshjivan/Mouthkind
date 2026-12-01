@@ -192,7 +192,7 @@ export function PhTimeline({ readings, zones, color, fmt, max = 7 }) {
           <g key={z.id}>
             <rect x={L} y={y(top)} width={PR - L} height={y(bot) - y(top)} className={`phz ${z.tone}`} />
             <rect x={PR + 8} y={y(top) + 2} width="5" height={y(bot) - y(top) - 4} rx="2.5" className={`phz-key ${z.tone}`} />
-            {z.label.split(" ").map((w, i, arr) => (
+            {z.label && z.label.split(" ").map((w, i, arr) => (
               <text key={w} x={PR + 19} y={(y(top) + y(bot)) / 2 + 4 + (i - (arr.length - 1) / 2) * 13} className="phz-label">{w}</text>
             ))}
           </g>

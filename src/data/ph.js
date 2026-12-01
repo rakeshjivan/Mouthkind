@@ -9,6 +9,12 @@ export const PH_ZONES = [
   { id: "mod", lo: 6.0, hi: 6.6, label: "Moderately acidic", tone: "amber" },
   { id: "ok", lo: 6.8, hi: 7.8, label: "Healthy", tone: "good" },
 ];
+// What the patient sees: what pH colours mean, not what a reading means for them.
+// Red is acid, green is neutral; the middle band keeps its colour without a word.
+// Reports for the care team keep the strip maker's three bands (phBand).
+export const PH_SAY = { high: "Acid", mod: "", ok: "Neutral" };
+export const PH_ZONES_SAY = PH_ZONES.map((z) => ({ ...z, label: PH_SAY[z.id] }));
+export const phSay = (v) => (v == null ? null : v <= 5.8 ? "Acid" : v <= 6.6 ? "" : "Neutral");
 export const phZone = (v) => (v == null ? null : v <= 5.8 ? PH_ZONES[0] : v <= 6.6 ? PH_ZONES[1] : PH_ZONES[2]);
 export const isAcidic = (v) => v != null && v <= 6.6;
 

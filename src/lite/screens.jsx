@@ -8,7 +8,7 @@ import { PhTimeline, ScoreScale, SymptomChart, scoreTone } from "../components/k
 import { RoutineCard } from "../screens/routine.jsx";
 import { TEETH_FLAGS, teethFlags } from "../data/daily.js";
 import { SIP_OPTIONS, SIP_QUESTIONS, phBand } from "../data/clinical.js";
-import { PH_ZONES } from "../data/ph.js";
+import { PH_ZONES_SAY } from "../data/ph.js";
 import { phColor } from "../data/clinical.js";
 import { logDue, nextCheck, freqFor } from "../data/schedule.js";
 import { activeTreatment, inCancerCare } from "../data/journey.js";
@@ -204,7 +204,7 @@ export function Records({ entries, open, onDelete, tiles = [] }) {
       {show === "ph" && (
         <Sheet title="Saliva pH" onClose={() => setShow(null)} footer={<button className="btn primary big" onClick={() => { setShow(null); open("ph"); }}>Record a result</button>}>
           {phs.length ? (<>
-            <PhTimeline readings={phs} zones={PH_ZONES} color={phColor} fmt={fmtShort} max={14} />
+            <PhTimeline readings={phs} zones={PH_ZONES_SAY} color={phColor} fmt={fmtShort} max={14} />
             <p className="panel-foot">Readings from a saliva pH test strip, with the colour zones printed on the strips.</p>
             {del(phs, (e) => `pH ${e.ph.toFixed(1)}`)}
           </>) : <p className="soft-note">No results yet. You'll need saliva pH test strips.</p>}

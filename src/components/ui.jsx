@@ -1,7 +1,8 @@
 import { openBack } from "../lib/back.js";
 import { externalClick } from "../lib/external.js";
 import { useEffect, useRef } from "react";
-import { PH_VALUES, phColor, phBand, SIP_LEVELS, sipLevel } from "../data/clinical.js";
+import { phSay } from "../data/ph.js";
+import { PH_VALUES, phColor, SIP_LEVELS, sipLevel } from "../data/clinical.js";
 import { REFS } from "../data/references.js";
 
 // ─── Icons (inline, stroke-based) ──────────────────────────────────────────
@@ -105,13 +106,13 @@ export function Scale({ value, onPick, low, high, label }) {
 export function PhInput({ value, onPick, readOnly }) {
   const idx = value == null ? -1 : PH_VALUES.indexOf(value);
   const step = (d) => onPick(PH_VALUES[idx < 0 ? (d > 0 ? 0 : 14) : Math.min(14, Math.max(0, idx + d))]);
-  const groups = [["Highly acidic", PH_VALUES.slice(0, 5)], ["Moderately acidic", PH_VALUES.slice(5, 9)], ["Healthy", PH_VALUES.slice(9)]];
+  const groups = [["acid", "Acid", PH_VALUES.slice(0, 5)], ["mid", "", PH_VALUES.slice(5, 9)], ["neutral", "Neutral", PH_VALUES.slice(9)]];
   return (
     <div>
       <div className="ph-card">
-        {groups.map(([name, vals]) => (
-          <div key={name} className="ph-group">
-            <div className="ph-label">{name}</div>
+        {groups.map(([id, name, vals]) => (
+          <div key={id} className="ph-group">
+            {name && <div className="ph-label">{name}</div>}
             <div className="ph-row">
               {vals.map((v) => (
                 <button key={v} type="button" disabled={readOnly} onClick={() => onPick?.(v)}
@@ -129,7 +130,7 @@ export function PhInput({ value, onPick, readOnly }) {
           <button type="button" onClick={() => step(-1)} aria-label="Lower pH"><Icon name="minus" /></button>
           <div className="stepper-val">
             <strong style={{ color: value == null ? "var(--ink3)" : phColor(value) }}>{value == null ? "–" : value.toFixed(1)}</strong>
-            <span>{value == null ? "Tap the colour your strip turned" : phBand(value)}</span>
+            <span>{value == null ? "Tap the colour your strip turned" : phSay(value) || "\u00a0"}</span>
           </div>
           <button type="button" onClick={() => step(1)} aria-label="Raise pH"><Icon name="plus" /></button>
         </div>
