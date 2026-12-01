@@ -111,3 +111,9 @@ test("professional's view: options named by the intervention, reasons in the thi
   assert.equal(clinTitle("Ask your dentist for a saliva test"), "Saliva test");
   assert.equal(clinWhy("You're allergic to milk protein, so Tooth Mousse™ is left out."), "Patient is allergic to milk protein, so Tooth Mousse™ is left out.");
 });
+
+test("every cancer treatment in the welcome questions has a ? note", async () => {
+  const { TREATMENTS } = await import("../src/data/journey.js");
+  const { infoFor } = await import("../src/data/optionInfo.js");
+  for (const t of TREATMENTS) assert.ok(infoFor("tx", t.v), t.v);
+});

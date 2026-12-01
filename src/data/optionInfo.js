@@ -88,6 +88,18 @@ export const OPTION_INFO = {
     chemo: "Chemotherapy often thins and reduces saliva, and can cause mouth sores and taste changes. Saliva usually recovers in the months after treatment ends.",
     unsure: "That's fine. Your cancer team can tell you which treatments you've had, and you can change your answers any time.",
   },
+  // The cancer treatments in the welcome questions ("Your situation").
+  tx: {
+    rt_hn: "Radiotherapy near the salivary glands often reduces saliva for good, and can make it thick and sticky. Without saliva, decay can start within months, so lifelong fluoride and regular check-ups are important. Tell every dentist before any tooth is taken out.",
+    rt_other: "Radiotherapy away from the head and neck doesn't usually reach the salivary glands. Radiotherapy to the brain sometimes can, so ask your team. Anti-sickness and pain medicines given alongside treatment can also dry the mouth.",
+    chemo: "Chemotherapy often thins and reduces saliva, and can cause mouth sores and taste changes. Saliva usually recovers in the months after treatment ends.",
+    transplant: "A transplant, and graft-versus-host disease afterwards, often affects the salivary glands and the lining of the mouth. Tell your team about any new soreness, white patches or dryness.",
+    immuno: "Immunotherapy can trigger a dryness of the mouth and eyes like Sjögren's, sometimes months into treatment. It's often missed, so tell your team if it starts.",
+    rai: "Radioactive iodine collects in the salivary glands and can damage them, sometimes causing swelling or a dry mouth months later. Sucking sugar-free sweets and drinking well during treatment may help; ask your team.",
+    bone: "These medicines don't dry the mouth, but rarely the jawbone heals poorly after a tooth is taken out. Tell your dentist before any extraction, and keep your teeth healthy so one isn't needed: a dry mouth makes decay more likely.",
+    surgery: "Surgery to the mouth, jaw or throat can remove or affect salivary glands or their nerves, and can change chewing and swallowing, which makes dryness harder to live with.",
+    other: "Many cancer medicines, and the anti-sickness, pain and anxiety medicines often given with them, can dry the mouth. Ask your team or pharmacist about yours.",
+  },
   breathing: {
     mouth: "Breathing through your mouth dries it out, especially overnight, and dry gums become inflamed more easily. A blocked nose, allergies or sleep apnoea are common causes worth checking with your GP.",
     snore: "Snoring and sleep apnoea mean more time sleeping with the mouth open, and 6 in 10 people with untreated sleep apnoea have a dry mouth most days.",
