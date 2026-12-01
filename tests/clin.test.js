@@ -133,3 +133,14 @@ test("carer wording names the person they care for", async () => {
   assert.equal(q.text, "Do any of these apply to Margaret?");
   assert.equal(q.options[0].label, "They snore, or have sleep apnoea");
 });
+
+test("dry mouth basics are the same for everyone and become ticks only when chosen", async () => {
+  const { BASICS, basicsRoutine } = await import("../src/data/basics.js");
+  assert.ok(BASICS.length >= 8 && BASICS.every((b) => b.text && b.why && b.refs.length));
+  // Nothing in the basics depends on a person: no functions, no "for you".
+  assert.ok(BASICS.every((b) => Object.values(b).every((v) => typeof v !== "function")));
+  assert.ok(!JSON.stringify(BASICS).match(/for you|radiotherap|cancer|chemo|—/i));
+  assert.deepEqual(basicsRoutine([]), []);
+  const r = basicsRoutine(["gel", "water"]);
+  assert.deepEqual(r.map((x) => x.id), ["day.basic-water", "day.basic-gel", "night.basic-gel"]);
+});

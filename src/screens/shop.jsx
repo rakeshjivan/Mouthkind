@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Icon } from "../components/ui.jsx";
 import { PRODUCTS } from "../data/products.js";
-import { SHOP_FLAVOURS, SHOP_MEETS, SHOP_PRODUCTS, SHOP_SELLER, SHOP_URL, shopItem } from "../data/shop.js";
+import { SHOP_FLAVOURS, SHOP_KINDS, SHOP_MEETS, SHOP_PRODUCTS, SHOP_SELLER, SHOP_URL, shopItem } from "../data/shop.js";
 import { externalClick } from "../lib/external.js";
 import { ProductImage } from "../components/productImage.jsx";
 
@@ -72,7 +72,10 @@ export function ShopItem({ p }) {
 /** Products to buy. Each button opens the seller's page for that product.
  *  Products in the person's plan come first, under "Recommended for you". */
 // `mineLabel`: the heading over the products in the person's plan.
-export function Shop({ forYou = [], mineLabel = "Recommended for you" }) {
+export function Shop({ forYou = [], mineLabel = "Recommended for you", kind }) {
+  // Opened from a basics line: that kind of product comes first.
+  const k = SHOP_KINDS[kind];
+  if (k) { forYou = k.ids; mineLabel = k.label; }
   const items = SHOP_PRODUCTS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
   const mine = items.filter((p) => forYou.includes(p.id));
   const rest = items.filter((p) => !forYou.includes(p.id));

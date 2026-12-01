@@ -1930,3 +1930,17 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .field input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
 /* Teeth and gums record: the question above each answer, so people know what it was about. */
 .dryrec-q { display: block; font-size: calc(14px * var(--s)); color: var(--ink2); margin-bottom: 4px; line-height: 1.35; }
+
+/* Dry mouth basics: general advice, the same for everyone */
+.basics-box { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; padding: 16px; margin: 0 0 14px; cursor: pointer; font: inherit; }
+.basics-box strong { display: block; font-size: calc(17px * var(--s)); line-height: 1.25; }
+.basics-box em { display: block; font-style: normal; color: var(--ink2); margin-top: 3px; line-height: 1.35; }
+.basics-box-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--good-bg); color: var(--good); }
+.basics-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+.basics-list li { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--card); }
+.basics-list li.on { border-color: var(--accent); }
+.basics-when { margin: 0 0 2px; font-size: calc(13px * var(--s)); color: var(--ink2); font-weight: 600; }
+.basics-text { margin: 0 0 4px; }
+.basics-why { margin: 0 0 10px; color: var(--ink2); line-height: 1.4; }
+.basics-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.basics-acts .btn.small { padding: 8px 14px; min-height: 0; display: inline-flex; gap: 6px; align-items: center; }
