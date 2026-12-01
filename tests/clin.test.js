@@ -154,3 +154,18 @@ test("problem reports point to the TGA, and patient screens carry no maker's nam
   const shop = fs.readFileSync(new URL("../src/screens/shop.jsx", import.meta.url), "utf8");
   assert.match(shop, /ASK YOUR PHARMACIST ABOUT THIS PRODUCT/);
 });
+
+test("Back closes the newest open sheet first, then falls back", async () => {
+  const listeners = {};
+  globalThis.window = { addEventListener: (k, f) => { listeners[k] = f; } };
+  globalThis.history = { pushState() {} };
+  const { openBack, setBackFallback } = await import("../src/lib/back.js");
+  const closed = [];
+  let removeB;
+  const removeA = openBack(() => { closed.push("a"); removeA(); });
+  removeB = openBack(() => { closed.push("b"); removeB(); });
+  let fell = 0; setBackFallback(() => { fell++; return true; });
+  listeners.popstate(); assert.deepEqual(closed, ["b"]);
+  listeners.popstate(); assert.deepEqual(closed, ["b", "a"]);
+  listeners.popstate(); assert.equal(fell, 1, "no sheet open: the fallback (back to Today) runs");
+});

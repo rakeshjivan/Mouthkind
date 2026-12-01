@@ -6,7 +6,7 @@
 //  • Clinician view: patient-reported data, the referenced assessment and the plan options,
 //    with allergy, dialysis and no-teeth warnings. The professional chooses and signs.
 //  • The patient follows the signed plan ("Your plan from …") until the review date.
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon, Sheet, Sources } from "../components/ui.jsx";
 import { Home, latestOf, phReadings, sipReadings } from "../screens/home.jsx";
 import { LearnPage, PlanPage } from "../screens/care.jsx";
@@ -20,6 +20,8 @@ import { about, theirs } from "../lib/voice.js";
 import { basicsRoutine } from "../data/basics.js";
 import { BasicsBox, BasicsSheet } from "../screens/basics.jsx";
 import { ReportProblem } from "../screens/report.jsx";
+import { markBack, setBackFallback } from "../lib/back.js";
+import { InstallHint } from "../screens/install.jsx";
 import { activeTreatment, inCancerCare } from "../data/journey.js";
 import { FrequencyPicker, LogReminder, PhFlow, Reminder, SipFlow } from "../screens/extras.jsx";
 import { Me } from "../screens/me.jsx";
@@ -143,6 +145,10 @@ export default function AppClin() {
   const [entries, setEntries] = useState(() => { const e = load("entries", []); return Array.isArray(e) ? e : []; });
   const [prefs, setPrefsState] = useState(() => ({ ...DEFAULT_PREFS, ...load("prefs", {}) }));
   const [tab, setTab] = useState("home");
+  // Back on another tab returns to Today; Back on Today leaves the app.
+  const tabRef = useRef(tab); tabRef.current = tab;
+  useEffect(() => setBackFallback(() => { if (tabRef.current === "home") return false; setTab("home"); window.scrollTo(0, 0); return true; }), []);
+  useEffect(() => { if (tab !== "home") markBack(); }, [tab]);
   const [sheet, setSheet] = useState(null);
   const [afterFreq, setAfterFreq] = useState(null);
   const [focus, setFocus] = useState(null);
@@ -247,7 +253,7 @@ export default function AppClin() {
     <div className="app">
       <main className="main" id="main">
         {tab === "home" && <Home profile={profile} entries={view} prefs={prefs} phSkip={!!profile.phSkip} open={open} go={go} plan={plan} setup={setup} onSetup={continueSetup} onMe={() => go("me")}
-          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} />,
+          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} />, install: <InstallHint prefs={prefs} setPrefs={setPrefs} />,
             basics: signed ? null : <BasicsBox trying={trying} who={who} onOpen={() => setSheet("basics")} /> }} />}
         {tab === "shop" && <Shop key={focus || "s"} kind={focus} forYou={[...new Set(plan.flatMap((it) => it.products || []))]} mineLabel="In your plan" />}
         {tab === "learn" && <LearnPage key={focus || "l"} ctx={careCtx} focus={focus} profile={profile} setProfile={setProfile} onShop={() => go("shop")} clin={{ plan: signed }} />}

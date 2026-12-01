@@ -18,7 +18,7 @@
 const t = (text, ...refs) => ({ t: text, refs });
 
 const FEVER = t("A temperature of 38°C or more is an emergency during chemotherapy. Call your treatment team or go to the emergency department straight away.", "healthdirectFN", "ccaMouth2025");
-const URGENT = t("Go to the emergency department or call your team straight away for pain you can't control, being unable to eat or drink, bleeding that won't stop, being unable to open your mouth, facial swelling or trouble breathing.", "ccaMouth2025");
+const URGENT = t("Call your team or go to the emergency department straight away if: your pain isn't controlled, you can't eat or drink, bleeding won't stop, you can't open your mouth, your face swells, or you have trouble breathing.", "ccaMouth2025");
 const DENTIST_FIRST = t("See your dentist for a full check-up before treatment starts, as early as you can. Problems such as decay, infection or a broken tooth are easiest to fix before treatment.", "ccaMouth2025", "hong2018");
 
 export const EXPECT = {
@@ -38,14 +38,14 @@ export const EXPECT = {
         t("Rinse 3 to 4 times a day after meals, and more often when sore, with a bland rinse: 1 teaspoon of bicarbonate of soda (and 1 teaspoon of salt if you like) in 1 litre of water. Make it fresh each day.", "ohaRT", "canberraHN"),
         t("Brush gently after meals and at bedtime with a soft brush and a mild fluoride toothpaste. Keep cleaning even when it's sore: a clean mouth heals better.", "hong2019", "ccaMouth2025"),
         t("Your team may suggest an anti-inflammatory mouthwash or low-level laser treatment (photobiomodulation) to reduce soreness. Ask what your centre offers.", "elad2020"),
-        t("Avoid alcohol and alcohol-based mouthwashes, smoking and vaping, and spicy, acidic, crunchy or very hot food.", "ccaMouth2025"),
+        t("Avoid alcohol and mouthwashes with alcohol. Don't smoke or vape. Avoid spicy, acidic, crunchy or very hot food.", "ccaMouth2025"),
         t("Ask for pain relief early and take it before meals. If eating or swallowing gets hard, a dietitian and speech pathologist can help.", "ccaMouth2025"),
         t("If you wear dentures, leave them out when your mouth is sore.", "ohaRT"),
       ] },
       { when: "After treatment ends", items: [
         t("Soreness is often at its worst for a week or so after the last treatment, then settles over the following weeks.", "ohaRT", "lalla2008"),
         t("Taste usually comes back over weeks to months.", "ohaRT"),
-        t("Dryness may improve slowly over the first year or two, especially when treatment spared the saliva glands, but it often doesn't fully return.", "jensen2010", "mercadante2021"),
+        t("Dryness may slowly improve over the first year or two, especially if treatment spared the saliva glands. It often doesn't fully return.", "jensen2010", "mercadante2021"),
         t("Keep using a high-fluoride toothpaste or fluoride trays every day, for life. Teeth in a dry mouth can decay quickly, often near the gums.", "agarwal2022", "nciPdqHp"),
         t("Keep up any jaw exercises you were given and check your opening each month. Tell your team if it's getting harder to open: exercises help most when started early.", "shao2020"),
         t("See your dentist regularly, often every 3 to 6 months at first.", "peterson2024"),
@@ -75,14 +75,14 @@ export const EXPECT = {
   },
   transplant: {
     title: "Bone marrow or stem cell transplant",
-    intro: "The high-dose treatment before a transplant often causes more mouth soreness than other cancer treatments, so your transplant team will watch your mouth closely.",
+    intro: "The high-dose treatment before a transplant often causes more mouth soreness than other cancer treatments. Your transplant team will watch your mouth closely.",
     phases: [
       { when: "Before the transplant", items: [
         t("See a dentist as early as possible, so any dental treatment is finished and healed before you're admitted.", "nciPdqHp", "elad2015"),
       ] },
       { when: "In the weeks around the transplant", items: [
         t("Soreness usually starts a few days after the high-dose treatment and is worst in the second week, easing as your blood counts recover.", "nciPdqHp"),
-        t("Your team may use treatments to reduce soreness, such as ice chips with some high-dose chemotherapy, low-level laser treatment, or a medicine given by drip.", "elad2020"),
+        t("Your team may use treatments to reduce soreness. These include ice chips with some high-dose chemotherapy, low-level laser treatment, or a medicine given by drip.", "elad2020"),
         t("Keep cleaning your mouth gently with a soft brush and rinses, as your team advises. Ask for pain relief early.", "elad2015"),
       ] },
       { when: "In the months and years after", items: [
@@ -153,7 +153,7 @@ export const EXPECT = {
   },
   rt_other: {
     title: "Radiotherapy to another part of the body",
-    intro: "Radiotherapy away from the head and neck doesn't usually affect the mouth directly, because the saliva glands aren't in the treated area.",
+    intro: "Radiotherapy to other parts of the body doesn't usually affect the mouth. The saliva glands aren't in the treated area.",
     phases: [
       { when: "During and after", items: [
         t("Radiotherapy to the chest can make swallowing sore for a while. Tell your team if it hurts to swallow.", "ccaMouth2025"),
@@ -198,18 +198,18 @@ export const expectLabel = (sections) => {
 export const MUCOSITIS = {
   title: "Mouth sores (mucositis)",
   what: [
-    t("Mucositis is soreness and breakdown of the lining of the mouth and throat caused by chemotherapy or radiotherapy. It usually starts as redness or a burning feeling and can become ulcers that make eating, drinking and talking painful.", "lalla2008", "nciPdqHp"),
+    t("Mucositis is when chemotherapy or radiotherapy makes the lining of the mouth and throat sore and break down. It usually starts as redness or a burning feeling. It can turn into ulcers that make eating, drinking and talking painful.", "lalla2008", "nciPdqHp"),
     t("It's most common with radiotherapy to the head or neck and with the high-dose treatment before a transplant, and happens with some chemotherapy. It heals once the treatment that caused it finishes.", "lalla2008", "elad2020"),
   ],
   help: [
     t("Keep your mouth clean: brush gently after meals and at bedtime with a soft brush and a mild fluoride toothpaste. Keep flossing gently if you usually do, unless your team says not to.", "hong2019", "ccaMouth2025"),
-    t("Rinse often, after meals and every few hours while awake, with a bland rinse: 1 teaspoon of bicarbonate of soda (and 1 teaspoon of salt if you like) in 1 litre of water, made fresh each day.", "ohaRT", "nciPdqHp"),
+    t("Rinse after meals and every few hours while you're awake. Use 1 teaspoon of bicarbonate of soda (and 1 teaspoon of salt if you like) in 1 litre of water. Make it fresh each day.", "ohaRT", "nciPdqHp"),
     t("Avoid alcohol-based mouthwashes, alcohol and smoking or vaping.", "ccaMouth2025"),
     t("Ask for pain relief early, and take it before meals. Your team can also prescribe numbing or anti-inflammatory mouthwashes, or stronger pain relief if needed.", "elad2020", "ohaRT"),
     t("Choose soft, moist food that's cool or lukewarm: soup, yoghurt, custard, scrambled eggs, mashed vegetables. Avoid spicy, salty, acidic, crunchy or very hot food. A straw can help with drinks.", "ccaMouth2025"),
     t("If eating is hard, ask to see a dietitian. Nutritional drinks can help you keep your strength up.", "ccaMouth2025"),
     t("Keep your lips moist with a lip balm. Take dentures out when your mouth is sore, and clean them every day.", "ccaMouth2025", "ohaRT"),
-    t("Ask your team what they offer to prevent sores with your treatment, such as ice chips during some chemotherapy, low-level laser treatment, or an anti-inflammatory mouthwash during head and neck radiotherapy.", "elad2020"),
+    t("Ask your team what they can do to prevent sores. Options include ice chips during some chemotherapy, low-level laser treatment, or a mouthwash that calms swelling during head and neck radiotherapy.", "elad2020"),
     t("Record how sore your mouth is in your mouth diary, so your team can see how you're going."),
   ],
   tell: t("Tell your team the same day if you can't eat or drink, the pain isn't controlled, you see white patches, or your mouth bleeds. A temperature of 38°C or more during chemotherapy is an emergency.", "ccaMouth2025", "healthdirectFN"),

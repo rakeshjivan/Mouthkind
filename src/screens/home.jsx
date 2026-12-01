@@ -198,6 +198,7 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         <div className="home-compact">{expectCard}{clin?.basics}</div>
         {clin && routine.length > 0 && <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title="What I'm trying today" />}
       </>) : (<>
+        {clin?.install}
         {expectCard}
         {clin ? (<>
           {/* The step that matters now, then today's ticks (what people open the app for),

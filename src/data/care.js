@@ -50,7 +50,7 @@ export const CARE_TOPICS = [
         "If brushing is too sore, ask your team what to use instead.",
         "Take pain relief before meals, so eating is easier.",
         "Sip water often and keep your lips moist.",
-        "Skip alcohol, smoking, alcohol mouthwashes, and spicy, acidic, crunchy or very hot food.",
+        "Skip alcohol, smoking and mouthwashes with alcohol. Avoid spicy, acidic, crunchy or very hot food.",
         "If you wear dentures, leave them out except to eat.",
       ] },
       { h: "Ask your team about", steps: [
@@ -93,8 +93,8 @@ export const CARE_TOPICS = [
     short: "Common, frustrating and usually temporary. A few things help.",
     forYou: (c) => !!c.cancer && (c.active || tx(c, "rt_hn", "chemo")),
     steps: [
-      "More than half of people having chemotherapy or radiotherapy notice taste changes: food can taste bland, bitter, salty, sweet or metallic.",
-      "Taste usually comes back gradually over the months after treatment, though after head and neck radiotherapy it can take longer.",
+      "More than half of people having chemotherapy or radiotherapy notice taste changes. Food can taste bland, bitter, salty, sweet or metallic.",
+      "Taste usually comes back slowly over the months after treatment. After head and neck radiotherapy it can take longer.",
       "A dry mouth makes it worse, because flavours need saliva to reach the taste buds. Moisten your mouth before meals.",
       "Clean your teeth and rinse before eating to freshen your mouth.",
       "Metallic taste? Try plastic cutlery, and cold or room-temperature food.",
@@ -169,7 +169,7 @@ export const CARE_TOPICS = [
         "It neutralises acid. Natural buffers in saliva, mainly bicarbonate, bring the mouth back towards neutral after you eat or drink.",
         "It carries calcium and phosphate, the minerals teeth are made of, and keeps the mouth topped up with them, so early acid damage is repaired all day.",
         "It coats the teeth and the lining of the mouth with a thin protective film.",
-        "It contains natural antibacterial, antifungal and antiviral proteins, such as lysozyme, lactoferrin, peroxidase and histatins, that keep the mix of germs in the mouth in balance.",
+        "It contains natural proteins that fight germs. They keep the mix of germs in the mouth in balance.",
       ] },
       { h: "What changes when there's less of it", steps: [
         "The mouth feels dry, sticky or burning, and its lining can become sore, cracked or ulcerated.",
@@ -228,13 +228,13 @@ export const CARE_TOPICS = [
     sections: [
       { h: "What they do", steps: [
         "Dry mouth gels, sprays and rinses moisten and lubricate the mouth. They relieve dryness for a while; they don't make the glands work again or treat the cause.",
-        "International cancer care guidelines (MASCC/ISOO and ASCO) support mouth lubricants, saliva substitutes and sugar-free lozenges or gum for a dry mouth.",
+        "Cancer care guidelines support gels, saliva substitutes and sugar-free lozenges or gum for a dry mouth.",
       ] },
       { h: "What to look for", steps: [
         "A gel for longer relief. Thicker, more lubricating gels coat and cling to the lining of the mouth for longer than sprays or rinses. That matters most at night, before meals and on long days out.",
         "Close to neutral pH. Researchers recommend a pH of about 6.7 or higher, because below that, exposed roots start to soften, and below about 5.5, enamel does too.",
         "Many dry mouth products are acidic. In independent tests, three in four sprays and gels were below pH 6.7 when opened, some were below 5.5, and the pH fell further the longer an opened product was kept. Check the label for the pH, ask your pharmacist, and use it within the time the label gives.",
-        "Products with added enzymes usually have to be kept acidic for the enzymes to work, and there's little good evidence that the enzymes help a dry mouth or protect teeth.",
+        "Products with added enzymes usually need to be acidic for the enzymes to work. There's little good evidence the enzymes help a dry mouth or protect teeth.",
         "Read the fine print on claims. An asterisk on \"relief for hours\" can mean the result was measured only after weeks of daily use, not from the first dose.",
         "Sugar-free, so it doesn't feed decay.",
         "Flavour. Taste is one of the strongest triggers for saliva, so if your glands still work, a flavoured product, citrus especially, can help your own saliva flow as well as moistening. Choose one that stays close to neutral pH: acidic sweets and drinks also bring up saliva, but they wear teeth.",
