@@ -1,16 +1,41 @@
+import { useState } from "react";
 import { Icon } from "./ui.jsx";
 
+// ─── "?" beside an option: a short explanation in a small pop-up ───────────
+export function InfoPop({ title, text, onClose }) {
+  return (
+    <div className="infopop-wrap" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+      <div className="infopop" onClick={(e) => e.stopPropagation()}>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <p className="infopop-note">General information. A dentist, doctor or pharmacist can tell you how it applies to you.</p>
+        <button type="button" className="btn primary" onClick={onClose} autoFocus>Got it</button>
+      </div>
+    </div>
+  );
+}
+function InfoBtn({ o, info, setOpen }) {
+  const text = info?.(o);
+  if (!text) return null;
+  return <button type="button" className="pick-info" aria-label={`What ${o.label} means for your mouth`} onClick={() => setOpen({ title: o.label, text })}>?</button>;
+}
+
 // ─── Pick one, big rows ────────────────────────────────────────────────────
-export function Pick({ options, value, onPick }) {
+export function Pick({ options, value, onPick, info }) {
+  const [pop, setPop] = useState(null);
   return (
     <div className="pick">
       {options.map((o) => (
-        <button key={String(o.v)} type="button" className={`pick-row${value === o.v ? " on" : ""}${o.danger ? " danger" : ""}`}
-          onClick={() => onPick(o.v)} aria-pressed={value === o.v}>
-          <span><strong>{o.label}</strong>{o.hint && <em>{o.hint}</em>}</span>
-          <span className="pick-dot" aria-hidden="true">{value === o.v && <Icon name="check" size={18} stroke={3} />}</span>
-        </button>
+        <div key={String(o.v)} className={`pick-item${info?.(o) ? " has-info" : ""}`}>
+          <button type="button" className={`pick-row${value === o.v ? " on" : ""}${o.danger ? " danger" : ""}${o.tone ? ` tone-${o.tone}` : ""}`}
+            onClick={() => onPick(o.v)} aria-pressed={value === o.v}>
+            <span><strong>{o.label}</strong>{o.hint && <em>{o.hint}</em>}</span>
+            <span className="pick-dot" aria-hidden="true">{value === o.v && <Icon name="check" size={18} stroke={3} />}</span>
+          </button>
+          <InfoBtn o={o} info={info} setOpen={setPop} />
+        </div>
       ))}
+      {pop && <InfoPop {...pop} onClose={() => setPop(null)} />}
     </div>
   );
 }
@@ -77,19 +102,24 @@ export function SymptomChart({ days, fmt }) {
 }
 
 // ─── Tick any, as full rows with a hint line ───────────────────────────────
-export function TickRows({ options, value, onChange }) {
+export function TickRows({ options, value, onChange, info }) {
+  const [pop, setPop] = useState(null);
   const toggle = (v) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
   return (
     <div className="pick">
       {options.map((o) => {
         const on = value.includes(o.v);
         return (
-          <button key={o.v} type="button" className={`pick-row tick${on ? " on" : ""}`} onClick={() => toggle(o.v)} aria-pressed={on}>
-            <span className="tick-box" aria-hidden="true">{on && <Icon name="check" size={18} stroke={3} />}</span>
-            <span><strong>{o.label}</strong>{o.hint && <em>{o.hint}</em>}</span>
-          </button>
+          <div key={o.v} className={`pick-item${info?.(o) ? " has-info" : ""}`}>
+            <button type="button" className={`pick-row tick${on ? " on" : ""}`} onClick={() => toggle(o.v)} aria-pressed={on}>
+              <span className="tick-box" aria-hidden="true">{on && <Icon name="check" size={18} stroke={3} />}</span>
+              <span><strong>{o.label}</strong>{o.hint && <em>{o.hint}</em>}</span>
+            </button>
+            <InfoBtn o={o} info={info} setOpen={setPop} />
+          </div>
         );
       })}
+      {pop && <InfoPop {...pop} onClose={() => setPop(null)} />}
     </div>
   );
 }
@@ -167,3 +197,26 @@ export function PhTimeline({ readings, zones, color, fmt, max = 7 }) {
     </svg>
   );
 }
+
+/** The dry mouth assessment score on a plain 5 to 15 scale, with no bands or colours, and
+ *  the person's own scores over time. Interpreting the score is for the health professional. */
+export function ScoreScale({ score, history = [], fmt }) {
+  const pos = (v) => `${((v - 5) / 10) * 100}%`;
+  const past = history.slice(-8);
+  return (
+    <div className="scorescale">
+      <div className="ss-bar" role="img" aria-label={`${score} on a scale from 5 to 15`}>
+        {past.slice(0, -1).map((h, i) => <i key={i} className="ss-past" style={{ left: pos(h.sip) }} />)}
+        <b className="ss-now" style={{ left: pos(score) }} />
+      </div>
+      <div className="ss-ends" aria-hidden="true"><span>5</span><span>15</span></div>
+      {past.length > 1 && (
+        <p className="ss-hist">{past.length > 2 ? `First: ${past[0].sip} · ` : ""}{`Last time: ${past.at(-2).sip} · This time: ${score}`}</p>
+      )}
+      {past.length > 1 && fmt && <ol className="ss-list">{past.map((h) => <li key={h.id || h.ts}><span>{fmt(h.ts)}</span><b>{h.sip}</b></li>)}</ol>}
+    </div>
+  );
+}
+
+/** Which third of the 5 to 15 bar a score sits in, for colouring the number to match it. */
+export const scoreTone = (v) => (v < 25 / 3 ? "green" : v < 35 / 3 ? "amber" : "red");
