@@ -61,7 +61,7 @@ async def main():
     await one("6 to 10"); await one("4 or more"); await one("Less than 4 glasses"); await pg.wait_for_timeout(300)
     await text("risk saved"); await pg.screenshot(path=S + "2-risk-saved.png", full_page=True)
     body = await dlg.inner_text()
-    assert "Saved" in body and "for your dentist" not in body and "What can affect a dry mouth" in body, body
+    assert "Saved" in body and "for your dentist" not in body and "What can affect your dry mouth" in body, body
     assert "Bladder tablets for urgency or leaking" in body and not re.search(r"\d+ ?pts|/100", body)
     await dlg.locator(".sheet-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     # Dry mouth assessment: score and the instrument's band, never called SIP
@@ -132,7 +132,7 @@ async def main():
     assert await pg.locator(".today-tiles .tt").count() == 4
     assert await pg.locator(".today-top").count() == 1, "one box on top: show your answers to a professional"
     assert await pg.locator(".helpbar").count() == 1
-    assert "things you told us about" in await pg.locator(".tt.t-learn").inner_text()
+    assert "things you told us" in await pg.locator(".tt.t-learn").inner_text()
     # Diary: mouth questions only, and the same note whatever is logged
     notes = []
     for pain in ["9", "0"]:
@@ -153,7 +153,7 @@ async def main():
     for t in ["Records", "Learn", "My plan", "Shop"]:
       await pg.click(f'nav >> text="{t}"'); await pg.wait_for_timeout(300); await text(t)
       if t == "Records":
-        assert "What can affect a dry mouth" in await pg.locator("main").inner_text()
+        assert "What can affect my dry mouth" in await pg.locator("main").inner_text()
         recs = await pg.locator("main").inner_text()
         assert not re.search(r"\b(minimal|mild|moderate|severe)\b", recs, re.I), "no severity bands for the patient"
         await pg.locator(".tt.t-sip").click(); await pg.wait_for_timeout(300)

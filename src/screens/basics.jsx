@@ -5,7 +5,7 @@ import { BASICS } from "../data/basics.js";
 export function BasicsBox({ trying = [], onOpen, who }) {
   return (
     <button type="button" className="basics-box tone-green" onClick={onOpen}>
-      <span className="basics-box-icon" aria-hidden="true"><Icon name="leaf" size={24} /></span>
+      <span className="basics-box-icon" aria-hidden="true"><Icon name="sparkle" size={24} /></span>
       <span><strong>Dry mouth basics</strong>
         <em>{trying.length ? `${who ? "Trying" : "You're trying"} ${trying.length} of ${BASICS.length}. Tap to change` : "Simple things that help most people with a dry mouth"}</em></span>
       <Icon name="chev" size={18} />

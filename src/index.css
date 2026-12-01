@@ -2006,3 +2006,62 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .home-compact .expect-icon, .home-compact .basics-box-icon { width: 34px; height: 34px; border-radius: 10px; }
 .home-compact .expect-icon svg, .home-compact .basics-box-icon svg { width: 20px; height: 20px; }
 .home-compact strong { font-size: calc(15.5px * var(--s)) !important; }
+
+/* ═══ Polish pass (Dec 2026): one design system on top of everything above ═══════════
+   1 Buttons: one solid primary (GC green), a clearly faded disabled state, white outline
+     for secondary actions.
+   2 Colour means a subject, the same everywhere: blue saliva and water, peach teeth,
+     lilac night, habits and treatment, green relief and care, amber food, rose symptoms.
+   6 Two card shapes (cards 20px, rows 16px), one padding scale, four text sizes.
+   10 Small confirmations when something is ticked or saved.                          */
+:root { --r-card: 20px; --r-row: 16px; --fs-title: calc(17px * var(--s)); --fs-body: calc(16px * var(--s)); --fs-small: calc(14px * var(--s)); }
+
+/* 1. Buttons */
+.btn.primary, .btn.solid { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); font-weight: 700; }
+.btn.primary:hover, .btn.solid:hover { background: var(--accent2); border-color: var(--accent2); }
+.btn.primary:active, .btn.solid:active { transform: scale(.98); }
+.btn.primary:disabled, .btn.solid:disabled { background: var(--soft); color: var(--ink3); border-color: var(--line); opacity: 1; transform: none; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--ink3); }
+@media (prefers-reduced-motion: reduce) { .btn.primary:active, .btn.solid:active { transform: none; } }
+
+/* 2. Colour by subject on Today and Records tiles */
+.tt.t-log  { background: var(--rose-bg); }  .tt.t-log > svg { background: var(--rose); color: var(--paper); }
+.tt.t-sip  { background: var(--dry-bg); }   .tt.t-sip > svg { color: var(--dry); }
+.tt.t-ph   { background: var(--dry-bg); }   .tt.t-ph > svg { color: var(--dry); }
+.tt.t-learn{ background: var(--lilac-bg); } .tt.t-learn > svg { color: var(--lilac); }
+.tt.t-teeth{ background: var(--peach-bg); } .tt.t-teeth > svg { color: var(--orange); }
+.tt.t-send { background: var(--soft); }     .tt.t-send > svg { color: var(--ink2); }
+/* The five dry mouth questions: neutral answers, no traffic-light colours. */
+.pick-row:not([class*="tone-"]) { background: var(--card); }
+
+/* 4 + 6. Cards: one title, one short line; same corners and padding everywhere */
+.tt { border-radius: var(--r-card); padding: 16px; min-height: 116px; gap: 6px; }
+.tt strong { font-size: var(--fs-title); line-height: 1.25; }
+.tt em { font-size: var(--fs-small); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.basics-box, .expect-card, .shop-card, .muco, .exp { border-radius: var(--r-card); }
+.basics-box em, .expect-card em { font-size: var(--fs-small); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.basics-box strong, .expect-card strong, .shop-card-text strong { font-size: var(--fs-title); }
+.home-compact .expect-card, .home-compact .basics-box, .basics-list li, .help-link, .lg-steps li > button { border-radius: var(--r-row); }
+.sheet-title { text-wrap: balance; line-height: 1.25; }
+h2.q { text-wrap: balance; }
+
+/* 8. Date of birth: room for "Day" */
+.dp-row { grid-template-columns: 1fr 1.5fr 1.15fr; }
+.dp-row select { padding-left: 10px; padding-right: 26px; }
+
+/* 10. Ticks pop; saved screens settle in */
+@keyframes mk-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.rt-item.done .rt-box svg, .pick-row.on .pick-dot, .basics-list li.on .btn svg { animation: mk-pop .22s ease-out; }
+@keyframes mk-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lite-saved-mark, .setup-done-icon { animation: mk-pop .35s ease-out both; }
+.lite-saved h2, .lite-saved .lede, .setup-done h2 { animation: mk-rise .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rt-item.done .rt-box svg, .pick-row.on .pick-dot, .basics-list li.on .btn svg, .lite-saved-mark, .setup-done-icon, .lite-saved h2, .lite-saved .lede, .setup-done h2 { animation: none; } }
+
+/* 9. A brand moment on the first screen: the mark, large, in a soft circle */
+.welcome-hero { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; margin: 8px 0 14px;
+  background: radial-gradient(circle at 50% 40%, var(--gc15, var(--tint)) 0%, var(--gc10, var(--tint)) 60%, transparent 72%); }
+.welcome-hero .brand-mark { animation: mk-float 1.1s ease-out both; }
+@keyframes mk-float { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
+.welcome-brand { font-size: calc(20px * var(--s)); margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .welcome-hero .brand-mark { animation: none; } }

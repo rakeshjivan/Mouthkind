@@ -114,7 +114,7 @@ export const EXPECT = {
         t("Follow your team's advice about drinking fluids and about sour sweets, as the timing they recommend can differ between centres."),
       ] },
       { when: "In the months after", items: [
-        t("For some people dryness lasts, or appears months later. Do your dry mouth check again in a few months so you can see any change.", "sunavala2022"),
+        t("For some people dryness lasts, or appears months later. Do your dry mouth assessment again in a few months so you can see any change.", "sunavala2022"),
         t("Brush twice a day with fluoride toothpaste, and see your dentist regularly.", "mercadante2021"),
       ] },
     ],
@@ -210,7 +210,7 @@ export const MUCOSITIS = {
     t("If eating is hard, ask to see a dietitian. Nutritional drinks can help you keep your strength up.", "ccaMouth2025"),
     t("Keep your lips moist with a lip balm. Take dentures out when your mouth is sore, and clean them every day.", "ccaMouth2025", "ohaRT"),
     t("Ask your team what they offer to prevent sores with your treatment, such as ice chips during some chemotherapy, low-level laser treatment, or an anti-inflammatory mouthwash during head and neck radiotherapy.", "elad2020"),
-    t("Record how sore your mouth is in the daily mouth check, so your team can see how you're going."),
+    t("Record how sore your mouth is in your mouth diary, so your team can see how you're going."),
   ],
   tell: t("Tell your team the same day if you can't eat or drink, the pain isn't controlled, you see white patches, or your mouth bleeds. A temperature of 38°C or more during chemotherapy is an emergency.", "ccaMouth2025", "healthdirectFN"),
 };

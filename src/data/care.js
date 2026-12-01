@@ -278,7 +278,7 @@ export const CARE_TOPICS = [
     refs: ["bernabe2016", "moynihan2014"],
   },
   {
-    id: "habits", icon: "user", title: "Change a few habits",
+    id: "habits", icon: "list", title: "Change a few habits",
     short: "Small changes that stop your mouth drying out.",
     forYou: (c) => has(c, "habits.smoke", "habits.vape", "habits.cannabis", "alcohol.high", "caffeine.high", "breathing.mouth", "breathing.cpap", "breathing.snore", "breathing.mad"),
     steps: [
@@ -339,7 +339,7 @@ export const CARE_TOPICS = [
     refs: ["buzalaf2012", "adaPregnancy", "pbbTeeth"],
   },
   {
-    id: "pregnancy", icon: "user", title: "Your mouth in pregnancy",
+    id: "pregnancy", icon: "heart", title: "Your mouth in pregnancy",
     short: "Gums change and snacking increases. A little extra care helps.",
     forYou: (c) => has(c, "conditions.pregnant", "conditions.pregnantSick"),
     steps: [
@@ -351,7 +351,7 @@ export const CARE_TOPICS = [
     refs: ["adaPregnancy", "adaAusGums", "pbbTeeth"],
   },
   {
-    id: "menopause", icon: "user", title: "Menopause and your mouth",
+    id: "menopause", icon: "heart", title: "Menopause and your mouth",
     short: "Lower oestrogen can mean less saliva and more decay.",
     forYou: (c) => has(c, "conditions.menopause", "medTypes.hrt"),
     steps: [
@@ -375,7 +375,7 @@ export const CARE_TOPICS = [
     refs: ["wolff2017", "ringstad2026", "lee2026"],
   },
   {
-    id: "dentist", icon: "user", title: "See your dentist regularly",
+    id: "dentist", icon: "calendar", title: "See your dentist regularly",
     short: "With a dry or acidic mouth, decay can start quickly.",
     forYou: (c) => c.ph === "flag" || c.risk === "veryhigh" || (c.sip ?? 0) >= 11 || c.decay === "high" || c.decay === "veryhigh",
     steps: [

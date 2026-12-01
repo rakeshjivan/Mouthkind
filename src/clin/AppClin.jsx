@@ -48,7 +48,7 @@ const TABS = [
   { id: "home", label: "Today", icon: "home" },
   { id: "tracker", label: "Records", icon: "chart" },
   { id: "learn", label: "Learn", icon: "book" },
-  { id: "plan", label: "My plan", icon: "leaf" },
+  { id: "plan", label: "My plan", icon: "clipboard" },
   { id: "shop", label: "Shop", icon: "cart" },
 ];
 
@@ -101,6 +101,12 @@ function TeethRec({ answers, who }) {
 
 const KNOWN = { known: "known to dry the mouth", reported: "dry mouth sometimes reported", no: "not known to dry the mouth", unknown: "not in our list: ask your pharmacist" };
 /** "5 things you told us about: medicines, health conditions and daily habits". */
+/** One short line for the Today tile: "7 things you told us". */
+export function factorShort(x) {
+  const n = x.groups.reduce((t, g) => t + g.rows.length, 0) + x.named.length;
+  return n ? `${n} thing${n === 1 ? "" : "s"} you told us` : "Nothing known to dry the mouth";
+}
+
 export function factorWords(x) {
   const n = x.groups.reduce((t, g) => t + g.rows.length, 0) + x.named.length;
   if (!n) return "Nothing you told us is known to dry the mouth";
@@ -112,8 +118,8 @@ export function factorWords(x) {
 
 function DryFactors({ x, who }) {
   return (
-    <section className="dryrec" aria-label="What can affect a dry mouth">
-      <h3 className="list-h first">What can affect a dry mouth</h3>
+    <section className="dryrec" aria-label={`What can affect ${who ? `${who}'s` : "your"} dry mouth`}>
+      <h3 className="list-h first">What can affect {who ? `${who}'s` : "your"} dry mouth</h3>
       <p className="soft-note">{x.none ? (x.unsure.length ? "Nothing you were sure of is known to dry the mouth." : "Nothing you told us is known to dry the mouth.") : `You told us about these${who ? ` for ${who}` : ""}. Each is known to affect saliva or to make a dry mouth more likely. This is general information, not a result. A dentist, doctor or pharmacist can go through it with ${who ? "you both" : "you"}.`}</p>
       {x.groups.map((g) => (
         <div key={g.id} className="dryrec-g">
@@ -224,9 +230,9 @@ export default function AppClin() {
   // Today: one box for the step that matters now, then the regular checks.
   const fx = risk ? dryFactors(risk.answers) : null;
   const tiles = (<>
-    <button type="button" className="tt t-sip" onClick={() => open("sip")}><Icon name="chart" size={24} /><strong>{who ? `${who}'s` : "My"} {freqFor(every).short} mouth check</strong><em>{lastSip ? (sipDue.due ? "Due now" : dueWords(sipDue)) : "5 quick questions"}</em></button>
-    <button type="button" className="tt t-ph" onClick={() => open("ph")}><Icon name="drop" size={24} /><strong>Check {who ? `${who}'s` : "my"} saliva pH</strong><em>{lastPh ? (phDue.due ? "Due now" : dueWords(phDue)) : "2 minutes with a test strip"}</em></button>
-    <button type="button" className="tt t-learn" onClick={() => open(risk ? "riskresult" : "risk")}><Icon name="user" size={24} /><strong>What can affect {who ? `${who}'s` : "my"} dry mouth</strong><em>{fx ? factorWords(fx) : "A few questions, about 2 minutes"}</em></button>
+    <button type="button" className="tt t-sip" onClick={() => open("sip")}><Icon name="chart" size={24} /><strong>{who ? `${who}'s` : "My"} dry mouth assessment</strong><em>{lastSip ? (sipDue.due ? "Due now" : dueWords(sipDue)) : `5 questions, ${freqFor(every).short}`}</em></button>
+    <button type="button" className="tt t-ph" onClick={() => open("ph")}><Icon name="drop" size={24} /><strong>Check {who ? `${who}'s` : "my"} saliva pH</strong><em>{lastPh ? (phDue.due ? "Due now" : dueWords(phDue)) : "2 minutes, with a strip"}</em></button>
+    <button type="button" className="tt t-learn" onClick={() => open(risk ? "riskresult" : "risk")}><Icon name="list" size={24} /><strong>What can affect {who ? `${who}'s` : "my"} dry mouth</strong><em>{fx ? factorShort(fx) : "About 2 minutes"}</em></button>
   </>);
   const top = signed ? <PlanFrom plan={signed} onOpen={() => setSheet("clinician")} onSee={() => go("plan")} onTeam={() => setSheet("forteam")} />
     : (
@@ -248,7 +254,7 @@ export default function AppClin() {
         {tab === "plan" && <PlanPage ctx={careCtx} plan={plan} profile={profile} setProfile={setProfile} open={open} setup={building ? setup : null} onSetup={continueSetup}
           onShop={() => go("shop")} onSend={send} clin={{ plan: signed, onOpen: () => setSheet("clinician") }} />}
         {tab === "tracker" && <Records entries={view} open={open} onDelete={delEntries} tiles={[
-          { id: "risk", cls: "t-learn", icon: "user", title: "What can affect a dry mouth", sub: risk ? `Medicines, health and habits, ${fmtDate(risk.ts)}` : "Medicines, health and habits. About 2 minutes", onTap: () => open(risk ? "riskresult" : "risk") },
+          { id: "risk", cls: "t-learn", icon: "list", title: "What can affect my dry mouth", sub: risk ? `Medicines, health and habits, ${fmtDate(risk.ts)}` : "Medicines, health and habits. About 2 minutes", onTap: () => open(risk ? "riskresult" : "risk") },
           { id: "teeth", cls: "t-teeth", icon: "tooth", title: "Your teeth and gums", sub: teeth ? `Saved ${fmtDate(teeth.ts)}` : "Sensitivity, gums, brushing and diet. About 2 minutes", onTap: () => open(teeth ? "teethresult" : "teeth") },
         ]} />}
         {tab === "me" && <Me profile={profile} setProfile={setProfile} prefs={prefs} setPrefs={setPrefs} open={open} onErase={erase} about={ABOUT} />}

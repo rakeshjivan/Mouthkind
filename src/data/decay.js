@@ -118,7 +118,7 @@ export const DECAY_QUESTIONS = [
   {
     id: "dry", type: "one", section: "Saliva", when: (a, ctx) => NAT(a) && !ctx.dry,
     text: "Does your mouth often feel dry?",
-    hint: "Your dry mouth check gives a better answer. This question is skipped once you've done it.",
+    hint: "Your dry mouth assessment gives a better answer. This question is skipped once you've done it.",
     options: [
       { v: "no", label: "No", pts: 0 },
       { v: "some", label: "Sometimes", as: "Mouth sometimes dry", pts: 4,
@@ -214,10 +214,10 @@ function contextFactors(ctx) {
   if (known) { /* dryness already counted through the cause */ }
   else if (ctx.sip != null && ctx.sip >= 11)
     out.push({ q: "ctx", v: "sip", label: "Dry mouth assessment: moderate to severe or worse", pts: 8, dryStrong: true, from: "sip",
-      why: "Your dry mouth check shows a lot of dryness. Less saliva means much less protection from decay.", refs: ["featherstone2021"] });
+      why: "Your dry mouth assessment shows a lot of dryness. Less saliva means much less protection from decay.", refs: ["featherstone2021"] });
   else if (ctx.sip != null && ctx.sip >= 8)
     out.push({ q: "ctx", v: "sip", label: "Dry mouth assessment: mild to moderate", pts: 4, from: "sip",
-      why: "Your dry mouth check shows some dryness, so your saliva protects your teeth less.", refs: ["featherstone2021"] });
+      why: "Your dry mouth assessment shows some dryness, so your saliva protects your teeth less.", refs: ["featherstone2021"] });
   else if (ctx.sip == null && (ctx.dryRisk === "high" || ctx.dryRisk === "veryhigh"))
     out.push({ q: "ctx", v: "dryrisk", label: "High risk of dry mouth", pts: 4, from: "risk",
       why: "Your dry mouth risk check shows a dry mouth is likely, which raises the risk of decay.", refs: ["featherstone2021"] });

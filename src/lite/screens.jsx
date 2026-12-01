@@ -159,11 +159,11 @@ export function Records({ entries, open, onDelete, tiles = [] }) {
           <button className="link-btn danger-text" onClick={() => onDelete([e.id])} aria-label={`Delete the result from ${fmtDate(e.ts)}`}><Icon name="trash" size={16} /></button></li>))}</ul>
     </details>);
   const all = [
-    { id: "diary", cls: "t-log", icon: "plus", title: "Mouth diary", value: d ? `Dryness ${d.dryness ?? "–"} · Pain ${d.pain ?? 0}` : null, sub: d ? `Last entry ${fmtShort(d.ts)}` : "No entries yet" },
+    { id: "diary", cls: "t-log", icon: "plus", title: "Mouth diary", value: d ? `Dryness ${d.dryness ?? "–"}, pain ${d.pain ?? 0}` : null, sub: d ? `Last entry ${fmtShort(d.ts)}` : "No entries yet" },
     { id: "sip", cls: "t-sip", icon: "chart", title: "Dry mouth assessment", value: s ? `${s.sip} of 15` : null, sub: s ? `Out of 15, ${fmtShort(s.ts)}` : "No scores yet" },
     ...tiles,
     { id: "ph", cls: "t-ph", icon: "drop", title: "Saliva pH", value: p ? `pH ${p.ph.toFixed(1)}` : null, sub: p ? `Last test ${fmtShort(p.ts)}` : "No results yet" },
-    { id: "report", cls: "t-send", icon: "doc", title: "Show my care team", sub: "A one-page summary to print or save as a PDF", onTap: () => open("report") },
+    { id: "report", cls: "t-send", icon: "doc", title: "Summary for my care team", sub: "One page to print or save", onTap: () => open("report") },
   ];
   return (
     <div className="screen">

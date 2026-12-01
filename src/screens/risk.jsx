@@ -178,7 +178,7 @@ export function RiskResult({ entry, onClose, onCare, onRedo, plan, next }) {
           <h3>What to do next</h3>
           <p>Even without symptoms, a higher risk means your teeth need extra protection. Your Care tab now shows the steps that matter most for you.</p>
           {onCare && <button className="btn primary big" onClick={onCare}><Icon name="leaf" /> See what helps</button>}
-          <p className="soft-note">Testing your saliva pH and doing the dry mouth check regularly shows whether anything is changing.</p>
+          <p className="soft-note">Testing your saliva pH and doing the dry mouth assessment regularly shows whether anything is changing.</p>
         </section>
       )}
 
