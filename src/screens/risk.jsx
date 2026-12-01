@@ -8,6 +8,7 @@ import { ProductImage } from "../components/productImage.jsx";
 import { PRODUCTS } from "../data/products.js";
 import { fmtDate, load, save } from "../lib/store.js";
 import { infoFor } from "../data/optionInfo.js";
+import { EDITION } from "../edition.js";
 import { about, forCarer } from "../lib/voice.js";
 
 /** The dry mouth risk check. Answers already in Me (age, gender) are used instead of asked. */
@@ -55,20 +56,17 @@ export function RiskFlow({ last, onClose, onSave, onCare, plan, next: nextStep, 
   if (saved) return model.Result({ entry: saved, onClose, onCare, plan, next: nextStep,
     onRedo: () => { setEditId(saved.id); setSaved(null); setI(0); } });
 
-  const picked = q.type === "many" || q.type === "lookup" ? ans[q.id] || [] : ans[q.id];
+  const picked = q.type === "lookup" ? ans[q.id] || [] : ans[q.id];
+  // Every screen moves on with Next, once it has an answer. "None of these" is one of the
+  // answers on tick-any screens; the medicine names are optional.
+  const answered = q.type === "lookup" || (q.type === "many" ? Array.isArray(picked) : picked != null);
   return (
     <Sheet title={model.title} onClose={onClose}
       progress={{ of: qs.length, at: i, label: parts.length > 1 ? `Part ${part + 1} of ${parts.length}` : `${i + 1} of ${qs.length}` }}
-      footer={(i > 0 || q.type !== "one" || picked != null) ? (<>
+      footer={<>
         {i > 0 && <button className="btn ghost" onClick={() => setI(i - 1)}><Icon name="back" size={18} /> Back</button>}
-        {q.type === "lookup" ? (
-          <button className="btn primary big" onClick={() => next()}>{picked.length ? "Next" : "Skip"}</button>
-        ) : q.type === "many" ? (
-          <button className="btn primary big" onClick={() => { if (picked.length) return next(); const a = { ...ans, [q.id]: [] }; setAns(a); next(a); }}>{picked.length ? (lastQ ? "See my result" : "Next") : q.none}</button>
-        ) : picked != null ? (
-          <button className="btn primary big" onClick={() => next()}>{lastQ ? "See my result" : "Next"}</button>
-        ) : null}
-      </>) : null}>
+        <button className="btn primary big" disabled={!answered} onClick={() => next()}>{lastQ ? (EDITION === "full" ? "See my result" : "Save") : "Next"}</button>
+      </>}>
       <p className="eyebrow-q">{section}</p>
       <h2 className="q">{q.text}</h2>
       {q.hint && <p className="lede tight">{q.hint}</p>}
@@ -76,9 +74,9 @@ export function RiskFlow({ last, onClose, onSave, onCare, plan, next: nextStep, 
         <MedLookup value={picked} onChange={(list) => setAns({ ...ans, medList: list })} />
       ) : q.type === "one" ? (
         <Pick options={q.options} value={picked} info={model.info && ((o) => model.info(asked, o))}
-          onPick={(v) => { const a = { ...ans, [q.id]: v }; setAns(a); setTimeout(() => next(a), 180); }} />
+          onPick={(v) => setAns({ ...ans, [q.id]: v })} />
       ) : (
-        <TickRows key={q.key || q.id} options={q.options} value={picked} info={model.info && ((o) => model.info(asked, o))} onChange={(v) => setAns({ ...ans, [q.id]: v })} />
+        <TickRows key={q.key || q.id} options={q.options} none={q.none} value={picked} info={model.info && ((o) => model.info(asked, o))} onChange={(v) => setAns({ ...ans, [q.id]: v })} />
       )}
     </Sheet>
   );

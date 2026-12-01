@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Icon, Sheet, Sources } from "../components/ui.jsx";
+import { Pick } from "../components/kit.jsx";
 import { PRODUCTS } from "../data/products.js";
 import { ProductImage } from "../components/productImage.jsx";
 import { FOLLOWUPS, answerQuestion, optionsFor } from "../data/engine.js";
@@ -11,6 +12,7 @@ import { theirs } from "../lib/voice.js";
 /** One question at a time, asked only when the answer changes the advice. */
 export function AskCard({ q, m, profile, setProfile, onPlan, compact, left = 0, flow }) {
   const [pick, setPick] = useState([]);
+  const [one, setOne] = useState(null); // in setup, a single answer is chosen, then Next
   const [thanks, setThanks] = useState(null);
   if (thanks && (!q || q.id !== thanks)) {
     return (
@@ -26,7 +28,7 @@ export function AskCard({ q, m, profile, setProfile, onPlan, compact, left = 0, 
     );
   }
   if (!q) return null;
-  const save = (v) => { setProfile(answerQuestion(profile, q, v, m)); setPick([]); if (!flow) setThanks(q.id); };
+  const save = (v) => { setProfile(answerQuestion(profile, q, v, m)); setPick([]); setOne(null); if (!flow) setThanks(q.id); };
   const many = q.many;
   return (
     <section className={`ask${compact ? " compact" : ""}`} aria-label="A question for you">
@@ -40,6 +42,8 @@ export function AskCard({ q, m, profile, setProfile, onPlan, compact, left = 0, 
             return <button key={o.v} type="button" className={`chip${on ? " on" : ""}`} aria-pressed={on} onClick={toggle}>{on && <Icon name="check" size={16} stroke={3} />}{m.who ? theirs(o.label) : o.label}</button>;
           })}
         </div>
+      ) : flow ? (
+        <Pick options={optionsFor(q, m).map((o) => ({ v: o.v, label: m.who ? theirs(o.label) : o.label }))} value={one} onPick={setOne} />
       ) : (
         <div className="ask-opts">
           {optionsFor(q, m).map((o) => <button key={o.v} type="button" className="btn ghost ask-opt" onClick={() => save(o.v)}>{m.who ? theirs(o.label) : o.label}</button>)}
@@ -48,7 +52,8 @@ export function AskCard({ q, m, profile, setProfile, onPlan, compact, left = 0, 
       <details className="ask-why"><summary>Why we're asking</summary><p>{q.why}</p>{q.refs?.length > 0 && <Sources refs={q.refs} />}</details>
       <div className="ask-foot">
         <span />
-        {many && <button className="btn primary" disabled={!pick.length} onClick={() => save(pick)}>Save</button>}
+        {many && <button className="btn primary" disabled={!pick.length} onClick={() => save(pick)}>{flow ? "Next" : "Save"}</button>}
+        {flow && !many && <button className="btn primary" disabled={one == null} onClick={() => save(one)}>Next</button>}
       </div>
     </section>
   );
@@ -181,7 +186,7 @@ export function SetupQuestions({ summary, q: nextQ, m, left, profile, setProfile
         <div className="setup-done">
           <span className="setup-done-icon"><Icon name="check" size={30} stroke={2.6} /></span>
           <h2 className="q">{clin ? "All done" : refining ? "Your plan is updated" : "Your plan is ready"}</h2>
-          <p className="lede">{clin ? "Your answers are saved on this phone. When you see a dentist or another health professional, hand them your phone so they can choose your plan." : "It's built from your checks and answers, and it updates as you add results."}</p>
+          <p className="lede">{clin ? (m.who ? `${m.who}'s answers are saved on this phone. When you see a dentist or another health professional, hand them the phone so they can choose ${m.who}'s plan.` : "Your answers are saved on this phone. When you see a dentist or another health professional, hand them your phone so they can choose your plan.") : "It's built from your checks and answers, and it updates as you add results."}</p>
           {clin && summary}
         </div>
       )}

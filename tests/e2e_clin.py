@@ -35,16 +35,23 @@ async def main():
     await pg.locator(".setup-card .btn").click(); await pg.wait_for_timeout(400)
     # Dry mouth questions: age and gender first (not filled in on the welcome screens here)
     assert "Part 1 of" in await pg.locator(".sheet-count").inner_text()
-    await dlg.get_by_role("button", name="65 to 79", exact=True).click(); await pg.wait_for_timeout(400)
-    await dlg.get_by_role("button", name="Woman or female", exact=True).click(); await pg.wait_for_timeout(400)
-    await btn("None of these").click(); await pg.wait_for_timeout(250)
+    # Every screen moves on with Next (or Save on the last); nothing jumps ahead on its own.
+    go = lambda: dlg.locator(".sheet-foot .btn.primary").click()
+    async def one(name):
+      await dlg.get_by_role("button", name=name, exact=True).click(); await pg.wait_for_timeout(150)
+      await go(); await pg.wait_for_timeout(250)
+    await dlg.get_by_role("button", name="65 to 79", exact=True).click(); await pg.wait_for_timeout(300)
+    assert await dlg.get_by_role("heading", name="How old are you?").count() == 1, "picking an answer doesn't move on by itself"
+    await go(); await pg.wait_for_timeout(250)
+    await one("Woman or female")
+    assert await dlg.locator(".sheet-foot .btn.primary").is_disabled(), "Next waits for an answer"
+    await one("None of these")
     await dlg.get_by_role("button", name="Bladder urgency or leaking", exact=True).click(); await btn("Next").click(); await pg.wait_for_timeout(250)
-    await btn("Skip").click(); await pg.wait_for_timeout(250)
-    await dlg.get_by_role("button", name="3 or 4", exact=True).click(); await pg.wait_for_timeout(400)
-    for _ in range(3): await btn("None of these").click(); await pg.wait_for_timeout(250)
-    await dlg.get_by_role("button", name="6 to 10", exact=True).click(); await pg.wait_for_timeout(400)
-    await dlg.get_by_role("button", name="4 or more", exact=True).click(); await pg.wait_for_timeout(400)
-    await dlg.get_by_role("button", name="Less than 4 glasses", exact=True).click(); await pg.wait_for_timeout(600)
+    await btn("Next").click(); await pg.wait_for_timeout(250)  # medicine names are optional
+    await one("3 or 4")
+    await one("None of these"); await one("None of these")
+    await pg.screenshot(path=S + "2a-habits-none.png"); await one("I don't smoke, vape or use cannabis")
+    await one("6 to 10"); await one("4 or more"); await one("Less than 4 glasses"); await pg.wait_for_timeout(300)
     await text("risk saved"); await pg.screenshot(path=S + "2-risk-saved.png", full_page=True)
     body = await dlg.inner_text()
     assert "Saved" in body and "for your dentist" not in body and "What can affect a dry mouth" in body, body
@@ -55,19 +62,19 @@ async def main():
     await btn("Start").click(); await pg.wait_for_timeout(250)
     for i, v in enumerate(["Often", "Often", "Sometimes", "Often", "Often"]):
       if i == 1: await pg.screenshot(path=S + "3a-sip-q.png")
-      await dlg.get_by_role("button", name=v).first.click(); await pg.wait_for_timeout(350)
+      await dlg.get_by_role("button", name=v).first.click(); await pg.wait_for_timeout(150); await go(); await pg.wait_for_timeout(300)
     await pg.wait_for_timeout(300); await text("sip"); await pg.screenshot(path=S + "3-sip.png")
     assert "Saved to your records" in await dlg.inner_text()
     await dlg.locator(".sheet-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     # Teeth and gums: no score, answers saved with an explanation each
     assert "tooth decay check" not in (await dlg.inner_text()).lower()
     pick = lambda t: dlg.get_by_role("button", name=t, exact=True)
-    await pick("Yes, all or most of them").click(); await pg.wait_for_timeout(400)
+    await pick("Yes, all or most of them").click(); await go(); await pg.wait_for_timeout(400)
     await dlg.get_by_role("button", name="What Sensitive to hot, cold or sweet means for your mouth", exact=True).click(); await pg.wait_for_timeout(200)
     await pg.screenshot(path=S + "3a-infopop.png"); assert "enamel" in await pg.locator(".infopop").inner_text(); await pg.get_by_role("button", name="Got it").click(); await pg.wait_for_timeout(150)
     await pick("Sensitive to hot, cold or sweet").click(); await btn("Next").click(); await pg.wait_for_timeout(400)
     for t in ["Sometimes", "Twice a day or more", "Yes", "Every day", "Once or twice a day", "Rarely", "In the last year"]:
-      await pick(t).first.click(); await pg.wait_for_timeout(400)
+      await pick(t).first.click(); await go(); await pg.wait_for_timeout(400)
     body = await dlg.inner_text(); await pg.screenshot(path=S + "3b-teeth-saved.png", full_page=True)
     assert "Your teeth and gums" in body and not re.search(r"\bpts\b|/100|risk", body, re.I), body
     await dlg.locator(".sheet-foot .btn.primary").click(); await pg.wait_for_timeout(400)
@@ -81,9 +88,9 @@ async def main():
     await btn("Save and continue").click(); await pg.wait_for_timeout(500)
     n = 0
     while await dlg.locator(".ask").count() and n < 12:
-      a = dlg.locator(".ask"); opt = a.locator(".ask-opt")
-      if await opt.count(): await opt.first.click()
-      else: await a.locator(".chip").first.click(); await a.get_by_role("button", name="Save").click()
+      a = dlg.locator(".ask"); opt = a.locator(".pick-row")
+      if await opt.count(): await opt.first.click(); await a.get_by_role("button", name="Next").click()
+      else: await a.locator(".chip").first.click(); await a.get_by_role("button", name="Next").click()
       n += 1; await pg.wait_for_timeout(350)
     await text("setup done"); await pg.screenshot(path=S + "5-done.png")
     assert "All done" in await dlg.inner_text()

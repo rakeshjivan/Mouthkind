@@ -110,7 +110,10 @@ export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp
     <Sheet title="Dry mouth assessment" onClose={onClose}
       progress={intro ? null : { of: 5, at: k, label: `${k + 1} of 5` }}
       footer={intro ? <button className="btn primary big" onClick={() => setK(0)}>Start</button>
-        : k > 0 ? <button className="btn ghost" onClick={() => setK(k - 1)}><Icon name="back" size={18} /> Back</button> : null}>
+        : <>
+          {k > 0 && <button className="btn ghost" onClick={() => setK(k - 1)}><Icon name="back" size={18} /> Back</button>}
+          <button className="btn primary big" disabled={items[k] == null} onClick={() => (k === 4 ? finish(items) : setK(k + 1))}>{k === 4 ? "Save" : "Next"}</button>
+        </>}>
       {intro ? (
         <div className="intro">
           <div className="intro-mark dry"><Icon name="drop" size={28} /></div>
@@ -122,10 +125,7 @@ export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp
         <p className="eyebrow-q">{f.recall}</p>
         <h2 className="q">{SIP_QUESTIONS[k]}</h2>
         <Pick options={SIP_OPTIONS.map((o) => ({ v: o.v, label: o.label, hint: o.hint, tone: ["", "green", "amber", "red"][o.v] }))} value={items[k]}
-          onPick={(v) => {
-            const all = items.map((x, j) => (j === k ? v : x)); setItems(all);
-            setTimeout(() => (k === 4 ? finish(all) : setK(k + 1)), 180);
-          }} />
+          onPick={(v) => setItems(items.map((x, j) => (j === k ? v : x)))} />
       </>)}
     </Sheet>
   );

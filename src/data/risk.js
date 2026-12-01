@@ -143,7 +143,7 @@ export const RISK_QUESTIONS = [
   {
     id: "medFor", type: "many", section: "Medicines", text: "Do you take any medicines for these conditions?",
     hint: "Tick any that apply. Include tablets, inhalers, injections or patches you use most days.",
-    none: "No regular medicines",
+    none: "I don't take regular medicines",
     options: [...MED_PURPOSES.map(({ v, label, hint }) => ({ v, label, hint, pts: 0 })), { v: "unsure", label: "I take medicines but I'm not sure what for", pts: 0 }],
   },
   {
@@ -231,7 +231,7 @@ export const RISK_QUESTIONS = [
     ],
   },
   {
-    id: "habits", type: "many", section: "Everyday habits", text: "Do any of these apply to you?", none: "None of these",
+    id: "habits", type: "many", section: "Everyday habits", text: "Do any of these apply to you?", none: "I don't smoke, vape or use cannabis",
     options: [
       { v: "smoke", label: "I smoke", as: "Smoking", pts: 5, why: "Smokers make less saliva and report a dry mouth more often.", refs: ["rad2010", "nigar2022", "chaffee2026"] },
       { v: "vape", label: "I vape", as: "Vaping", pts: 4, why: "Daily vaping is linked with a dry mouth almost twice as often.", refs: ["chaffee2026"] },
