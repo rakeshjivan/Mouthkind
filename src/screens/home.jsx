@@ -1,3 +1,4 @@
+import { expectFor, expectLabel } from "../data/expect.js";
 import { Icon } from "../components/ui.jsx";
 import { BrandMark } from "../components/brandMark.jsx";
 import { phColor, sipLevel } from "../data/clinical.js";
@@ -171,7 +172,7 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         </div>
         <h1 className="display hello-line" style={{ "--chars": greeting.length }}>{greeting}</h1>
         {who && <p className="carer-line">Looking after {who}'s mouth</p>}
-        {tx && <button type="button" className="tx-line" onClick={() => open("journey")}><span>{tx.title} · {tx.when}</span><b>What to expect <Icon name="chev" size={15} /></b></button>}
+        {tx && !clin && <button type="button" className="tx-line" onClick={() => open("journey")}><span>{tx.title} · {tx.when}</span><b>What to expect <Icon name="chev" size={15} /></b></button>}
         {progress && !building && <p className={`progress-line${progress.good ? " good" : ""}`}>{progress.text}</p>}
       </header>
 
@@ -182,6 +183,14 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         </section>
       )}
 
+      {cancer && clin && (
+        <button type="button" className="expect-card tone-lilac" onClick={() => open("journey")}>
+          <span className="expect-icon" aria-hidden="true"><Icon name="calendar" size={24} /></span>
+          <span><strong>What to expect with {expectLabel(expectFor(profile.treatments))}</strong>
+            <em>Before, during and after treatment, and what helps</em></span>
+          <Icon name="chev" size={18} />
+        </button>
+      )}
       {building ? (<>
         {/* New users get the basics straight away, then the risk check. */}
         {clin?.basics}

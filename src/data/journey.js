@@ -127,7 +127,7 @@ function rtCard(p, now, stage) {
   const base = { id: "rt", title: "Radiotherapy to the head or neck" };
   if (s.stage === "before") return { ...base, when: s.daysToGo ? `Starts in ${s.daysToGo} day${s.daysToGo === 1 ? "" : "s"}` : "Before you start", items: [
     { t: "See your dentist now for a full check-up: decay, broken teeth or fillings, gums and any infection. If a tooth does need to come out, it's done at least 2 weeks before radiotherapy so the gum can heal.", refs: ["peterson2024"] },
-    { t: "Ask your dentist about a high-fluoride toothpaste or fluoride trays, and start GC Tooth Mousse™ Plus after brushing, morning and night.", refs: ["nciPdqHp", "featherstone2021"] },
+    { t: "Ask your dentist about a high-fluoride toothpaste or fluoride trays, and about a calcium and phosphate tooth creme after brushing, morning and night.", refs: ["nciPdqHp", "featherstone2021"] },
     { t: "Do your dry mouth check and a pH test now. Having a starting point makes later changes easy to see." },
     { t: "Check how wide you can open your mouth (the finger test in Tools), so any stiffness later is spotted early.", refs: ["nciPdqHp"] },
   ], next: "Soreness usually begins around the second week of treatment." };
@@ -142,7 +142,7 @@ function rtCard(p, now, stage) {
     { t: "Ask your team about pain relief, and take it before meals so eating is easier." },
     { t: "Choose soft, moist foods: soup, yoghurt, custard, mashed vegetables. Avoid spicy, acidic, crunchy and very hot foods.", refs: ["ccaMouth2025"] },
     { t: "Keep rinsing and brushing gently, even when it's sore. A clean mouth heals better.", refs: ["elad2020"] },
-    { t: "Use GC Dry Mouth Gel before meals and at bedtime if your mouth is dry." },
+    { t: "A saliva gel before meals and at bedtime can help if your mouth is dry." },
   ], next: "Soreness can stay at its worst for a week or two after the last treatment, then heals." };
   if (s.stage === "justAfter") return { ...base, when: `${s.weeksAfter} week${s.weeksAfter === 1 ? "" : "s"} after treatment`, items: [
     { t: "Soreness can stay at its worst for a week or two after treatment ends, then heals over the following weeks.", refs: ["lalla2008"] },
@@ -151,7 +151,7 @@ function rtCard(p, now, stage) {
   ], next: "Dryness may slowly improve over months, but often doesn't fully go." };
   if (s.stage === "after") return { ...base, when: s.monthsAfter ? `About ${s.monthsAfter} month${s.monthsAfter === 1 ? "" : "s"} after` : "In the year after", items: [
     { t: "Dryness may improve slowly over months but often doesn't fully recover. Keep tracking it here." },
-    { t: "Use fluoride every day (high-fluoride toothpaste or trays) and GC Tooth Mousse™ Plus after brushing, morning and night. A dry mouth decays fast.", refs: ["nciPdqHp", "featherstone2021"] },
+    { t: "Use fluoride every day (high-fluoride toothpaste or trays) and a calcium and phosphate tooth creme after brushing, morning and night. A dry mouth decays fast.", refs: ["nciPdqHp", "featherstone2021"] },
     { t: "Check how wide you can open once a month. If it's getting harder, ask about jaw exercises. They help once stiffness starts.", refs: ["shao2020"] },
     { t: "See your dentist every 3 to 6 months." },
   ], always: ORN };
