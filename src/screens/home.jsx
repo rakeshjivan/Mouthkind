@@ -200,14 +200,16 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
       </>) : (<>
         {expectCard}
         {clin ? (<>
-          {/* One box on top for the step that matters now, then four boxes, then help. */}
+          {/* The step that matters now, then today's ticks (what people open the app for),
+              then the four regular checks, the basics and help. */}
           {clin.top}
+          {routine.length > 0 && <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title={clin.plan ? undefined : "What I'm trying today"} />}
           <div className="today-tiles">
             <button type="button" className={`tt t-log${due ? " due" : ""}`} onClick={() => open("daily")}><Icon name="plus" size={24} stroke={2.6} />
-              <strong>{dailyToday ? "Today's mouth log" : `Log how ${who ? `${who}'s` : "my"} mouth feels`}</strong>
-              <em>{dailyToday ? [daily.dryness != null && `Dryness ${daily.dryness}`, daily.pain != null && `Pain ${daily.pain}`].filter(Boolean).join(" · ") + " · Update"
-              : due ? (since != null && since >= 2 ? `Last logged ${since} days ago · under a minute` : "Not logged yet · under a minute")
-              : `Logged ${since === 1 ? "yesterday" : `${since} days ago`} · next in ${7 - since} day${7 - since === 1 ? "" : "s"}`}</em></button>
+              <strong>{who ? `${who}'s` : "My"} mouth diary</strong>
+              <em>{dailyToday ? "Written today. Tap to update"
+              : due ? (since != null && since >= 2 ? `Last written ${since} days ago` : "Write today, under a minute")
+              : `Written ${since === 1 ? "yesterday" : `${since} days ago`}`}</em></button>
             {clin.tiles}
           </div>
         </>        ) : (
@@ -224,7 +226,7 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         )}
         {clin?.basics}
         {clin?.help}
-        <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title={clin && !clin.plan ? "What I'm trying today" : undefined} />
+        {!clin && <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} />}
       </>)}
     </div>
   );

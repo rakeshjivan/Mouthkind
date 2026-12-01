@@ -3,6 +3,10 @@ import { Icon } from "../components/ui.jsx";
 import { routineView } from "../data/routine.js";
 
 /** Today's routine: the part of the day it is now is open and marked "Now"; the others fold. */
+// A tiny confirmation when something is ticked: a light vibration where the phone supports it
+// (Android), alongside the check's pop animation in CSS.
+const buzz = () => { try { navigator.vibrate?.(12); } catch { /* not supported */ } };
+
 export function RoutineCard({ routine, done, onTick, onWhy, title = "Your routine today" }) {
   const slots = routineView(routine, done);
   const [openIds, setOpenIds] = useState(() => slots.filter((s) => s.current).map((s) => s.id));
@@ -31,7 +35,7 @@ export function RoutineCard({ routine, done, onTick, onWhy, title = "Your routin
             {s.items.map((it) => (
               <div key={it.id} className={`rt-item${it.done ? " done" : ""}`}>
                 <label>
-                  <input type="checkbox" checked={it.done} onChange={() => onTick(it.id)} />
+                  <input type="checkbox" checked={it.done} onChange={() => { if (!it.done) buzz(); onTick(it.id); }} />
                   <span className="rt-box" aria-hidden="true">{it.done && <Icon name="check" size={16} stroke={3.2} />}</span>
                   <span className="rt-text">{it.text}</span>
                 </label>

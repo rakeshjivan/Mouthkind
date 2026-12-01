@@ -89,7 +89,7 @@ export function DailyResult({ entry, profile, onClose, onUsed, followUp, onLearn
   const phone = profile.team?.phone24;
   const tips = t.tips.map((k) => DAILY_TIPS[k]);
   return (
-    <Sheet title="Today's mouth log" onClose={onClose}
+    <Sheet title="Mouth diary" onClose={onClose}
       footer={<>
         {onUsed && <button className="btn ghost" onClick={onUsed}>Log what I used</button>}
         <button className="btn primary big" onClick={onClose}>Done</button>

@@ -48,7 +48,8 @@ export function Welcome({ profile, onDone }) {
         </div>
 
         {at === "who" && (<>
-          <p className="brand welcome-brand"><BrandMark size={22} />Mouthkind</p>
+          <div className="welcome-hero" aria-hidden="true"><BrandMark size={76} /></div>
+          <p className="brand welcome-brand">Mouthkind</p>
           <h1 className="display">Keep track of a dry mouth.</h1>
           <p className="lede">Record how your mouth feels, keep your results in one place, and share them with a health professional. Everything stays on this phone.</p>
           <h2 className="q welcome-q">Who is using Mouthkind?</h2>

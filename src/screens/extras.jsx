@@ -124,7 +124,7 @@ export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp
       ) : (<>
         <p className="eyebrow-q">{f.recall}</p>
         <h2 className="q">{SIP_QUESTIONS[k]}</h2>
-        <Pick options={SIP_OPTIONS.map((o) => ({ v: o.v, label: o.label, hint: o.hint, tone: ["", "green", "amber", "red"][o.v] }))} value={items[k]}
+        <Pick options={SIP_OPTIONS.map((o) => ({ v: o.v, label: o.label, hint: o.hint }))} value={items[k]}
           onPick={(v) => setItems(items.map((x, j) => (j === k ? v : x)))} />
       </>)}
     </Sheet>

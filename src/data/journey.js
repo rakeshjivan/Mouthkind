@@ -92,7 +92,7 @@ export function journey(p, now = Date.now(), { general = false } = {}) {
   ] });
   if (hasTx(p, "rai")) out.cards.push({ id: "rai", title: "Radioactive iodine", when: "In the weeks after", items: [
     { t: "Radioactive iodine can make the salivary glands sore or swollen and the mouth dry, sometimes for good.", refs: ["sunavala2022"] },
-    { t: "Do your dry mouth check now and again in a few months, so you can see any change." },
+    { t: "Do your dry mouth assessment now and again in a few months, so you can see any change." },
   ] });
   if (hasTx(p, "bone")) out.cards.push({ id: "bone", title: "Bone-strengthening medicines", when: "During and for years after", items: [
     { t: "These medicines protect bones, but rarely the jaw bone can fail to heal after a tooth is taken out (osteonecrosis of the jaw).", refs: ["yarom2019", "ruggiero2022"] },
@@ -128,14 +128,14 @@ function rtCard(p, now, stage) {
   if (s.stage === "before") return { ...base, when: s.daysToGo ? `Starts in ${s.daysToGo} day${s.daysToGo === 1 ? "" : "s"}` : "Before you start", items: [
     { t: "See your dentist now for a full check-up: decay, broken teeth or fillings, gums and any infection. If a tooth does need to come out, it's done at least 2 weeks before radiotherapy so the gum can heal.", refs: ["peterson2024"] },
     { t: "Ask your dentist about a high-fluoride toothpaste or fluoride trays, and about a calcium and phosphate tooth creme after brushing, morning and night.", refs: ["nciPdqHp", "featherstone2021"] },
-    { t: "Do your dry mouth check and a pH test now. Having a starting point makes later changes easy to see." },
+    { t: "Do your dry mouth assessment and a pH test now. Having a starting point makes later changes easy to see." },
     { t: "Check how wide you can open your mouth (the finger test in Tools), so any stiffness later is spotted early.", refs: ["nciPdqHp"] },
   ], next: "Soreness usually begins around the second week of treatment." };
   if (s.stage === "during" && s.week <= 2) return { ...base, when: `Week ${s.week} of ${s.of}`, items: [
     { t: "Taste and saliva may start to change. This is expected.", refs: ["lalla2008"] },
     { t: "Start rinsing at least 4 times a day: ¼ teaspoon bicarbonate of soda in a cup of warm water. Swish, then spit.", refs: ["canberraHN", "elad2020"] },
     { t: "Keep brushing gently with a soft brush and mild fluoride toothpaste after meals and at bedtime.", refs: ["ccaMouth2025"] },
-    { t: "Do the daily mouth check. It takes 10 seconds and shows your team how you're going." },
+    { t: "Write in your mouth diary each day. It takes under a minute and shows your team how you're going." },
   ], next: "Soreness usually builds from about week 2 or 3 as the dose adds up." };
   if (s.stage === "during") return { ...base, when: `Week ${s.week} of ${s.of}`, items: [
     { t: "Soreness often builds now and can be worst towards the end of treatment. You're not doing anything wrong.", refs: ["lalla2008"] },
@@ -180,7 +180,7 @@ function chemoCard(p, now, general) {
   ], always };
   if (d <= 14) return { ...base, when: `Day ${d} after treatment`, items: [
     { t: d < 7 ? "Sores may be starting now. The worst days are usually 7 to 14." : "These are usually the worst days for mouth sores (days 7 to 14).", refs: ["nciPdqHp"] },
-    { t: "Do the daily mouth check, and use pain relief before meals if eating hurts." },
+    { t: "Write in your mouth diary each day, and use pain relief before meals if eating hurts." },
     { t: "Soft, moist, bland foods are easiest. Avoid spicy, acidic and crunchy foods.", refs: ["ccaMouth2025"] },
   ], always };
   return { ...base, when: `Day ${d} after treatment`, items: [
