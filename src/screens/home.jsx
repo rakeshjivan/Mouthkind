@@ -163,6 +163,14 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
   const since = daysSinceLog(entries);
   const tx = cancer ? journey(profile, Date.now(), { general: !!clin }).cards[0] : null;
 
+  const expectCard = cancer && clin ? (
+    <button type="button" className="expect-card tone-lilac" onClick={() => open("journey")}>
+      <span className="expect-icon" aria-hidden="true"><Icon name="calendar" size={24} /></span>
+      <span><strong>What to expect with {expectLabel(expectFor(profile.treatments))}</strong>
+        <em>Before, during and after treatment, and what helps</em></span>
+      <Icon name="chev" size={18} />
+    </button>
+  ) : null;
   return (
     <div className="screen home5">
       <header className="brand-head">
@@ -183,20 +191,14 @@ export function Home({ profile, entries, prefs, open, go, plan = [], setup, onSe
         </section>
       )}
 
-      {cancer && clin && (
-        <button type="button" className="expect-card tone-lilac" onClick={() => open("journey")}>
-          <span className="expect-icon" aria-hidden="true"><Icon name="calendar" size={24} /></span>
-          <span><strong>What to expect with {expectLabel(expectFor(profile.treatments))}</strong>
-            <em>Before, during and after treatment, and what helps</em></span>
-          <Icon name="chev" size={18} />
-        </button>
-      )}
       {building ? (<>
-        {/* New users get the basics straight away, then the risk check. */}
-        {clin?.basics}
+        {/* During setup the questions come first: one clear thing to do. The basics and What to
+            expect sit underneath as compact rows, then become full cards once setup is done. */}
         <SetupCard setup={setup} onSetup={onSetup} clin={!!clin} who={who} />
+        <div className="home-compact">{expectCard}{clin?.basics}</div>
         {clin && routine.length > 0 && <RoutineCard routine={routine} done={ticks} onTick={onTick} onWhy={onWhy} title="What I'm trying today" />}
       </>) : (<>
+        {expectCard}
         {clin ? (<>
           {/* One box on top for the step that matters now, then four boxes, then help. */}
           {clin.top}
