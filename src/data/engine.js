@@ -235,7 +235,7 @@ export const FOLLOWUPS = [
     when: (m) => sipNow(m) >= 8 && !m.usedNow.has("gc-dmg"),
   },
   {
-    id: "dryTime", pri: () => 56, again: 90,
+    id: "dryTime", pri: () => 61, again: 90, // asked before the gel and allergy questions
     text: (m) => T(m, "When is your mouth driest?", "When is $'s mouth driest?"),
     why: "Night-time dryness has different causes and fixes from daytime dryness.",
     refs: ["raoof2023"],
