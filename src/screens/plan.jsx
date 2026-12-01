@@ -198,6 +198,17 @@ export function SetupCard({ setup, onSetup, slim, clin }) {
       <span>{what} · step {setup.at + 1} of {setup.total} · about {setup.minsLeft} min</span><b>{n.label} <Icon name="chev" size={15} /></b>
     </button>
   );
+  // Clinician edition: one plain invitation, not the list of steps.
+  if (clin) return (
+    <section className="setup-card simple" aria-label="Check your dry mouth risk">
+      <h2>{setup.at ? "Let's finish checking your dry mouth risk" : "Let's check your dry mouth risk"}</h2>
+      <p className="setup-lede">{setup.at
+        ? `Tap Continue to pick up where you left off. About ${setup.minsLeft} minute${setup.minsLeft === 1 ? "" : "s"} to go.`
+        : "Tap Start when you're ready. It takes about 5 to 7 minutes."}</p>
+      <button className="btn primary big" onClick={onSetup}>{setup.at ? "Continue" : "Start"}</button>
+      <p className="setup-warn"><strong>This isn't a diagnosis. A dentist or health professional uses your answers to help guide your plan to manage your dry mouth symptoms.</strong></p>
+    </section>
+  );
   return (
     <section className="setup-card" aria-label={what}>
       <p className="today-k">{what} · step {setup.at + 1} of {setup.total}</p>

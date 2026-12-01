@@ -1914,3 +1914,7 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .clin-topics > summary span { color: var(--ink3); }
 .clin-topics[open] > summary > svg { transform: rotate(90deg); }
 .clin-topics .chips { margin-top: 12px; }
+/* Setup on Today (clinician edition): one invitation and a bold note. */
+.setup-card.simple h2 { margin: 0 0 8px; }
+.setup-card.simple .setup-lede { margin: 0 0 16px; color: var(--ink2); line-height: 1.5; }
+.setup-card.simple .setup-warn { margin: 16px 0 0; line-height: 1.5; color: var(--ink); }

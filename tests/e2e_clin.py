@@ -31,8 +31,9 @@ async def main():
     await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(200)
     await wl.get_by_role("button", name="My medicines are drying my mouth").click(); await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     await text("home setup"); await pg.screenshot(path=S + "1-home.png")
-    assert "Get your answers ready" in await pg.locator(".setup-card").inner_text()
-    assert await pg.locator(".helpbar").count() == 1, "urgent help is reachable during setup"
+    card = await pg.locator(".setup-card").inner_text()
+    assert "Let's check your dry mouth risk" in card and "isn't a diagnosis" in card, card
+    assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
     await pg.locator(".setup-card .btn").click(); await pg.wait_for_timeout(400)
     # Dry mouth questions
     await btn("None of these").click(); await pg.wait_for_timeout(250)
