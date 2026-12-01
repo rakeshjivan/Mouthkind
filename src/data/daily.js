@@ -103,23 +103,23 @@ export function dailyTriage(a, opts = {}) {
   if (a.urgent === "breath") now.push(`Trouble breathing or swallowing your own saliva is an emergency. Call 000 if you can't reach ${team} straight away.`);
   if (a.urgent === "swell") now.push("Swelling of the face or neck can be a spreading infection and needs to be seen today.");
   if (a.fever === "yes") now.push("A temperature of 38°C or more during chemotherapy is an emergency.");
-  if (a.eat === "none") now.push("Not being able to eat or drink needs help today — you can quickly become dehydrated.");
+  if (a.eat === "none") now.push("Not being able to eat or drink needs help today. You can quickly become dehydrated.");
   if (a.sores === "bleed") now.push("Bleeding in the mouth that won't stop needs to be seen.");
   if (cancer) {
     // Severe pain is expected at times (late radiotherapy, chemotherapy days 7–14). It's an
     // emergency when pain relief isn't keeping it bearable; otherwise the team should know today.
-    if (pain >= 7 && a.control !== "yes") now.push("Severe pain that pain relief isn't controlling needs treating now — you don't have to put up with it.");
-    if (pain >= 7 && a.control === "yes") today.push("Severe pain, even with pain relief — tell your team today so they can review it.");
-    if (pain >= 5 && pain < 7) today.push("Moderate pain — ask about pain relief to take before meals.");
+    if (pain >= 7 && a.control !== "yes") now.push("Severe pain that pain relief isn't controlling needs treating now. You don't have to put up with it.");
+    if (pain >= 7 && a.control === "yes") today.push("Severe pain, even with pain relief. Tell your team today so they can review it.");
+    if (pain >= 5 && pain < 7) today.push("Moderate pain. Ask about pain relief to take before meals.");
   } else {
     // Outside cancer care, severe mouth pain is usually a dental problem: same-day care, not an emergency
     // unless there's swelling, fever or trouble swallowing (asked separately).
     if (pain >= 7) today.push("Severe mouth pain should be seen by a dentist today. Go to an emergency department if your face or neck swells, or you have a fever or trouble swallowing.");
-    if (pain >= 5 && pain < 7) notes.push("Moderate mouth pain — if it lasts more than a day or two, or keeps coming back, see your dentist.");
+    if (pain >= 5 && pain < 7) notes.push("Moderate mouth pain. If it lasts more than a day or two, or keeps coming back, see your dentist.");
   }
   if (a.bone === "yes") today.push("Bone showing in the mouth needs to be seen by your dentist or team within days. Make sure no tooth is taken out nearby until they've checked.");
   if (a.bone === "unsure") today.push("If you can see something hard and white or yellow in the gum, show your dentist or team.");
-  if (a.white === "yes") today.push(`White patches can be thrush, which is easy to treat with drops or gel from ${cancer ? "your team" : "your pharmacist, dentist or doctor"}. Taking warfarin? Tell them — miconazole gel can interact with it.`);
+  if (a.white === "yes") today.push(`White patches can be thrush, which is easy to treat with drops or gel from ${cancer ? "your team" : "your pharmacist, dentist or doctor"}. Taking warfarin? Tell them. Miconazole gel can interact with it.`);
   if (a.eat === "liquid") today.push("Liquids only for more than a day or two means you may need help with nutrition.");
   if (a.sores === "ulcers") (cancer ? today : notes).push(cancer ? "Ulcers are common during treatment. Let your team know so they can check them." : "A mouth ulcer that hasn't healed within 2 weeks should be checked by your dentist or doctor.");
   if (a.fever === "unsure") today.push("If you feel hot, shivery or unwell, check your temperature.");
@@ -151,7 +151,7 @@ export function dailyTriage(a, opts = {}) {
 
 export const DAILY_TIPS = {
   rinse: { t: "Rinse at least 4 times a day with ¼ teaspoon bicarbonate of soda in a cup of warm water. Swish for 30 seconds, then spit.", refs: ["elad2020", "canberraHN"] },
-  gentle: { t: "Keep brushing gently with a soft brush and mild fluoride toothpaste — a clean mouth heals better.", refs: ["elad2020", "ccaMouth2025"] },
+  gentle: { t: "Keep brushing gently with a soft brush and mild fluoride toothpaste. A clean mouth heals better.", refs: ["elad2020", "ccaMouth2025"] },
   soft: { t: "Soft, moist foods are easiest: soup, yoghurt, custard, mashed vegetables. A straw can help. Avoid spicy, acidic, crunchy and very hot foods.", refs: ["ccaMouth2025"] },
   gel: { t: "GC Dry Mouth Gel: spread a pea-sized amount over your tongue, cheeks and gums before meals, at bedtime and whenever your mouth feels dry. It lasts longer than sips of water.", refs: ["nuchit2020", "ccaMouth2025"], products: ["gc-dmg"] },
   tmp: { t: "Morning and night, after brushing: GC Tooth Mousse™ Plus. Smear a pea-sized amount over your teeth, then don't rinse, eat or drink for 30 minutes.", refs: ["featherstone2021", "agarwal2022"], products: ["gc-tmp"] },

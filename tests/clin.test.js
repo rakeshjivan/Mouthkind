@@ -117,3 +117,19 @@ test("every cancer treatment in the welcome questions has a ? note", async () =>
   const { infoFor } = await import("../src/data/optionInfo.js");
   for (const t of TREATMENTS) assert.ok(infoFor("tx", t.v), t.v);
 });
+
+test("carer wording names the person they care for", async () => {
+  const { about, theirs, forCarer } = await import("../src/lib/voice.js");
+  assert.equal(about("Do you have any of these?", "Margaret"), "Does Margaret have any of these?");
+  assert.equal(about("How old are you?", "Margaret"), "How old is Margaret?");
+  assert.equal(about("Do your gums bleed when you brush?", "Margaret"), "Do Margaret's gums bleed when they brush?");
+  assert.equal(about("How often do you brush your teeth?", "Margaret"), "How often does Margaret brush their teeth?");
+  assert.equal(about("When did you last see a dentist?", "Margaret"), "When did Margaret last see a dentist?");
+  assert.equal(theirs("I smoke"), "They smoke");
+  assert.equal(theirs("No, I wear full dentures"), "No, they wear full dentures");
+  assert.equal(theirs("My medicines are drying my mouth"), "Their medicines are drying their mouth");
+  assert.equal(about("Do you have any of these?", null), "Do you have any of these?");
+  const q = forCarer({ text: "Do any of these apply to you?", options: [{ v: "a", label: "I snore, or have sleep apnoea" }] }, "Margaret");
+  assert.equal(q.text, "Do any of these apply to Margaret?");
+  assert.equal(q.options[0].label, "They snore, or have sleep apnoea");
+});

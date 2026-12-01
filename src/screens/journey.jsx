@@ -13,7 +13,7 @@ export function Journey({ profile, onClose, openTool, onEdit, transform, general
     <Sheet title="What to expect" onClose={onClose}
       footer={<button className="btn primary big" onClick={onClose}>Done</button>}>
       <h2 className="q">What to expect</h2>
-      <p className="lede tight">What usually happens to the mouth, and what helps. Everyone is different — your team knows you best.</p>
+      <p className="lede tight">What usually happens to the mouth, and what helps. Everyone is different. Your team knows you best.</p>
       {j.cards.map((c) => (
         <section key={c.id} className="jcard">
           <p className="jcard-when">{c.when}</p>
@@ -65,7 +65,7 @@ export function JawTool({ entries, onClose, onSave, plain }) {
       {mode === "done" && plain && <div className="alert-x good callout"><strong>Saved</strong><p>Your measurements are in your records for your treatment team or dentist. Measure again once a month, or as your team suggests.</p></div>}
       {mode === "done" && !plain && (fingers >= 3
         ? <div className="alert-x good callout"><strong>Good opening</strong><p>Check again once a month, and after radiotherapy finishes.</p></div>
-        : <div className="alert-x amber callout"><strong>Your mouth may not be opening fully</strong><p>Fewer than three fingers can be an early sign of a stiff jaw (trismus). Tell your treatment team or dentist — exercises help most when started early.</p></div>)}
+        : <div className="alert-x amber callout"><strong>Your mouth may not be opening fully</strong><p>Fewer than three fingers can be an early sign of a stiff jaw (trismus). Tell your treatment team or dentist. Exercises help most when started early.</p></div>)}
       {mode === "ex" && <JawExercise onLog={() => onSave({ id: `u_${Date.now()}`, ts: Date.now(), kind: "used", items: ["jaw"] })} />}
       <Sources refs={["nciPdqHp", "shao2020"]} />
     </Sheet>
@@ -93,9 +93,9 @@ function JawExercise({ onLog }) {
   const finished = rep >= REPS;
   return (
     <div className="jaw-ex">
-      <p className="lede tight">Open as wide as you comfortably can and hold, then relax. Five times, three times a day — or as your team suggests. Stop if it's painful.</p>
+      <p className="lede tight">Open as wide as you comfortably can and hold, then relax. Five times, three times a day, or as your team suggests. Stop if it's painful.</p>
       <div className={`jaw-timer ${phase}`} aria-live="polite">
-        {finished ? <strong>Done — well done</strong> : run ? (<><span>{phase === "open" ? "Open wide and hold" : "Relax"}</span><strong>{left}</strong><em>{rep + 1} of {REPS}</em></>) : <span>Ready when you are</span>}
+        {finished ? <strong>Done. Well done!</strong> : run ? (<><span>{phase === "open" ? "Open wide and hold" : "Relax"}</span><strong>{left}</strong><em>{rep + 1} of {REPS}</em></>) : <span>Ready when you are</span>}
       </div>
       {!run && !finished && <button className="btn primary big" onClick={() => { setRun(true); setPhase("open"); setLeft(HOLD); }}>Start</button>}
       {finished && <button className="btn ghost" onClick={() => { setRep(0); logged.current = false; setPhase("open"); setLeft(HOLD); setRun(true); }}>Do another set</button>}

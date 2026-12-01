@@ -35,5 +35,5 @@ export const PH_STEPS = [
   "Sit upright. Let saliva pool in your mouth, then spit it into a clean cup.",
   "Dip the strip in the saliva for 10 seconds.",
   "Match the colour straight away and tap the closest one.",
-  "Test at about the same time each day — saliva changes through the day.",
+  "Test at about the same time each day. Saliva changes through the day.",
 ];

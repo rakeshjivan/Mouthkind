@@ -24,7 +24,7 @@ export function CareTeamCard({ profile, onEdit, onQuestions }) {
           ))}
         </ul>
       ) : (
-        <p className="team-empty">Add the numbers you might need — your {rolesText(profile)} — so they're one tap away.</p>
+        <p className="team-empty">Add the numbers you might need (your {rolesText(profile)}) so they're one tap away.</p>
       )}
       <button type="button" className="team-qs" onClick={onQuestions}>
         <Icon name="doc" size={20} />
@@ -39,6 +39,11 @@ export function CareTeamCard({ profile, onEdit, onQuestions }) {
 export function CareTeamEdit({ profile, setProfile, onClose, setup }) {
   const [p, setP] = useState(profile);
   const set = (id, patch) => setP((x) => setContact(x, id, patch));
+  // During setup, only the numbers most likely needed first: the 24-hour line (cancer care)
+  // and the GP. The rest open with "Add more contacts", and any already filled in stay shown.
+  const [more, setMore] = useState(!setup);
+  const core = (r) => r.id === "line24" || r.id === "gp" || (() => { const c = getContact(p, r.id); return !!(c.name.trim() || c.phone.trim()); })();
+  const roles = contactRoles(p).filter((r) => more || core(r));
   // An added person left completely empty isn't kept.
   const tidy = (x) => ({ ...x, extraContacts: (x.extraContacts || []).filter((c) => [c.role, c.name, c.phone].some((v) => (v || "").trim())) });
   const save = () => (setup ? setup.done(tidy(p)) : (setProfile(tidy(p)), onClose()));
@@ -49,8 +54,8 @@ export function CareTeamEdit({ profile, setProfile, onClose, setup }) {
         <button className="btn primary big" onClick={save}>Save and continue</button>
       </> : <button className="btn primary big" onClick={save}>Save</button>}>
       <h2 className="q">{setup ? "Your care team's numbers" : "My care team"}</h2>
-      <p className="lede tight">{setup ? "Add the one or two you'd most likely call, so they're one tap away on Today. You can add the rest later." : "Add whoever you might need to call. Leave any you don't have blank."}</p>
-      {contactRoles(p).map((r) => {
+      <p className="lede tight">{setup ? "Add the numbers you'd most likely call, so they're one tap away on Today." : "Add whoever you might need to call. Leave any you don't have blank."}</p>
+      {roles.map((r) => {
         const c = getContact(p, r.id);
         if (r.extra) return (
           <fieldset key={r.id} className="team-edit extra">
@@ -75,8 +80,13 @@ export function CareTeamEdit({ profile, setProfile, onClose, setup }) {
           </fieldset>
         );
       })}
-      <button type="button" className="btn ghost team-add" onClick={() => setP((x) => addExtraContact(x))}><Icon name="plus" size={18} /> Add a new contact</button>
-      <p className="small">For example a dietitian, speech pathologist, physiotherapist, social worker or oral medicine specialist.</p>
+      {more ? (<>
+        <button type="button" className="btn ghost team-add" onClick={() => setP((x) => addExtraContact(x))}><Icon name="plus" size={18} /> Add a new contact</button>
+        <p className="small">For example a dietitian, speech pathologist, physiotherapist, social worker or oral medicine specialist.</p>
+      </>) : (<>
+        <button type="button" className="btn ghost team-add" onClick={() => setMore(true)}><Icon name="plus" size={18} /> Add more contacts</button>
+        <p className="small">Specialist, care nurse, dentist, pharmacy or anyone else. You can also add them later in Me.</p>
+      </>)}
     </Sheet>
   );
 }

@@ -7,7 +7,7 @@ import { infoFor } from "./optionInfo.js";
 export const TEETH_QUESTIONS = [
   { id: "dTeeth", type: "one", section: "Teeth and gums", text: "Do you have your own teeth?",
     options: [{ v: "natural", label: "Yes, all or most of them" }, { v: "both", label: "Some, with a denture" }, { v: "dentures", label: "No, I wear full dentures" }] },
-  { id: "dPain", type: "many", section: "Teeth and gums", text: "Do your teeth hurt or feel sensitive?", none: "No", when: (a) => a.dTeeth !== "dentures",
+  { id: "dPain", type: "many", section: "Teeth and gums", text: "Do your teeth hurt or feel sensitive?", none: "No, neither of these", when: (a) => a.dTeeth !== "dentures",
     options: [{ v: "sensitive", label: "Sensitive to hot, cold or sweet" }, { v: "pain", label: "Pain when biting, or toothache" }] },
   { id: "dGums", type: "one", section: "Teeth and gums", text: "Do your gums bleed when you brush or clean between your teeth?", when: (a) => a.dTeeth !== "dentures",
     options: [{ v: "yes", label: "Yes, most times" }, { v: "sometimes", label: "Sometimes" }, { v: "no", label: "No" }] },

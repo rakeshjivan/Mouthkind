@@ -120,7 +120,7 @@ export function PhInput({ value, onPick, readOnly }) {
         <div className="stepper">
           <button type="button" onClick={() => step(-1)} aria-label="Lower pH"><Icon name="minus" /></button>
           <div className="stepper-val">
-            <strong style={{ color: value == null ? "var(--ink3)" : phColor(value) }}>{value == null ? "—" : value.toFixed(1)}</strong>
+            <strong style={{ color: value == null ? "var(--ink3)" : phColor(value) }}>{value == null ? "–" : value.toFixed(1)}</strong>
             <span>{value == null ? "Tap the colour your strip turned" : phBand(value)}</span>
           </div>
           <button type="button" onClick={() => step(1)} aria-label="Raise pH"><Icon name="plus" /></button>
@@ -176,7 +176,7 @@ export function Sources({ refs }) {
         return (
           <span key={k}>
             {i > 0 && (i === refs.length - 1 ? " and " : ", ")}
-            <a href={r.url} target="_blank" rel="noreferrer" onClick={externalClick(r.url)} title={`${r.title} — ${r.where}`}>{r.short}</a>
+            <a href={r.url} target="_blank" rel="noreferrer" onClick={externalClick(r.url)} title={`${r.title}, ${r.where}`}>{r.short}</a>
           </span>
         );
       })}

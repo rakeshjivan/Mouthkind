@@ -102,13 +102,24 @@ export function SymptomChart({ days, fmt }) {
 }
 
 // ─── Tick any, as full rows with a hint line ───────────────────────────────
-export function TickRows({ options, value, onChange, info }) {
+/** Tick any. With `none`, a "None of these" row is part of the list: ticking it clears the
+ *  others and answers with [] (an empty answer means none); unticking everything means not
+ *  answered yet (undefined). */
+const NONE = "__none";
+export function TickRows({ options, value: raw, onChange, info, none }) {
   const [pop, setPop] = useState(null);
-  const toggle = (v) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+  const value = raw || [];
+  const noneOn = !!none && Array.isArray(raw) && raw.length === 0;
+  const toggle = (v) => {
+    if (v === NONE) return onChange(noneOn ? undefined : []);
+    const next = value.includes(v) ? value.filter((x) => x !== v) : [...value, v];
+    onChange(none && !next.length ? undefined : next);
+  };
+  const rows = none ? [...options, { v: NONE, label: none }] : options;
   return (
     <div className="pick">
-      {options.map((o) => {
-        const on = value.includes(o.v);
+      {rows.map((o) => {
+        const on = o.v === NONE ? noneOn : value.includes(o.v);
         return (
           <div key={o.v} className={`pick-item${info?.(o) ? " has-info" : ""}`}>
             <button type="button" className={`pick-row tick${on ? " on" : ""}`} onClick={() => toggle(o.v)} aria-pressed={on}>

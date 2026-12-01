@@ -55,7 +55,7 @@ export const PRODUCTS = [
   {
     id: "gc-tm", gc: true, name: "GC Tooth Mousse™", job: "protect",
     form: "Crème with CPP-ACP", regions: { AU: "yes", NZ: "yes" },
-    why: "Calcium and phosphate (CPP-ACP) without added fluoride — for children 6 and under, people who'd rather avoid fluoride, and anyone likely to swallow it.",
+    why: "Calcium and phosphate (CPP-ACP) without added fluoride. Suits children 6 and under, people who'd rather avoid fluoride, and anyone likely to swallow it.",
     // Wording from the IFU, GC Tooth Mousse 30002422, Rev. 08/2026.
     use: "Use day and night after brushing, as your dentist recommends. Squeeze a pea-sized amount onto a clean finger and apply it to all your teeth, using your tongue to spread it. For between the teeth, use an interdental brush or floss coated with it. Leave it on for at least 3 minutes, then spread the rest around your mouth with your tongue and hold it for another 1 to 2 minutes if you can: saliva makes it work better. Spit out the excess, don't rinse, and don't eat or drink for 30 minutes. At night, apply it after brushing and don't eat or drink before bed.",
     cautions: ["Not if you are allergic to milk protein (casein)."],
@@ -77,7 +77,7 @@ export const PRODUCTS = [
     id: "neutrafluor", name: "Colgate NeutraFluor 5000 Sensitive", job: "protect",
     form: "High-fluoride toothpaste (5,000 ppm) · Pharmacist Only", regions: { AU: "yes" },
     why: "1.1% sodium fluoride (5,000 ppm, about three times a normal toothpaste) for stronger protection against decay when saliva is low or acidic, plus 5% potassium nitrate for sensitive teeth.",
-    use: "Use as your dentist or pharmacist directs — usually instead of your normal toothpaste. Spit, don't rinse.",
+    use: "Use as your dentist or pharmacist directs, usually instead of your normal toothpaste. Spit, don't rinse.",
     cautions: ["Pharmacist Only medicine: the pharmacist will check it suits you.", "Don't swallow. Keep out of reach of children."],
     refs: ["agarwal2022"],
     benefits: [
@@ -233,7 +233,7 @@ export const PRODUCTS = [
   {
     id: "benzydamine", name: "Benzydamine mouthwash", job: "ask",
     form: "Pharmacy medicine", regions: { AU: "yes", NZ: "yes" },
-    why: "The MASCC/ISOO mucositis guidelines suggest it during head and neck radiotherapy. Ask your team before starting — some versions also contain chlorhexidine, which isn't recommended for this.",
+    why: "The MASCC/ISOO mucositis guidelines suggest it during head and neck radiotherapy. Ask your team before starting. Some versions also contain chlorhexidine, which isn't recommended for this.",
     use: "Only as your team directs.",
     cautions: [],
     refs: ["elad2020"],

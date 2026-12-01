@@ -7,12 +7,12 @@ import { FREQUENCIES, freqFor, reminderIcs } from "../data/schedule.js";
 import { downloadText } from "../lib/store.js";
 
 // ─── How often ─────────────────────────────────────────────────────────────
-export function FrequencyPicker({ value, onPick, onClose, first }) {
+export function FrequencyPicker({ value, onPick, onClose, first, who }) {
   const [v, setV] = useState(value ?? 7);
   return (
     <Sheet title="How often to check" onClose={onClose}
       footer={<button className="btn primary big" onClick={() => onPick(v)}>{first ? "Continue" : "Save"}</button>}>
-      <h2 className="q">How often would you like to check your mouth?</h2>
+      <h2 className="q">{who ? `How often would you like to check ${who}'s mouth?` : "How often would you like to check your mouth?"}</h2>
       <p className="lede tight">Each time: a pH test and the five dry mouth questions. You can change this whenever you like.</p>
       <Pick options={FREQUENCIES.map((f) => ({ v: f.days, label: f.label, hint: f.recommended ? "Suits most people: often enough to see if things are helping" : f.days === 1 ? "Useful when things are changing quickly, like during treatment" : "Enough when things are steady" }))}
         value={v} onPick={setV} />
@@ -65,7 +65,7 @@ export function LogReminder({ prefs, setPrefs, onClose, weekly = false }) {
 }
 
 // ─── GC SIP-SCORE: five questions ──────────────────────────────────────────
-export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp, next, plain }) {
+export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp, next, plain, who }) {
   const f = freqFor(every);
   // Keep the score from before this one; the prop updates once we save.
   const [previous] = useState(prevAtOpen);
@@ -91,7 +91,7 @@ export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp
           </>)}
         </div>
         {plain ? <p className="lede">Saved to your records. Your scores over time are there to show your dentist or doctor.</p> : <p className="lede">{done.sip >= 11
-          ? "That's a lot of dryness to live with. Show your scores to your dentist or doctor — there's more they can do, including checking your medicines and prescribing saliva stimulants."
+          ? "That's a lot of dryness to live with. Show your scores to your dentist or doctor. There's more they can do, including checking your medicines and prescribing saliva stimulants."
           : done.sip >= 8 ? "Dryness is affecting you. Sip water often, use a saliva gel such as GC Dry Mouth Gel before meals and bed, and protect your teeth with fluoride."
             : "Your mouth isn't very dry right now. Keep protecting your teeth every day with fluoride toothpaste and GC Tooth Mousse™."}</p>}
         {followUp}
@@ -103,28 +103,29 @@ export function SipFlow({ every, previous: prevAtOpen, onClose, onSave, followUp
   const intro = k < 0;
   const finish = (all) => {
     const sip = all.reduce((a, b) => a + b, 0);
-    const e = { id: `s_${Date.now()}`, ts: Date.now(), kind: "sip", sip, items: all, recall: f.days };
+    const e = { id: `s_${Date.now()}`, ts: Date.now(), kind: "sip", sip, items: all, recall: f.days, ...(who ? { proxy: true } : {}) };
     onSave(e); setDone(e);
   };
   return (
     <Sheet title="Dry mouth assessment" onClose={onClose}
       progress={intro ? null : { of: 5, at: k, label: `${k + 1} of 5` }}
       footer={intro ? <button className="btn primary big" onClick={() => setK(0)}>Start</button>
-        : k > 0 ? <button className="btn ghost" onClick={() => setK(k - 1)}><Icon name="back" size={18} /> Back</button> : null}>
+        : <>
+          {k > 0 && <button className="btn ghost" onClick={() => setK(k - 1)}><Icon name="back" size={18} /> Back</button>}
+          <button className="btn primary big" disabled={items[k] == null} onClick={() => (k === 4 ? finish(items) : setK(k + 1))}>{k === 4 ? "Save" : "Next"}</button>
+        </>}>
       {intro ? (
         <div className="intro">
           <div className="intro-mark dry"><Icon name="drop" size={28} /></div>
           <h2 className="q">Five quick questions</h2>
-          <p className="lede">Think about {f.days === 1 ? "today" : f.days === 7 ? "the last week" : "the last two weeks"}. You'll get a score from 5 to 15.{previous ? "" : " Your first one is your baseline, and later ones are compared with it."}</p>
+          <p className="lede">Think about {f.days === 1 ? "today" : f.days === 7 ? "the last week" : "the last two weeks"}. You'll get a score from 5 to 15.{previous ? "" : " The first one is the baseline, and later ones are compared with it."}</p>
+          {who && <div className="carer-note"><Icon name="info" size={18} /><p><b>Read each sentence to {who}</b> and tick how often it happens to them. It's about how {who} feels, so their answer counts most. If they can't answer, tick what you've noticed.</p></div>}
         </div>
       ) : (<>
         <p className="eyebrow-q">{f.recall}</p>
         <h2 className="q">{SIP_QUESTIONS[k]}</h2>
         <Pick options={SIP_OPTIONS.map((o) => ({ v: o.v, label: o.label, hint: o.hint, tone: ["", "green", "amber", "red"][o.v] }))} value={items[k]}
-          onPick={(v) => {
-            const all = items.map((x, j) => (j === k ? v : x)); setItems(all);
-            setTimeout(() => (k === 4 ? finish(all) : setK(k + 1)), 180);
-          }} />
+          onPick={(v) => setItems(items.map((x, j) => (j === k ? v : x)))} />
       </>)}
     </Sheet>
   );
@@ -154,10 +155,10 @@ export function PhFlow({ readings: atOpen, onClose, onSave, onCare, followUp, ne
         {plain ? <p className="lede">Saved to your records. The colour zones are the ones printed on saliva pH test strips; your dentist can tell you what your results mean for you.</p> : pat.level === "flag" ? (
           <div className="alert-x red">
             <strong>Your saliva has been acidic in {pat.acid} of your last {pat.n} tests.</strong>
-            <p>Saliva that stays acidic lets acid-loving bacteria take over and strips minerals from your teeth — even if your mouth doesn't feel dry. Book a dentist visit and show them these results. Until then, follow the steps in Care: protect your teeth, and keep sugar and acid to mealtimes.</p>
+            <p>Saliva that stays acidic lets acid-loving bacteria take over and strips minerals from your teeth, even if your mouth doesn't feel dry. Book a dentist visit and show them these results. Until then, follow the steps in Care: protect your teeth, and keep sugar and acid to mealtimes.</p>
           </div>
         ) : pat.level === "watch" ? (
-          <p className="lede">{z.id === "ok" ? "Healthy today." : "One acidic result isn't a worry on its own."} Keep testing{readings.length + 1 < PH_WINDOW ? "" : " — if most of your results are acidic, it's time to see your dentist"}.</p>
+          <p className="lede">{z.id === "ok" ? "Healthy today." : "One acidic result isn't a worry on its own."} Keep testing{readings.length + 1 < PH_WINDOW ? "" : ". If most of your results are acidic, it's time to see your dentist"}.</p>
         ) : <p className="lede">A healthy result. Keep testing to see your pattern over time.</p>}
         {followUp}
         {!plain && <Sources refs={["gcSalivaCheck"]} />}
@@ -168,7 +169,7 @@ export function PhFlow({ readings: atOpen, onClose, onSave, onCare, followUp, ne
   return (
     <Sheet title="Test my saliva pH" onClose={onClose}
       footer={<>
-        {onSkip && <button className="btn ghost" onClick={onSkip}>No strips — skip</button>}
+        {onSkip && <button className="btn ghost" onClick={onSkip}>No strips? Skip</button>}
         <button className="btn primary big" disabled={ph == null}
           onClick={() => { const e = { id: `p_${Date.now()}`, ts: Date.now(), kind: "ph", ph }; onSave(e); setSaved(e); }}>Save result</button>
       </>}>

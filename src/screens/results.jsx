@@ -37,7 +37,7 @@ function UsedPanel({ entries, open }) {
           Since starting <b>{x.label}</b> on {fmtShort(x.first)}, your dry mouth assessment score has {x.change < 0 ? "dropped" : x.change > 0 ? "risen" : "stayed"} {x.change ? `from ${x.before} to ${x.after}` : `at about ${x.after}`} on average.
         </p>
       ))}
-      {ins.length > 0 && <p className="panel-foot">A pattern in your own results, not proof — other things change at the same time.</p>}
+      {ins.length > 0 && <p className="panel-foot">A pattern in your own results, not proof. Other things change at the same time.</p>}
       {items.length ? (
         <div className="used-grid" role="img" aria-label={items.map((u) => `${u.label}: ${days[u.v].length} days`).join("; ")}>
           {items.map((u) => {
@@ -51,7 +51,7 @@ function UsedPanel({ entries, open }) {
           })}
           <p className="panel-foot">Last 6 weeks.</p>
         </div>
-      ) : <p className="soft-note">Log what you use — gel, Tooth Mousse™, rinses — and after a few weeks this shows whether your dry mouth assessment changed.</p>}
+      ) : <p className="soft-note">Log what you use (gel, Tooth Mousse™, rinses) and after a few weeks this shows whether your dry mouth assessment changed.</p>}
     </section>
   );
 }
@@ -107,7 +107,7 @@ export function Results({ profile = {}, prefs = {}, entries, open, onDelete, onS
         <div className="panel-h"><h2>Saliva pH</h2><button className="link-btn" onClick={() => open("ph")}>Check now</button></div>
         {phs.length ? (<>
           <PhTimeline readings={phs} zones={PH_ZONES} color={phColor} fmt={fmtShort} max={14} />
-          <p className="panel-foot">{phs.filter((p) => isAcidic(p.ph)).length} of {phs.length} results acidic (6.6 or lower).{phPattern(phs).level === "flag" ? " Your recent results are consistently acidic — show your dentist." : ""}</p>
+          <p className="panel-foot">{phs.filter((p) => isAcidic(p.ph)).length} of {phs.length} results acidic (6.6 or lower).{phPattern(phs).level === "flag" ? " Your recent results are consistently acidic. Show your dentist." : ""}</p>
         </>) : <p className="soft-note">No results yet.</p>}
       </section>
 
@@ -118,7 +118,7 @@ export function Results({ profile = {}, prefs = {}, entries, open, onDelete, onS
           <div className="panel-h"><h2>Jaw opening</h2><button className="link-btn" onClick={() => open("jaw")}>Check now</button></div>
           <p className="big-read"><strong>{jaws.at(-1).fingers === 3 ? "3 or more" : jaws.at(-1).fingers} finger{jaws.at(-1).fingers === 1 ? "" : "s"}</strong></p><p className="panel-foot">Last checked {fmtShort(jaws.at(-1).ts)}</p>
           {jaws.length > 1 && <DotSeries points={jaws.slice(-12).map((j) => ({ v: j.fingers, label: fmtShort(j.ts) }))} min={1} max={3} tone="accent" />}
-          <p className="panel-foot">Fewer than 3 fingers can be an early sign of a stiff jaw — tell your team.</p>
+          <p className="panel-foot">Fewer than 3 fingers can be an early sign of a stiff jaw. Tell your team.</p>
         </section>
       )}
 
@@ -195,13 +195,13 @@ export function Summary({ entries, profile, onClose }) {
     <Sheet title="Summary for your dentist" onClose={onClose}
       footer={<button className="btn primary big" onClick={() => window.print()}><Icon name="doc" /> Print or save as PDF</button>}>
       <article className="report2">
-        <h1>Dry mouth and decay risk summary{fullName ? ` — ${fullName}` : ""}</h1>
+        <h1>Dry mouth and decay risk summary{fullName ? `: ${fullName}` : ""}</h1>
         {profile.dob && <p className="rep-meta">Date of birth {fmtDate(new Date(`${profile.dob}T00:00:00`).getTime())}</p>}
         <p className="rep-meta">Prepared {fmtDate(Date.now())} with Mouthkind. Patient-reported.</p>
         <section>
           <h2>Dry mouth risk factors</h2>
           {r ? (<>
-            <p><b>Risk score {r.score}/100 — {r.band.label}</b> (checked {fmtDate(risk.ts)}). Points-based checklist of known risk factors; not a validated instrument.</p>
+            <p><b>Risk score {r.score}/100: {r.band.label}</b> (checked {fmtDate(risk.ts)}). Points-based checklist of known risk factors; not a validated instrument.</p>
             <table><thead><tr><th>Factor</th><th>Points</th></tr></thead>
               <tbody>{r.factors.map((f) => <tr key={f.q + f.v}><td>{f.label}</td><td>{f.pts}</td></tr>)}</tbody></table>
           </>) : <p>No risk check recorded.</p>}
@@ -209,7 +209,7 @@ export function Summary({ entries, profile, onClose }) {
         <section>
           <h2>Tooth decay risk (CAMBRA-based)</h2>
           {dr ? (dr.noTeeth ? <p>No natural teeth (checked {fmtDate(decay.ts)}).</p> : (<>
-            <p><b>{dr.band.label} risk — {dr.score} points</b> (checked {fmtDate(decay.ts)}). Patient-answered items from CAMBRA; clinical indicators not included. Not a validated instrument.</p>
+            <p><b>{dr.band.label} risk, {dr.score} points</b> (checked {fmtDate(decay.ts)}). Patient-answered items from CAMBRA; clinical indicators not included. Not a validated instrument.</p>
             <table><thead><tr><th>Factor</th><th>Points</th></tr></thead>
               <tbody>{[...dr.factors, ...dr.protective].map((f) => <tr key={f.q + f.v}><td>{f.label}</td><td>{f.pts}</td></tr>)}</tbody></table>
           </>)) : <p>No decay risk check recorded.</p>}

@@ -17,7 +17,7 @@ export function Backup({ payload, onRestore, onClose }) {
       <p className="lede" style={{ marginTop: 16 }}>Your records live only on this device. A backup file means a new phone or computer doesn't mean starting again.</p>
       <label className="field"><span>Passphrase {mode === "save" ? "(recommended)" : "(if you set one)"}</span>
         <input type="password" value={pass} onChange={(e) => setPass(e.target.value)} autoComplete="new-password" /></label>
-      <p className="note">The file is locked on this device with AES-256. Nobody — including us — can open it without the passphrase, so keep it somewhere safe.</p>
+      <p className="note">The file is locked on this device with AES-256. Nobody, including us, can open it without the passphrase, so keep it somewhere safe.</p>
       {mode === "save" ? (
         <button className="btn primary big" onClick={() => run(async () => {
           downloadText(`mouthkind-backup-${dayKey(Date.now())}.json`, await makeBackup(payload, pass || null));

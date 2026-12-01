@@ -8,6 +8,8 @@ import { ProductImage } from "../components/productImage.jsx";
 import { PRODUCTS } from "../data/products.js";
 import { fmtDate, load, save } from "../lib/store.js";
 import { infoFor } from "../data/optionInfo.js";
+import { EDITION } from "../edition.js";
+import { about, forCarer } from "../lib/voice.js";
 
 /** The dry mouth risk check. Answers already in Me (age, gender) are used instead of asked. */
 export function dryModel(fromProfile = {}) {
@@ -26,7 +28,7 @@ export function dryModel(fromProfile = {}) {
 
 /** A risk questionnaire, one question per screen. Starts from the last answers when updating.
  *  `model` supplies the questions (which can depend on earlier answers), the saved entry and the result screen. */
-export function RiskFlow({ last, onClose, onSave, onCare, plan, next: nextStep, model = dryModel() }) {
+export function RiskFlow({ last, onClose, onSave, onCare, plan, next: nextStep, model = dryModel(), who = null }) {
   // Save and resume: answers so far are kept on the phone, so closing the app mid-way
   // picks up where the person left off.
   const draft = (() => { const d = load(model.draftKey || "riskDraft", null); return d && d.ans ? d : null; })();
@@ -38,8 +40,15 @@ export function RiskFlow({ last, onClose, onSave, onCare, plan, next: nextStep, 
   const [saved, setSaved] = useState(null);
   const [editId, setEditId] = useState(null); // changing answers after seeing the result replaces that result
   const qs = model.questions(ans);
-  const q = qs[Math.min(i, qs.length - 1)];
+  const asked = qs[Math.min(i, qs.length - 1)];
+  // A carer answers about the person they care for, by name ("Does Margaret have…?").
+  const q = who ? forCarer(asked, who) : asked;
   const lastQ = i >= qs.length - 1;
+  // Progress is by part (About you, Health, Medicines…), so the count doesn't jump when an
+  // answer brings in another question.
+  const parts = [...new Set(qs.map((x) => x.section))];
+  const part = parts.indexOf(asked.section);
+  const section = !who ? asked.section : asked.section === "About you" ? `About ${who}` : about(asked.section, who);
 
   const finish = (a) => { const e = model.entry(a, editId); save(model.draftKey || "riskDraft", null); onSave(e); setSaved(e); };
   const next = (a = ans) => (i >= model.questions(a).length - 1 ? finish(a) : (setIState(i + 1), keep(a, i + 1)));
@@ -47,30 +56,27 @@ export function RiskFlow({ last, onClose, onSave, onCare, plan, next: nextStep, 
   if (saved) return model.Result({ entry: saved, onClose, onCare, plan, next: nextStep,
     onRedo: () => { setEditId(saved.id); setSaved(null); setI(0); } });
 
-  const picked = q.type === "many" || q.type === "lookup" ? ans[q.id] || [] : ans[q.id];
+  const picked = q.type === "lookup" ? ans[q.id] || [] : ans[q.id];
+  // Every screen moves on with Next, once it has an answer. "None of these" is one of the
+  // answers on tick-any screens; the medicine names are optional.
+  const answered = q.type === "lookup" || (q.type === "many" ? Array.isArray(picked) : picked != null);
   return (
     <Sheet title={model.title} onClose={onClose}
-      progress={{ of: qs.length, at: i, label: `${i + 1} of ${qs.length}` }}
-      footer={(i > 0 || q.type !== "one" || picked != null) ? (<>
+      progress={{ of: qs.length, at: i, label: parts.length > 1 ? `Part ${part + 1} of ${parts.length}` : `${i + 1} of ${qs.length}` }}
+      footer={<>
         {i > 0 && <button className="btn ghost" onClick={() => setI(i - 1)}><Icon name="back" size={18} /> Back</button>}
-        {q.type === "lookup" ? (
-          <button className="btn primary big" onClick={() => next()}>{picked.length ? "Next" : "Skip"}</button>
-        ) : q.type === "many" ? (
-          <button className="btn primary big" onClick={() => { if (picked.length) return next(); const a = { ...ans, [q.id]: [] }; setAns(a); next(a); }}>{picked.length ? (lastQ ? "See my result" : "Next") : q.none}</button>
-        ) : picked != null ? (
-          <button className="btn primary big" onClick={() => next()}>{lastQ ? "See my result" : "Next"}</button>
-        ) : null}
-      </>) : null}>
-      <p className="eyebrow-q">{q.section}</p>
+        <button className="btn primary big" disabled={!answered} onClick={() => next()}>{lastQ ? (EDITION === "full" ? "See my result" : "Save") : "Next"}</button>
+      </>}>
+      <p className="eyebrow-q">{section}</p>
       <h2 className="q">{q.text}</h2>
       {q.hint && <p className="lede tight">{q.hint}</p>}
       {q.type === "lookup" ? (
         <MedLookup value={picked} onChange={(list) => setAns({ ...ans, medList: list })} />
       ) : q.type === "one" ? (
-        <Pick options={q.options} value={picked} info={model.info && ((o) => model.info(q, o))}
-          onPick={(v) => { const a = { ...ans, [q.id]: v }; setAns(a); setTimeout(() => next(a), 180); }} />
+        <Pick options={q.options} value={picked} info={model.info && ((o) => model.info(asked, o))}
+          onPick={(v) => setAns({ ...ans, [q.id]: v })} />
       ) : (
-        <TickRows key={q.key || q.id} options={q.options} value={picked} info={model.info && ((o) => model.info(q, o))} onChange={(v) => setAns({ ...ans, [q.id]: v })} />
+        <TickRows key={q.key || q.id} options={q.options} none={q.none} value={picked} info={model.info && ((o) => model.info(asked, o))} onChange={(v) => setAns({ ...ans, [q.id]: v })} />
       )}
     </Sheet>
   );

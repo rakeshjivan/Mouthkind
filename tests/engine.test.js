@@ -176,7 +176,7 @@ test("products already in use are praised, not recommended as new", () => {
   const e = [{ id: "u1", kind: "used", items: ["gc-tmp"], ts: NOW - D }, { id: "s1", kind: "sip", sip: 12, ts: NOW - D }];
   const plan = buildPlan(model(answer(p, e, "rtFluoride", ["plain", "tmp"]), e));
   const rt = plan.find((i) => i.id === "rtFluoride");
-  assert.match(rt.body, /already using GC Tooth Mousse™ Plus — keep going/);
+  assert.match(rt.body, /already using GC Tooth Mousse™ Plus\. Keep going/);
   const acid = [6.0, 5.8, 6.2].map((ph, i) => ({ id: `p${i}`, kind: "ph", ph, ts: NOW - (5 - i) * D }))
     .concat([{ id: "u2", kind: "used", items: ["gc-tmp", "gc-tm"], ts: NOW - D }, { id: "d1", kind: "decay", answers: { teeth: "yes" }, ts: NOW - D }]);
   const kept = buildPlan(model({}, acid)).filter((i) => i.kept);

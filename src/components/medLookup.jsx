@@ -13,7 +13,7 @@ const groupLabel = (c) => {
 
 /** What we know about a medicine, in one short line. */
 function Note({ m }) {
-  if (!m) return <em className="unknown">We don't know this one — your pharmacist can check whether it dries the mouth</em>;
+  if (!m) return <em className="unknown">We don't know this one. Your pharmacist can check whether it dries the mouth</em>;
   if (!m.c) return <em className="safe"><Icon name="check" size={14} stroke={2.6} /> Not known to dry the mouth</em>;
   if (m.c === "rep") return <em className="rep">Sometimes reported to dry the mouth</em>;
   return <em className="dries">Can dry the mouth · {groupLabel(m.c)}</em>;
@@ -69,7 +69,7 @@ export function MedLookup({ value = [], onChange }) {
           })}
         </ul>
       </>)}
-      <p className="soft-note">Your list stays on this device. You can skip this — we'll go by what you take medicines for.</p>
+      <p className="soft-note">Your list stays on this device. You can skip this. We'll go by what you take medicines for.</p>
     </div>
   );
 }
