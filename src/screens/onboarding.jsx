@@ -90,21 +90,22 @@ export function Welcome({ profile, onDone }) {
         {at === "dates" && (<>
           <h2 className="q">Where are you up to?</h2>
           <Pick options={STAGES} value={p.stage} onPick={(v) => set({ stage: v })} />
+          {(rt || chemo) && <h3 className="dates-h">Treatment dates</h3>}
+          {(rt || chemo) && <p className="dates-note">They let the app tell you which days to watch.</p>}
           {rt && (
-            <div className="field-row">
-              <label className="field"><span>Radiotherapy start date</span>
+            <div className="field-row dates-row">
+              <label className="field"><span>Radiotherapy start date <em>(optional)</em></span>
                 <input type="date" value={p.rtStart || ""} onChange={(e) => set({ rtStart: e.target.value })} /></label>
-              <label className="field"><span>Number of weeks</span>
+              <label className="field"><span>Number of weeks <em>(optional)</em></span>
                 <select value={p.rtWeeks || 7} onChange={(e) => set({ rtWeeks: Number(e.target.value) })}>
                   {[1, 2, 3, 4, 5, 6, 7].map((w) => <option key={w} value={w}>{w}</option>)}
                 </select></label>
             </div>
           )}
           {chemo && (
-            <label className="field"><span>Date of the most recent chemotherapy</span>
+            <label className="field dates-one"><span>Most recent chemotherapy <em>(optional)</em></span>
               <input type="date" value={(p.chemoDates || []).at(-1) || ""} onChange={(e) => set({ chemoDates: e.target.value ? [...(p.chemoDates || []).slice(0, -1), e.target.value] : [] })} /></label>
           )}
-          <p className="soft-note">Dates are optional, but they let the app tell you which days to watch.</p>
         </>)}
 
         {at === "team" && (<>

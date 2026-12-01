@@ -1918,3 +1918,13 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .setup-card.simple h2 { margin: 0 0 8px; }
 .setup-card.simple .setup-lede { margin: 0 0 16px; color: var(--ink2); line-height: 1.5; }
 .setup-card.simple .setup-warn { margin: 16px 0 0; line-height: 1.5; color: var(--ink); }
+/* Treatment dates: spaced from the options above, aligned, in the app's own font. */
+.dates-h { margin: 26px 0 4px; font-size: calc(18px * var(--s)); }
+.dates-h span, .field > span em { font-weight: 500; font-style: normal; color: var(--ink3); }
+.dates-note { margin: 0 0 14px; color: var(--ink2); }
+.dates-row { align-items: end; }
+.dates-row .field, .dates-one { margin-top: 0; }
+.field input[type="date"], .field select { font-family: inherit; font-size: calc(17px * var(--s)); color: var(--ink); line-height: 1.2;
+  -webkit-appearance: none; appearance: none; display: flex; align-items: center; text-align: left; box-sizing: border-box; height: 54px; }
+.field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
