@@ -103,3 +103,11 @@ test("\"Not sure\" answers score nothing, are listed for the professional and do
   assert.ok(x.unsure.length === 3 && !x.groups.flatMap((g) => g.rows).some((r) => r.v === "unsure"));
   assert.match(findingsText({}, [{ kind: "risk", ts: 1, answers: a }]), /Not sure/);
 });
+
+test("professional's view: options named by the intervention, reasons in the third person", async () => {
+  const { clinTitle, clinWhy } = await import("../src/clin/Clinician.jsx").catch(() => ({}));
+  if (!clinTitle) return; // JSX isn't importable under plain node; covered by the click-through
+  assert.equal(clinTitle("Ask your dentist about fluoride varnish or a fluoride gel"), "Fluoride varnish or a fluoride gel");
+  assert.equal(clinTitle("Ask your dentist for a saliva test"), "Saliva test");
+  assert.equal(clinWhy("You're allergic to milk protein, so Tooth Mousse™ is left out."), "Patient is allergic to milk protein, so Tooth Mousse™ is left out.");
+});

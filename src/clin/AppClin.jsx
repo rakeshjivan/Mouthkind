@@ -27,6 +27,7 @@ import { ChemoToday, JawTool, Journey, Questions, RtCard } from "../screens/jour
 import { buildModel, buildOptions, openQuestions } from "../data/engine.js";
 import { SetupQuestions } from "../screens/plan.jsx";
 import { CareTeamEdit } from "../screens/careTeam.jsx";
+import { openQuestionCount } from "../data/careTeam.js";
 import { setupState } from "../data/setup.js";
 import { dueWords, freqFor, nextCheck } from "../data/schedule.js";
 import { buildRoutine, tickEntry, ticksToday } from "../data/routine.js";
@@ -94,6 +95,16 @@ function TeethRec({ answers }) {
 }
 
 const KNOWN = { known: "known to dry the mouth", reported: "dry mouth sometimes reported", no: "not known to dry the mouth", unknown: "not in our list: ask your pharmacist" };
+/** "5 things you told us about: medicines, health conditions and daily habits". */
+export function factorWords(x) {
+  const n = x.groups.reduce((t, g) => t + g.rows.length, 0) + x.named.length;
+  if (!n) return "Nothing you told us is known to dry the mouth";
+  const what = x.groups.map((g) => g.label.toLowerCase());
+  // "medicines, daily habits, age and gender": a final item that has its own "and" takes a comma.
+  const list = what.length < 2 ? what[0] : `${what.slice(0, -1).join(", ")}${/ and /.test(what.at(-1)) ? ", " : " and "}${what.at(-1)}`;
+  return `${n} thing${n === 1 ? "" : "s"} you told us about${list ? `: ${list}` : ""}`;
+}
+
 function DryFactors({ x }) {
   return (
     <section className="dryrec" aria-label="What can affect a dry mouth">
@@ -201,23 +212,27 @@ export default function AppClin() {
   const lastPh = [...entries].filter((e) => e.ph != null).sort((a, b) => b.ts - a.ts)[0];
   const every = prefs.sipEvery || 7;
   const sipDue = nextCheck(lastSip?.ts, every), phDue = nextCheck(lastPh?.ts, every);
-  const tiles = (
-    <div className="today-tiles">
-      <button type="button" className="tt t-ph" onClick={() => open("ph")}><Icon name="drop" size={24} /><strong>Check my saliva pH</strong><em>{lastPh ? (phDue.due ? "Due now" : dueWords(phDue)) : "2 minutes with a test strip"}</em></button>
-      <button type="button" className="tt t-sip" onClick={() => open("sip")}><Icon name="chart" size={24} /><strong>My {freqFor(every).short} mouth check</strong><em>{lastSip ? (sipDue.due ? "Due now" : dueWords(sipDue)) : "5 quick questions"}</em></button>
-      <button type="button" className="tt t-learn" onClick={() => go("advice", "learn")}><Icon name="book" size={24} /><strong>Learn about dry mouth</strong><em>Start with 3 short guides</em></button>
-      <button type="button" className="tt t-teeth" onClick={() => go("advice", "teeth")}><Icon name="tooth" size={24} /><strong>Protect my teeth</strong><em>Why a dry mouth puts teeth at risk</em></button>
-      <button type="button" className="tt t-team" onClick={() => setSheet("forteam")}><Icon name="user" size={24} /><strong>For my care team</strong><em>Hand your phone to a health professional</em></button>
-      <button type="button" className="tt t-send" onClick={send}><Icon name="send" size={24} /><strong>Send my results</strong><em>To your dentist, doctor or pharmacist</em></button>
-    </div>
-  );
-  const card = <><PlanFrom plan={signed} onOpen={() => setSheet("clinician")} onSee={() => go("advice", "plan")} /></>;
+  // Today: one box for the step that matters now, then the regular checks.
+  const fx = risk ? dryFactors(risk.answers) : null;
+  const tiles = (<>
+    <button type="button" className="tt t-sip" onClick={() => open("sip")}><Icon name="chart" size={24} /><strong>My {freqFor(every).short} mouth check</strong><em>{lastSip ? (sipDue.due ? "Due now" : dueWords(sipDue)) : "5 quick questions"}</em></button>
+    <button type="button" className="tt t-ph" onClick={() => open("ph")}><Icon name="drop" size={24} /><strong>Check my saliva pH</strong><em>{lastPh ? (phDue.due ? "Due now" : dueWords(phDue)) : "2 minutes with a test strip"}</em></button>
+    <button type="button" className="tt t-learn" onClick={() => open(risk ? "riskresult" : "risk")}><Icon name="user" size={24} /><strong>What can affect my dry mouth</strong><em>{fx ? factorWords(fx) : "A few questions, about 2 minutes"}</em></button>
+  </>);
+  const top = signed ? <PlanFrom plan={signed} onOpen={() => setSheet("clinician")} onSee={() => go("plan")} onTeam={() => setSheet("forteam")} />
+    : (
+      <button type="button" className="today-top" onClick={() => setSheet("forteam")}>
+        <span className="today-top-icon" aria-hidden="true"><Icon name="user" size={26} /></span>
+        <span><strong>Show your answers to a health professional</strong><em>Your dentist, doctor, nurse or pharmacist chooses your plan with you</em></span>
+        <Icon name="chev" size={18} />
+      </button>
+    );
 
   return (
     <div className="app">
       <main className="main" id="main">
         {tab === "home" && <Home profile={profile} entries={view} prefs={prefs} phSkip={!!profile.phSkip} open={open} go={go} plan={plan} setup={setup} onSetup={continueSetup} onMe={() => go("me")}
-          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, card, tiles, help: <HelpBar inline profile={profile} open={open} /> }} />}
+          routine={routine} ticks={ticks} onTick={onTick} onWhy={setWhyId} clin={{ plan: signed, top, tiles, help: <HelpBar inline profile={profile} open={open} /> }} />}
         {tab === "shop" && <Shop forYou={[...new Set(plan.flatMap((it) => it.products || []))]} mineLabel="In your plan" />}
         {tab === "learn" && <LearnPage key={focus || "l"} ctx={careCtx} focus={focus} profile={profile} setProfile={setProfile} onShop={() => go("shop")} clin={{ plan: signed }} />}
         {tab === "plan" && <PlanPage ctx={careCtx} plan={plan} profile={profile} setProfile={setProfile} open={open} setup={building ? setup : null} onSetup={continueSetup}
@@ -258,18 +273,22 @@ export default function AppClin() {
       {sheet === "backup" && <Backup payload={{ profile, entries, prefs }} onRestore={restore} onClose={close} />}
       {sheet === "daily" && <DailyCheck mouthOnly profile={profile} initial={daily && sameDay(daily.ts, Date.now()) ? daily : null} onClose={close} onSave={addEntry} onSaved={() => setSheet("saved")} />}
       {sheet === "saved" && <DiarySaved onClose={close} open={open} />}
-      {(sheet === "setupq" || sheet === "refineq") && <SetupQuestions clin q={q} m={model} left={qs.length} refining={sheet === "refineq"} profile={profile} setProfile={setProfile} onClose={close} onPlan={() => go("home")} />}
+      {(sheet === "setupq" || sheet === "refineq") && <SetupQuestions clin summary={fx && !fx.none && (
+        <div className="setup-summary"><p><strong>{factorWords(fx)}.</strong> Each can affect saliva or make a dry mouth more likely. This is general information, not a result.</p>
+          <button className="btn ghost" onClick={() => setSheet("riskresult")}>See what they are</button></div>)} q={q} m={model} left={qs.length} refining={sheet === "refineq"} profile={profile} setProfile={setProfile} onClose={close} onPlan={() => go("home")} />}
       {sheet === "journey" && <Journey general profile={profile} onClose={close} openTool={setSheet} onEdit={() => setSheet("situation")} />}
       {sheet === "jaw" && <JawTool plain entries={entries} onClose={close} onSave={addEntry} />}
       {sheet === "rtcard" && <RtCard profile={profile} onClose={close} />}
       {sheet === "forteam" && (
-        <Sheet title="For my care team" onClose={close} footer={<button className="btn primary big" onClick={() => setSheet("clinician")}>Hand my phone to a health professional</button>}>
-          <h2 className="q">Your plan comes from a health professional</h2>
-          <p className="lede">When you see a dentist or another health professional, such as your doctor, nurse or pharmacist, hand them your phone. They'll go through your answers and choose your plan.</p>
+        <Sheet title="For my care team" onClose={close}>
+          <button type="button" className="handover-big" onClick={() => setSheet("clinician")}>
+            <Icon name="user" size={28} /><span><strong>Hand my phone to a health professional</strong><em>They'll go through your answers and choose your plan with you</em></span></button>
           <div className="forteam-acts">
+            <button type="button" className="help-link" onClick={send}><Icon name="send" size={20} /><span><strong>Send my results</strong><em>By email or message, before you go</em></span><Icon name="chev" size={16} /></button>
+            <button type="button" className="help-link" onClick={() => setSheet("questions")}><Icon name="doc" size={20} /><span><strong>Questions for my care team</strong><em>{openQuestionCount(profile) ? `${openQuestionCount(profile)} written down` : "Write them down as they come to you"}</em></span><Icon name="chev" size={16} /></button>
             <button type="button" className="help-link" onClick={() => setSheet("careteam")}><Icon name="phone" size={20} /><span><strong>My care team's details</strong><em>Names and numbers, find a dentist or pharmacy</em></span><Icon name="chev" size={16} /></button>
-            <button type="button" className="help-link" onClick={send}><Icon name="send" size={20} /><span><strong>Send my answers</strong><em>By email or message, before you go</em></span><Icon name="chev" size={16} /></button>
           </div>
+          <p className="soft-note">Your answers are saved on this phone. Nothing is sent unless you choose to send it.</p>
         </Sheet>
       )}
       {sheet === "careteam" && <CareTeamEdit profile={profile} setProfile={setProfile} onClose={close}

@@ -1894,3 +1894,23 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .ss-bar .ss-past { background: var(--card); border: 2px solid var(--ink2); opacity: .85; }
 /* The score's number takes the colour of the part of the bar it sits on. */
 .st-green { color: var(--good); } .st-amber { color: var(--amber); } .st-red { color: var(--red); }
+/* Today: the one step that matters now. */
+.today-top { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 22px; padding: 18px 16px; margin: 4px 0 14px; cursor: pointer; font: inherit; }
+.today-top strong { display: block; font-size: calc(18px * var(--s)); line-height: 1.25; }
+.today-top em { display: block; font-style: normal; opacity: .9; margin-top: 4px; line-height: 1.35; }
+.today-top-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent-ink) 18%, transparent); }
+/* The hand-over: one big button first. */
+.handover-big { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 20px; padding: 20px 16px; margin: 4px 0 18px; cursor: pointer; font: inherit; }
+.handover-big strong { display: block; font-size: calc(19px * var(--s)); }
+.handover-big em { display: block; font-style: normal; opacity: .9; margin-top: 4px; }
+.setup-summary { margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: var(--amberbg); text-align: left; }
+.setup-summary p { margin: 0 0 10px; line-height: 1.45; }
+/* Professional's plan options, grouped. */
+.clin-group { margin: 14px 0 6px; }
+.clin-group h4 { margin: 0 0 8px; font-size: calc(15px * var(--s)); color: var(--ink2); }
+.clin-topics > summary { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.clin-topics > summary::-webkit-details-marker { display: none; }
+.clin-topics > summary h3 { margin: 0; flex: 1; }
+.clin-topics > summary span { color: var(--ink3); }
+.clin-topics[open] > summary > svg { transform: rotate(90deg); }
+.clin-topics .chips { margin-top: 12px; }

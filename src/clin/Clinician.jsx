@@ -37,6 +37,32 @@ function FactorTable({ rows }) {
   );
 }
 
+// Plan options, as a professional reads them: grouped, named by the intervention, and with
+// the reason in the third person. What the patient sees after signing keeps the plain wording.
+const OPT_GROUPS = [
+  { id: "dry", label: "Dry mouth" },
+  { id: "teeth", label: "Protect the teeth" },
+  { id: "refer", label: "Referrals and checks" },
+  { id: "other", label: "Other" },
+];
+function optGroup(it) {
+  const p = it.products || [], t = `${it.id} ${it.title}`;
+  if (p.some((x) => ["gc-tm", "gc-tmp", "neutrafluor", "neutrafluor-plus", "oranurse", "recaldent"].includes(x)) || /fluoride|decay|tooth|toothpaste|varnish|\bhf\b/i.test(t)) return "teeth";
+  if (p.includes("gc-dmg") || /water|hydrat|drink|moist|gel|spray|night|saliva sub/i.test(t)) return "dry";
+  if (/^(ask|tell|see|check|book)\b|review|refer|saliva test/i.test(it.title)) return "refer";
+  return "other";
+}
+const ROLE = "(?:your |a )?(?:dentist|doctor|GP|pharmacist|team|treatment team)(?: or (?:dentist|doctor|GP|pharmacist))?";
+export const clinTitle = (t = "") => {
+  const s = t.replace(new RegExp(`^Ask ${ROLE} (?:about|for) (?:a |an )?`, "i"), "");
+  return s === t ? t : s.charAt(0).toUpperCase() + s.slice(1);
+};
+export const clinWhy = (t = "") => t
+  .replace(/\bYou're\b/g, "Patient is").replace(/\byou're\b/g, "patient is")
+  .replace(/\bYou told us\b/g, "Patient reports").replace(/\byou told us\b/g, "patient reports")
+  .replace(/\bYour\b/g, "Patient's").replace(/\byour\b/g, "their")
+  .replace(/\bYou\b/g, "Patient").replace(/\byou\b/g, "they");
+
 /** `options` from buildOptions(model); `ctx` from careContext, for the Learn topics. */
 export function ClinicianSheet({ profile, setProfile, entries, options, ctx, onClose }) {
   const signed = profile.clinPlan;
@@ -146,39 +172,49 @@ export function ClinicianSheet({ profile, setProfile, entries, options, ctx, onC
       <section className="clin-sec">
         <h3>Plan options</h3>
         <p className="soft-note">Nothing is ticked for you. Tick what you want the patient to follow; "Suggested" marks the options the rules point to.</p>
-        <div className="pick">
-          {options.map((o) => {
-            const on = picked.includes(o.id);
-            const prods = (o.item.products || []).map((id) => PRODUCTS.find((p) => p.id === id)?.name).filter(Boolean);
-            return (
-              <div key={o.id} className={`clin-opt${o.contra ? " contra" : ""}`}>
-                <button type="button" className={`pick-row tick${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggle(picked, setPicked, o.id)}>
-                  <span className="tick-box" aria-hidden="true">{on && <Icon name="check" size={18} stroke={3} />}</span>
-                  <span><strong>{o.item.title}</strong>{o.ticked && <span className="clin-sugg">Suggested</span>}<em>{(o.item.because || [])[0] || o.item.body}</em></span>
-                </button>
-                {o.warn.map((w) => <p key={w} className="clin-optwarn"><Icon name="alert" size={15} /> {w}</p>)}
-                {(prods.length > 0 || o.item.refs?.length > 0) && (
-                  <details className="clin-detail"><summary>Detail and sources</summary>
-                    <p>{o.item.body}</p>
-                    {prods.length > 0 && <p><b>Products:</b> {prods.join(", ")}</p>}
-                    {o.item.refs?.length > 0 && <Sources refs={o.item.refs} />}
-                  </details>
-                )}
+        {OPT_GROUPS.map((g) => {
+          // A dentist signing doesn't need "Tell your dentist".
+          const list = options.filter((o) => optGroup(o.item) === g.id && !(by.profession === "Dentist" && /^Tell your dentist/i.test(o.item.title)));
+          if (!list.length) return null;
+          return (
+            <div key={g.id} className="clin-group">
+              <h4>{g.label}</h4>
+              <div className="pick">
+                {list.map((o) => {
+                  const on = picked.includes(o.id);
+                  const prods = (o.item.products || []).map((id) => PRODUCTS.find((p) => p.id === id)?.name).filter(Boolean);
+                  return (
+                    <div key={o.id} className={`clin-opt${o.contra ? " contra" : ""}`}>
+                      <button type="button" className={`pick-row tick${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggle(picked, setPicked, o.id)}>
+                        <span className="tick-box" aria-hidden="true">{on && <Icon name="check" size={18} stroke={3} />}</span>
+                        <span><strong>{clinWhy(clinTitle(o.item.title))}</strong>{o.ticked && <span className="clin-sugg">Suggested</span>}<em>{clinWhy((o.item.because || [])[0] || o.item.body)}</em></span>
+                      </button>
+                      {o.warn.map((w) => <p key={w} className="clin-optwarn"><Icon name="alert" size={15} /> {clinWhy(w)}</p>)}
+                      {(prods.length > 0 || o.item.refs?.length > 0) && (
+                        <details className="clin-detail"><summary>Detail and sources</summary>
+                          <p>{o.item.body}</p>
+                          {prods.length > 0 && <p><b>Products:</b> {prods.join(", ")}</p>}
+                          {o.item.refs?.length > 0 && <Sources refs={o.item.refs} />}
+                        </details>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
         <label className="field"><span>Your own items, one per line</span>
           <textarea className="clin-text" rows={3} value={own} onChange={(e) => setOwn(e.target.value)} /></label>
       </section>
 
-      <section className="clin-sec">
-        <h3>Suggest topics to read</h3>
+      <details className="clin-sec clin-topics">
+        <summary><h3>Topics to read</h3><span>{topics.length} chosen</span><Icon name="chev" size={16} /></summary>
         <div className="chips">
           {CARE_TOPICS.filter((t) => !t.general).map((t) => { const on = topics.includes(t.id); return (
             <button key={t.id} type="button" className={`chip${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggle(topics, setTopics, t.id)}>{on && <Icon name="check" size={16} stroke={3} />}{t.title}</button>); })}
         </div>
-      </section>
+      </details>
 
       <section className="clin-sec">
         <h3>Note and review</h3>
@@ -195,15 +231,15 @@ export function ClinicianSheet({ profile, setProfile, entries, options, ctx, onC
 }
 
 /** On the patient's Today: the signed plan's header, or how to get one. */
-export function PlanFrom({ plan, onOpen, onSee }) {
-  if (!plan) return null; // before a plan, the "For my care team" tile on Today does this job
+export function PlanFrom({ plan, onOpen, onSee, onTeam }) {
+  if (!plan) return null; // before a plan, the box on top of Today does this job
   const due = Date.now() >= plan.review;
   return (
     <section className="planfrom" aria-label="Your plan">
       <p className="planfrom-k">Your plan from {plan.by.name}, {fmtDate(plan.ts)}</p>
       <p className="planfrom-sub">{plan.by.profession} · {due ? "Review due now" : `Review by ${fmtDate(plan.review)}`}</p>
       {plan.note && <p className="planfrom-note">"{plan.note}"</p>}
-      <div className="planfrom-acts"><button className="btn ghost" onClick={onSee}>See my plan</button><button className="link-btn" onClick={onOpen}>For a health professional</button></div>
+      <div className="planfrom-acts"><button className="btn ghost" onClick={onSee}>See my plan</button>{onTeam ? <button className="btn ghost" onClick={onTeam}>For my care team</button> : <button className="link-btn" onClick={onOpen}>For a health professional</button>}</div>
     </section>
   );
 }

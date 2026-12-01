@@ -153,7 +153,7 @@ export function PlanBlock({ plan, sum, profile, setProfile, open, refine, onShop
 }
 
 /** The last step of building the plan: the follow-up questions, one after another. */
-export function SetupQuestions({ q: nextQ, m, left, profile, setProfile, onClose, onPlan, refining, clin }) {
+export function SetupQuestions({ summary, q: nextQ, m, left, profile, setProfile, onClose, onPlan, refining, clin }) {
   const [history, setHistory] = useState([]); // ids answered here, so Back can show them again
   const [revisit, setRevisit] = useState(null); // an earlier question being changed
   const back = revisit ? history.slice(0, history.indexOf(revisit)) : history;
@@ -181,6 +181,7 @@ export function SetupQuestions({ q: nextQ, m, left, profile, setProfile, onClose
           <span className="setup-done-icon"><Icon name="check" size={30} stroke={2.6} /></span>
           <h2 className="q">{clin ? "All done" : refining ? "Your plan is updated" : "Your plan is ready"}</h2>
           <p className="lede">{clin ? "Your answers are saved on this phone. When you see a dentist or another health professional, hand them your phone so they can choose your plan." : "It's built from your checks and answers, and it updates as you add results."}</p>
+          {clin && summary}
         </div>
       )}
     </Sheet>
