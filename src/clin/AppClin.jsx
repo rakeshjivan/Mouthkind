@@ -89,7 +89,7 @@ function TeethRec({ answers }) {
     <section className="dryrec" aria-label="Your teeth and gums">
       <h3 className="list-h first">Your teeth and gums</h3>
       {r.book && <p className="teeth-book"><Icon name="alert" size={18} /> Book in with a dentist. Some of your answers are worth having checked.</p>}
-      <div className="dryrec-g"><ul>{r.rows.map((x) => <li key={x.q + x.label}><strong>{x.label}</strong><span>{x.info}</span></li>)}</ul></div>
+      <div className="dryrec-g"><ul>{r.rows.map((x) => <li key={x.q + x.label}><small className="dryrec-q">{x.text}</small><strong>{x.label}</strong><span>{x.info}</span></li>)}</ul></div>
     </section>
   );
 }

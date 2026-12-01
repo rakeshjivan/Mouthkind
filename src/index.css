@@ -1928,3 +1928,5 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
   -webkit-appearance: none; appearance: none; display: flex; align-items: center; text-align: left; box-sizing: border-box; height: 54px; }
 .field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .field input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
+/* Teeth and gums record: the question above each answer, so people know what it was about. */
+.dryrec-q { display: block; font-size: calc(14px * var(--s)); color: var(--ink2); margin-bottom: 4px; line-height: 1.35; }
