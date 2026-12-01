@@ -1894,3 +1894,39 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .ss-bar .ss-past { background: var(--card); border: 2px solid var(--ink2); opacity: .85; }
 /* The score's number takes the colour of the part of the bar it sits on. */
 .st-green { color: var(--good); } .st-amber { color: var(--amber); } .st-red { color: var(--red); }
+/* Today: the one step that matters now. */
+.today-top { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 22px; padding: 18px 16px; margin: 4px 0 14px; cursor: pointer; font: inherit; }
+.today-top strong { display: block; font-size: calc(18px * var(--s)); line-height: 1.25; }
+.today-top em { display: block; font-style: normal; opacity: .9; margin-top: 4px; line-height: 1.35; }
+.today-top-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent-ink) 18%, transparent); }
+/* The hand-over: one big button first. */
+.handover-big { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 20px; padding: 20px 16px; margin: 4px 0 18px; cursor: pointer; font: inherit; }
+.handover-big strong { display: block; font-size: calc(19px * var(--s)); }
+.handover-big em { display: block; font-style: normal; opacity: .9; margin-top: 4px; }
+.setup-summary { margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: var(--amberbg); text-align: left; }
+.setup-summary p { margin: 0 0 10px; line-height: 1.45; }
+/* Professional's plan options, grouped. */
+.clin-group { margin: 14px 0 6px; }
+.clin-group h4 { margin: 0 0 8px; font-size: calc(15px * var(--s)); color: var(--ink2); }
+.clin-topics > summary { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.clin-topics > summary::-webkit-details-marker { display: none; }
+.clin-topics > summary h3 { margin: 0; flex: 1; }
+.clin-topics > summary span { color: var(--ink3); }
+.clin-topics[open] > summary > svg { transform: rotate(90deg); }
+.clin-topics .chips { margin-top: 12px; }
+/* Setup on Today (clinician edition): one invitation and a bold note. */
+.setup-card.simple h2 { margin: 0 0 8px; }
+.setup-card.simple .setup-lede { margin: 0 0 16px; color: var(--ink2); line-height: 1.5; }
+.setup-card.simple .setup-warn { margin: 16px 0 0; line-height: 1.5; color: var(--ink); }
+/* Treatment dates: spaced from the options above, aligned, in the app's own font. */
+.dates-h { margin: 26px 0 4px; font-size: calc(18px * var(--s)); }
+.dates-h span, .field > span em { font-weight: 500; font-style: normal; color: var(--ink3); }
+.dates-note { margin: 0 0 14px; color: var(--ink2); }
+.dates-row { align-items: end; }
+.dates-row .field, .dates-one { margin-top: 0; }
+.field input[type="date"], .field select { font-family: inherit; font-size: calc(17px * var(--s)); color: var(--ink); line-height: 1.2;
+  -webkit-appearance: none; appearance: none; display: flex; align-items: center; text-align: left; box-sizing: border-box; height: 54px; }
+.field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
+/* Teeth and gums record: the question above each answer, so people know what it was about. */
+.dryrec-q { display: block; font-size: calc(14px * var(--s)); color: var(--ink2); margin-bottom: 4px; line-height: 1.35; }

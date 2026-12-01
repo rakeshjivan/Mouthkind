@@ -235,7 +235,7 @@ export const FOLLOWUPS = [
     when: (m) => sipNow(m) >= 8 && !m.usedNow.has("gc-dmg"),
   },
   {
-    id: "dryTime", pri: () => 56, again: 90,
+    id: "dryTime", pri: () => 61, again: 90, // asked before the gel and allergy questions
     text: (m) => T(m, "When is your mouth driest?", "When is $'s mouth driest?"),
     why: "Night-time dryness has different causes and fixes from daytime dryness.",
     refs: ["raoof2023"],
@@ -772,6 +772,7 @@ export function buildOptions(m) {
     if (safeItems.some((x) => x.id === r.id)) continue;
     const why = fluidLimit(m) && ["water", "riseDrink", "risk.drink"].includes(r.id) ? "On dialysis: drinking more water conflicts with a fluid limit."
       : al.includes("milk") && /decay\.tm/.test(r.id) ? "Milk protein allergy: Tooth Mousse™ contains milk protein (CPP-ACP)."
+      : al.includes("hb") && /decay\.tm|dmg|gel/i.test(`${r.id} ${(r.products || []).join(" ")}`) ? "Paraben allergy: GC Dry Mouth Gel, Tooth Mousse™ and Tooth Mousse™ Plus contain parabens."
       : "Left out by the app's safety rules for this patient.";
     out.push({ id: r.id, item: r, warn: [why], ticked: false, contra: true });
   }
@@ -784,7 +785,7 @@ export function buildOptions(m) {
   // professional to decide on clinically, never marked as suggested.
   if (!m.decayE && !m.noTeeth && !out.some((o) => ["hf", "rtFluoride"].includes(o.id))) {
     const hf = { id: "hf", pri: 63, title: "Use a high-fluoride toothpaste", body: "5,000 ppm toothpaste twice a day instead of your usual toothpaste. Spit, don't rinse.",
-      because: ["Offered for your clinical decision: the app doesn't assess tooth decay risk."], refs: ["featherstone2021", "chen2026"], products: ["neutrafluor"] };
+      because: ["Offered for clinical decision: the app doesn't assess tooth decay risk."], refs: ["featherstone2021", "chen2026"], products: ["neutrafluor"] };
     out.push({ id: hf.id, item: hf, warn: [], ticked: false });
   }
   return out;

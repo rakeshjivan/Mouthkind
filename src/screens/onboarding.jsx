@@ -5,8 +5,8 @@ import { Icon } from "../components/ui.jsx";
 import { DateParts } from "../components/dateParts.jsx";
 import { Pick, TickRows } from "../components/kit.jsx";
 import { STAGES, TREATMENTS } from "../data/journey.js";
+import { infoFor } from "../data/optionInfo.js";
 import { GENDERS, ageFrom } from "../data/person.js";
-import { WorrySheet } from "./help.jsx";
 
 export const SITUATIONS = [
   { v: "cancer", label: "I'm having, or have had, cancer treatment" },
@@ -19,10 +19,10 @@ export const SITUATIONS = [
 export function Welcome({ profile, onDone }) {
   const [p, setP] = useState({ ...profile });
   const [step, setStep] = useState(0);
-  const [worry, setWorry] = useState(false);
   const set = (x) => setP({ ...p, ...x });
   const cancer = (p.situation || []).includes("cancer");
-  const steps = ["who", "about", "why", ...(cancer ? ["tx", "dates", "team"] : [])];
+  // The treatment team's 24-hour number is asked once, in the Care team numbers step of setup.
+  const steps = ["who", "about", "why", ...(cancer ? ["tx", "dates"] : [])];
   const at = steps[step];
   const last = step === steps.length - 1;
   const finish = () => onDone({ ...p, onboarded: true });
@@ -30,7 +30,9 @@ export function Welcome({ profile, onDone }) {
   const rt = (p.treatments || []).includes("rt_hn");
   const chemo = (p.treatments || []).some((t) => t === "chemo" || t === "transplant");
 
-  const canNext = at === "who" ? p.carer != null : at === "why" ? (p.situation || []).length > 0 : true;
+  // No Skip in the welcome questions: each screen needs an answer (dates stay optional).
+  const canNext = at === "who" ? p.carer != null : at === "why" ? (p.situation || []).length > 0
+    : at === "tx" ? (p.treatments || []).length > 0 : at === "dates" ? p.stage != null : true;
   // The patient's details. For a carer, firstName is the person they care for.
   const setName = (v) => set({ firstName: v, name: v, ...(p.carer ? { carerFor: v } : {}) });
   return (
@@ -39,7 +41,7 @@ export function Welcome({ profile, onDone }) {
         <div className="welcome-top">
           {step > 0 ? <button className="icon-btn" onClick={() => setStep(step - 1)} aria-label="Back"><Icon name="back" /></button> : <span />}
           <div className="pips" aria-hidden="true">{steps.map((s, i) => <span key={s} className={i <= step ? "on" : ""} />)}</div>
-          {!["who", "about", "why"].includes(at) ? <button className="link-btn" onClick={finish}>Skip</button> : <span />}
+          <span />
         </div>
 
         {at === "who" && (<>
@@ -83,48 +85,36 @@ export function Welcome({ profile, onDone }) {
         </>)}
 
         {at === "tx" && (<>
-          <h2 className="q">Which treatments{p.carer ? ` is ${p.carerFor || "the person you care for"} having` : ""}?</h2>
-          <p className="lede tight">Tick all that apply. This sets which treatments "What to expect" covers.</p>
-          <TickRows options={TREATMENTS} value={p.treatments || []} onChange={(v) => set({ treatments: v })} />
+          <h2 className="q">{p.carer ? `Which treatments has ${p.carerFor || "the person you care for"} had, are they having or are they due to have?` : "Which treatments have you had, are having or are due to have?"}</h2>
+          <p className="lede tight">Tick all that apply.</p>
+          <TickRows options={TREATMENTS} value={p.treatments || []} info={(o) => infoFor("tx", o.v)} onChange={(v) => set({ treatments: v })} />
         </>)}
 
         {at === "dates" && (<>
           <h2 className="q">Where are you up to?</h2>
           <Pick options={STAGES} value={p.stage} onPick={(v) => set({ stage: v })} />
+          {(rt || chemo) && <h3 className="dates-h">Treatment dates</h3>}
+          {(rt || chemo) && <p className="dates-note">They let the app tell you which days to watch.</p>}
           {rt && (
-            <div className="field-row">
-              <label className="field"><span>Radiotherapy start date</span>
+            <div className="field-row dates-row">
+              <label className="field"><span>Radiotherapy start date <em>(optional)</em></span>
                 <input type="date" value={p.rtStart || ""} onChange={(e) => set({ rtStart: e.target.value })} /></label>
-              <label className="field"><span>Number of weeks</span>
+              <label className="field"><span>Number of weeks <em>(optional)</em></span>
                 <select value={p.rtWeeks || 7} onChange={(e) => set({ rtWeeks: Number(e.target.value) })}>
                   {[1, 2, 3, 4, 5, 6, 7].map((w) => <option key={w} value={w}>{w}</option>)}
                 </select></label>
             </div>
           )}
           {chemo && (
-            <label className="field"><span>Date of the most recent chemotherapy</span>
+            <label className="field dates-one"><span>Most recent chemotherapy <em>(optional)</em></span>
               <input type="date" value={(p.chemoDates || []).at(-1) || ""} onChange={(e) => set({ chemoDates: e.target.value ? [...(p.chemoDates || []).slice(0, -1), e.target.value] : [] })} /></label>
           )}
-          <p className="soft-note">Dates are optional, but they let the app tell you which days to watch.</p>
         </>)}
 
-        {at === "team" && (<>
-          <h2 className="q">Your treatment team's number</h2>
-          <p className="lede tight">For the times you need to call quickly. Use the 24-hour number your team gave you.</p>
-          <label className="field"><span>Team or hospital</span>
-            <input value={p.team?.name || ""} onChange={(e) => set({ team: { ...p.team, name: e.target.value } })} placeholder="e.g. Sunshine Coast Cancer Care" /></label>
-          <label className="field"><span>24-hour phone number</span>
-            <input type="tel" inputMode="tel" value={p.team?.phone24 || ""} onChange={(e) => set({ team: { ...p.team, phone24: e.target.value } })} /></label>
-          <label className="field"><span>Your dentist's phone (optional)</span>
-            <input type="tel" inputMode="tel" value={p.dentist?.phone || ""} onChange={(e) => set({ dentist: { ...p.dentist, phone: e.target.value } })} /></label>
-        </>)}
 
         <div className="welcome-foot">
-          <button type="button" className="link-btn welcome-help" onClick={() => setWorry(true)}><Icon name="alert" size={16} /> Get help now</button>
           <button className="btn primary big" disabled={!canNext} onClick={next}>{last ? "Start" : "Next"}</button>
         </div>
-        {/* Urgent help is never behind the questions. */}
-        {worry && <WorrySheet profile={p} onClose={() => setWorry(false)} open={null} />}
       </div>
     </div>
   );

@@ -23,10 +23,10 @@ export const DAILY = [
   { id: "control", text: "Is pain relief keeping it bearable?", when: (p, a) => (a.pain ?? 0) >= 7, options: [
     { v: "yes", label: "Yes" }, { v: "no", label: "No" }, { v: "none", label: "Not taking any" },
   ] },
-  { id: "eat", text: "Eating and drinking", core: true, options: [
+  { id: "eat", text: "Eating and drinking", core: true, safety: "If you can't eat or drink at all, call your doctor or treatment team today.", options: [
     { v: "normal", label: "As usual" }, { v: "soft", label: "Soft foods only" }, { v: "liquid", label: "Liquids only" }, { v: "none", label: "Can't eat or drink" },
   ] },
-  { id: "sores", text: "Sores or ulcers", core: true, options: [
+  { id: "sores", text: "Sores or ulcers", core: true, safety: "Bleeding that won't stop: call your doctor or treatment team now, or go to the emergency department.", options: [
     { v: "none", label: "None" }, { v: "sore", label: "Sore or red, no ulcers" }, { v: "ulcers", label: "Ulcers" }, { v: "bleed", label: "Bleeding that won't stop" },
   ] },
   { id: "night", text: "Did dryness wake you last night?", core: true, options: [

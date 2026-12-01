@@ -24,15 +24,14 @@ async def main():
     await pg.goto(BASE); await pg.wait_for_timeout(500)
     wl = pg.locator(".welcome")
     assert await pg.get_by_role("button", name="Skip").count() == 0, "no Skip on the first page"
-    await pg.get_by_role("button", name="Get help now").click(); await pg.wait_for_timeout(250)
-    assert "000" in await pg.locator(".sheet").inner_text()
-    await pg.get_by_role("button", name="Close").last.click(); await pg.wait_for_timeout(200)
+    assert await pg.get_by_role("button", name="Get help now").count() == 0, "help buttons come after setup"
     await wl.get_by_role("button", name="Me", exact=True).click(); await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(200)
     await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(200)
     await wl.get_by_role("button", name="My medicines are drying my mouth").click(); await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     await text("home setup"); await pg.screenshot(path=S + "1-home.png")
-    assert "Get your answers ready" in await pg.locator(".setup-card").inner_text()
-    assert await pg.locator(".helpbar").count() == 1, "urgent help is reachable during setup"
+    card = await pg.locator(".setup-card").inner_text()
+    assert "Let's check your dry mouth risk" in card and "isn't a diagnosis" in card, card
+    assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
     await pg.locator(".setup-card .btn").click(); await pg.wait_for_timeout(400)
     # Dry mouth questions
     await btn("None of these").click(); await pg.wait_for_timeout(250)
@@ -93,9 +92,10 @@ async def main():
     await pg.screenshot(path=S + "6b-today-dark.png", full_page=True)
     await pg.evaluate(f"document.documentElement.setAttribute('data-theme','{t0 or 'light'}')")
     assert await pg.locator(".planfrom").count() == 0 and await pg.locator(".routine").count() == 0
-    assert await pg.locator(".today-tiles .tt").count() == 8
+    assert await pg.locator(".today-tiles .tt").count() == 4
+    assert await pg.locator(".today-top").count() == 1, "one box on top: show your answers to a professional"
     assert await pg.locator(".helpbar").count() == 1
-    assert "Protect my teeth" in await pg.locator(".tt.t-teeth").inner_text()
+    assert "things you told us about" in await pg.locator(".tt.t-learn").inner_text()
     # Diary: mouth questions only, and the same note whatever is logged
     notes = []
     for pain in ["9", "0"]:
@@ -148,14 +148,14 @@ async def main():
     assert not bad
     # Send my answers
     await pg.click('nav >> text="Today"'); await pg.wait_for_timeout(200)
-    await pg.locator(".tt.t-team").click(); await pg.wait_for_timeout(300)
+    await pg.locator(".today-top").click(); await pg.wait_for_timeout(300)
     await pg.screenshot(path=S + "6c-forteam.png")
-    await dlg.get_by_role("button", name=re.compile("^Send my answers")).click(); await pg.wait_for_timeout(300)
+    await dlg.get_by_role("button", name=re.compile("^Send my results")).click(); await pg.wait_for_timeout(300)
     shared = await pg.evaluate("window.__shared")
     assert shared and "WHAT CAN AFFECT MY DRY MOUTH" in shared[-1]["text"], shared
     assert not re.search(r"/100|\bpts\b|RISK CHECK|TOOTH DECAY", shared[-1]["text"]), shared[-1]["text"]
     # The clinician view
-    await dlg.get_by_role("button", name="Hand my phone to a health professional").click(); await pg.wait_for_timeout(300)
+    await dlg.get_by_role("button", name=re.compile("^Hand my phone to a health professional")).click(); await pg.wait_for_timeout(300)
     await pg.screenshot(path=S + "8-confirm.png")
     go = dlg.locator(".sheet-foot .btn.primary")
     await dlg.get_by_label("Your name").fill("Dr Test Smith")
@@ -195,7 +195,8 @@ async def main():
     assert all(x in nav for x in ["Today", "Records", "Learn", "My plan", "Shop"]) and "Help" not in nav and "Diary" not in nav, nav
     # Care team: dentist and pharmacy can each be searched for near a postcode
     await pg.click('nav >> text="Today"'); await pg.wait_for_timeout(200)
-    await pg.locator(".tt.t-team").click(); await pg.wait_for_timeout(300)
+    await pg.locator(".planfrom").get_by_role("button", name="For my care team").click()
+    await pg.wait_for_timeout(300)
     await dlg.get_by_role("button", name=re.compile("^My care team's details")).click(); await pg.wait_for_timeout(300)
     for w in ["dentist", "pharmacy"]: assert await dlg.get_by_role("button", name=f"Find a {w} near me").count() == 1, w
     await dlg.get_by_role("button", name="Find a pharmacy near me").click(); await pg.wait_for_timeout(150)

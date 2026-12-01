@@ -153,7 +153,7 @@ export function PlanBlock({ plan, sum, profile, setProfile, open, refine, onShop
 }
 
 /** The last step of building the plan: the follow-up questions, one after another. */
-export function SetupQuestions({ q: nextQ, m, left, profile, setProfile, onClose, onPlan, refining, clin }) {
+export function SetupQuestions({ summary, q: nextQ, m, left, profile, setProfile, onClose, onPlan, refining, clin }) {
   const [history, setHistory] = useState([]); // ids answered here, so Back can show them again
   const [revisit, setRevisit] = useState(null); // an earlier question being changed
   const back = revisit ? history.slice(0, history.indexOf(revisit)) : history;
@@ -181,6 +181,7 @@ export function SetupQuestions({ q: nextQ, m, left, profile, setProfile, onClose
           <span className="setup-done-icon"><Icon name="check" size={30} stroke={2.6} /></span>
           <h2 className="q">{clin ? "All done" : refining ? "Your plan is updated" : "Your plan is ready"}</h2>
           <p className="lede">{clin ? "Your answers are saved on this phone. When you see a dentist or another health professional, hand them your phone so they can choose your plan." : "It's built from your checks and answers, and it updates as you add results."}</p>
+          {clin && summary}
         </div>
       )}
     </Sheet>
@@ -196,6 +197,17 @@ export function SetupCard({ setup, onSetup, slim, clin }) {
     <button type="button" className="setup-line" onClick={onSetup}>
       <span>{what} · step {setup.at + 1} of {setup.total} · about {setup.minsLeft} min</span><b>{n.label} <Icon name="chev" size={15} /></b>
     </button>
+  );
+  // Clinician edition: one plain invitation, not the list of steps.
+  if (clin) return (
+    <section className="setup-card simple" aria-label="Check your dry mouth risk">
+      <h2>{setup.at ? "Let's finish checking your dry mouth risk" : "Let's check your dry mouth risk"}</h2>
+      <p className="setup-lede">{setup.at
+        ? `Tap Continue to pick up where you left off. About ${setup.minsLeft} minute${setup.minsLeft === 1 ? "" : "s"} to go.`
+        : "Tap Start when you're ready. It takes about 5 to 7 minutes."}</p>
+      <button className="btn primary big" onClick={onSetup}>{setup.at ? "Continue" : "Start"}</button>
+      <p className="setup-warn"><strong>This isn't a diagnosis. A dentist or health professional uses your answers to help guide your plan to manage your dry mouth symptoms.</strong></p>
+    </section>
   );
   return (
     <section className="setup-card" aria-label={what}>
