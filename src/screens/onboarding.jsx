@@ -84,8 +84,8 @@ export function Welcome({ profile, onDone }) {
         </>)}
 
         {at === "tx" && (<>
-          <h2 className="q">Which treatments{p.carer ? ` is ${p.carerFor || "the person you care for"} having` : ""}?</h2>
-          <p className="lede tight">Tick all that apply. This sets which treatments "What to expect" covers.</p>
+          <h2 className="q">{p.carer ? `Which treatments has ${p.carerFor || "the person you care for"} had, are they having or are they due to have?` : "Which treatments have you had, are having or are due to have?"}</h2>
+          <p className="lede tight">Tick all that apply.</p>
           <TickRows options={TREATMENTS} value={p.treatments || []} info={(o) => infoFor("tx", o.v)} onChange={(v) => set({ treatments: v })} />
         </>)}
 
