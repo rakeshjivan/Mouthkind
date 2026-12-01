@@ -1,6 +1,7 @@
 // ─── The compliant edition's own screens ──────────────────────────────────
 // Today, Records, Learn, the routine builder and the diary's "saved" note. Nothing here
 // predicts risk, interprets what's logged, chooses a treatment or names a brand.
+import { TrendChart } from "../components/trend.jsx";
 import { useState } from "react";
 import { Icon, Sheet, Sources } from "../components/ui.jsx";
 import { BrandMark } from "../components/brandMark.jsx";
@@ -184,18 +185,22 @@ export function Records({ entries, open, onDelete, tiles = [] }) {
           {diary.length ? (<>
             <ul className="sym-now">{d.dryness != null && <li>Dryness {d.dryness} of 10</li>}<li>Pain {d.pain ?? 0} of 10</li></ul>
             <p className="panel-foot">Last entry {fmtShort(d.ts)}</p>
-            {diary.length > 1 && <SymptomChart days={diary.slice(-21).map((x) => ({ ...x, tooth: teethFlags(x).length > 0 }))} fmt={fmtShort} />}
+            {diary.length > 1 && <TrendChart label="Dryness and pain over time" fmt={fmtShort} y={{ min: 0, max: 10, step: 5 }}
+              series={[{ name: "Dryness", points: diary.slice(-28).filter((x) => x.dryness != null).map((x) => ({ ts: x.ts, v: x.dryness })) },
+                       { name: "Pain", points: diary.slice(-28).map((x) => ({ ts: x.ts, v: x.pain ?? 0 })) }]} />}
             {(() => { const t = diary.slice(-21).filter((x) => teethFlags(x).length); return t.length > 0 && (
               <ul className="sym-flags">{t.reverse().slice(0, 4).map((x) => <li key={x.id}><strong>{fmtShort(x.ts)}</strong> {teethFlags(x).map((v) => TEETH_FLAGS.find((f) => f.v === v)?.label).join(", ")}</li>)}</ul>); })()}
-            <p className="panel-foot">Dryness and pain, as you scored them from 0 (none) to 10. The strip shows mouth sores as you described them.</p>
+            <p className="panel-foot">Dryness and pain, as you scored them from 0 (none) to 10, over the last four weeks.</p>
           </>) : <p className="soft-note">No entries yet.</p>}
         </Sheet>
       )}
       {show === "sip" && (
         <Sheet title="Dry mouth assessment" onClose={() => setShow(null)} footer={<button className="btn primary big" onClick={() => { setShow(null); open("sip"); }}>Start</button>}>
           {sips.length ? (<>
-            <p className="big-read"><strong className={`st-${scoreTone(s.sip)}`}>{s.sip}</strong> out of 15, {fmtShort(s.ts)}</p>
-            <ScoreScale score={s.sip} history={sips} fmt={fmtShort} />
+            <p className="big-read"><strong>{s.sip}</strong> out of 15, {fmtShort(s.ts)}</p>
+            {sips.length > 1 ? <TrendChart label="Dry mouth assessment scores over time" fmt={fmtShort} y={{ min: 5, max: 15, step: 5 }}
+              series={[{ name: "Score", points: sips.map((x) => ({ ts: x.ts, v: x.sip })) }]} /> : <ScoreScale score={s.sip} history={sips} fmt={fmtShort} />}
+            {sips.length > 1 && <p className="trend-sum">First {sips[0].sip}, latest {s.sip}, from {sips.length} assessments.</p>}
             <p className="panel-foot">Five questions from the Summated Xerostomia Inventory, 5 (no dryness) to 15.</p>
             {del(sips, (e) => `Dry mouth assessment ${e.sip}/15`)}
           </>) : <p className="soft-note">No scores yet.</p>}
@@ -204,8 +209,10 @@ export function Records({ entries, open, onDelete, tiles = [] }) {
       {show === "ph" && (
         <Sheet title="Saliva pH" onClose={() => setShow(null)} footer={<button className="btn primary big" onClick={() => { setShow(null); open("ph"); }}>Record a result</button>}>
           {phs.length ? (<>
-            <PhTimeline readings={phs} zones={PH_ZONES} color={phColor} fmt={fmtShort} max={14} />
-            <p className="panel-foot">Readings from a saliva pH test strip, with the colour zones printed on the strips.</p>
+            <p className="big-read"><strong>pH {p.ph.toFixed(1)}</strong>, {fmtShort(p.ts)}</p>
+            {phs.length > 1 && <TrendChart label="Saliva pH readings over time" fmt={fmtShort} y={{ min: 5, max: 8, step: 1, fmt: (v) => v.toFixed(1) }}
+              series={[{ name: "pH", points: phs.map((x) => ({ ts: x.ts, v: x.ph })) }]} />}
+            <p className="panel-foot">Readings from a saliva pH test strip, as you read them. Your dentist can tell you what they mean for you.</p>
             {del(phs, (e) => `pH ${e.ph.toFixed(1)}`)}
           </>) : <p className="soft-note">No results yet. You'll need saliva pH test strips.</p>}
         </Sheet>
