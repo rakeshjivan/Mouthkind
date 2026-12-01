@@ -162,3 +162,17 @@ test("Tooth Mousse for a dry mouth, cancer care and decay risk; the gel for a dr
   assert.ok(!gel({}, [{ id: "d", kind: "decay", ts: now - 864e5, answers: { teeth: "yes", recent: "yes", sugar: "3", dentist: "more" }, ctx: {} }]));
   assert.ok(!gel({}, [{ id: "s", kind: "sip", sip: 6, ts: now - 864e5 }]));
 });
+
+test("What to expect: general sections per chosen treatment, sourced, no product names", async () => {
+  const { EXPECT, MUCOSITIS, expectFor, expectLabel, showMucositis } = await import("../src/data/expect.js");
+  const { REFS } = await import("../src/data/references.js");
+  const all = [...Object.values(EXPECT).flatMap((s) => [...s.phases.flatMap((p) => p.items), ...s.watch]), ...MUCOSITIS.what, ...MUCOSITIS.help, MUCOSITIS.tell];
+  for (const x of all) for (const r of x.refs || []) assert.ok(REFS[r], `missing ref ${r}`);
+  const text = JSON.stringify([EXPECT, MUCOSITIS]);
+  assert.ok(!/Tooth Mousse|Dry Mouth Gel|\bGC\b|—/.test(text), "no brands or em dashes in cancer content");
+  assert.deepEqual(expectFor(["chemo", "rt_hn"]).map((s) => s.id), ["rt_hn", "chemo"]);
+  assert.deepEqual(expectFor(["rt_other", "rt_hn"]).map((s) => s.id), ["rt_hn"]);
+  assert.deepEqual(expectFor([]).map((s) => s.id), ["other"]);
+  assert.equal(expectLabel(expectFor(["chemo", "rt_hn"])), "radiotherapy and chemotherapy");
+  assert.ok(showMucositis(["chemo"]) && !showMucositis(["bone", "rai"]));
+});

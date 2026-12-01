@@ -2,11 +2,65 @@ import { useEffect, useRef, useState } from "react";
 import { milkAllergic, milkFree } from "../data/allergy.js";
 import { Icon, Sheet, Sources } from "../components/ui.jsx";
 import { hasTx, inCancerCare, journey } from "../data/journey.js";
+import { MUCOSITIS, expectFor, showMucositis } from "../data/expect.js";
 import { CallTeam } from "./daily.jsx";
 import { questionsText } from "../data/questions.js";
 
 /** What to expect, now and next, for each treatment. */
-export function Journey({ profile, onClose, openTool, onEdit, transform, general }) {
+export function Journey(props) {
+  return props.general ? <Expect {...props} /> : <JourneyDated {...props} />;
+}
+
+/** General information for each treatment the person chose: before, during and after,
+ *  what to watch for, and sources. The same for everyone having that treatment. */
+function Expect({ profile, onClose, openTool, onEdit }) {
+  const secs = expectFor(profile.treatments);
+  const [open, setOpen] = useState(secs[0]?.id);
+  const s = secs.find((x) => x.id === open) || secs[0];
+  const refs = [...new Set([...s.phases.flatMap((p) => p.items), ...s.watch].flatMap((x) => x.refs || []))];
+  return (
+    <Sheet title="What to expect" onClose={onClose} footer={<button className="btn primary big" onClick={onClose}>Done</button>}>
+      <h2 className="q">What to expect</h2>
+      <p className="lede tight">What usually happens to the mouth with each treatment, and what helps. This is general information. Everyone is different, and your team knows your treatment best.</p>
+      {showMucositis(profile.treatments) && (
+        <details className="muco tone-rose">
+          <summary><span><strong>{MUCOSITIS.title}</strong><em>What it is, and what helps the soreness</em></span><Icon name="chev" size={18} /></summary>
+          {MUCOSITIS.what.map((x) => <p key={x.t}>{x.t}</p>)}
+          <h4>What helps</h4>
+          <ul className="tip-list">{MUCOSITIS.help.map((x) => <li key={x.t}>{x.t}</li>)}</ul>
+          <p className="jcard-always"><Icon name="alert" size={16} /> {MUCOSITIS.tell.t}</p>
+          <details className="srcs"><summary>Sources</summary><Sources refs={[...new Set([...MUCOSITIS.what, ...MUCOSITIS.help, MUCOSITIS.tell].flatMap((x) => x.refs || []))]} /></details>
+        </details>
+      )}
+      {secs.length > 1 && (
+        <div className="exp-tabs" role="tablist" aria-label="Treatments">
+          {secs.map((x) => <button key={x.id} role="tab" aria-selected={x.id === s.id} className={`chip${x.id === s.id ? " on" : ""}`} onClick={() => setOpen(x.id)}>{x.title}</button>)}
+        </div>
+      )}
+      <section className="exp" aria-label={s.title}>
+        <h3 className="exp-title">{s.title}</h3>
+        <p className="exp-intro">{s.intro}</p>
+        {s.phases.map((ph) => (
+          <div key={ph.when} className="exp-phase">
+            <h4>{ph.when}</h4>
+            <ul className="tip-list">{ph.items.map((x) => <li key={x.t}>{milkAllergic(profile) ? milkFree(x.t) : x.t}</li>)}</ul>
+          </div>
+        ))}
+        {s.watch.map((x) => <p key={x.t} className="jcard-always"><Icon name="alert" size={16} /> {x.t}</p>)}
+        <details className="srcs"><summary>Sources</summary><Sources refs={refs} /></details>
+      </section>
+      <div className="jtools">
+        {hasTx(profile, "rt_hn") && <button className="btn ghost" onClick={() => openTool("jaw")}>Jaw opening check</button>}
+        {(hasTx(profile, "rt_hn") || hasTx(profile, "bone")) && <button className="btn ghost" onClick={() => openTool("rtcard")}>My dental alert card</button>}
+        <button className="btn ghost" onClick={() => openTool("questions")}>Questions for my care team</button>
+        <button className="link-btn" onClick={onEdit}>Change my treatments</button>
+      </div>
+      <CallTeam profile={profile} />
+    </Sheet>
+  );
+}
+
+function JourneyDated({ profile, onClose, openTool, onEdit, transform, general }) {
   const j = transform ? transform(journey(profile, Date.now(), { general })) : journey(profile, Date.now(), { general });
   const chemo = hasTx(profile, "chemo") || hasTx(profile, "transplant");
   return (

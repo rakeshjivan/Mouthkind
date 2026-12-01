@@ -1972,3 +1972,37 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .shop-card .shop-statement { margin: 4px 0 0; }
 .shop-card-go { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-weight: 700; color: var(--tfg, var(--accent)); }
 .shop-group.focus > h2 { color: var(--accent); }
+
+/* What to expect: a clear card on Today for anyone in cancer care, and its sheet */
+.expect-card { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; border: 0; border-radius: 22px; padding: 16px; margin: 0 0 14px; cursor: pointer; font: inherit; color: var(--ink); background: var(--tbg, var(--card)); }
+.expect-card strong { display: block; font-size: calc(17px * var(--s)); line-height: 1.25; }
+.expect-card em { display: block; font-style: normal; color: var(--ink2); margin-top: 3px; line-height: 1.35; }
+.expect-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--card); color: var(--tfg, var(--accent)); }
+.exp-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.exp { background: var(--card); border-radius: 20px; padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.exp-title { margin: 0 0 6px; font-family: var(--display); }
+.exp-intro { margin: 0 0 12px; color: var(--ink2); line-height: 1.45; }
+.exp-phase h4 { margin: 14px 0 6px; font-size: calc(15px * var(--s)); color: var(--accent); }
+.exp-phase:first-of-type h4 { margin-top: 4px; }
+.muco { border-radius: 20px; padding: 0 18px; margin: 0 0 12px; background: var(--tbg, var(--card)); }
+.muco > summary { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; min-height: 64px; cursor: pointer; }
+.muco > summary::-webkit-details-marker { display: none; }
+.muco > summary strong { display: block; font-size: calc(17px * var(--s)); }
+.muco > summary em { display: block; font-style: normal; color: var(--ink2); margin-top: 2px; }
+.muco > summary > svg { color: var(--tfg, var(--ink3)); transition: transform .15s; }
+.muco[open] > summary > svg { transform: rotate(90deg); }
+.muco[open] { padding-bottom: 14px; }
+.muco > p { line-height: 1.5; margin: 0 0 10px; }
+.muco h4 { margin: 12px 0 6px; color: var(--tfg, var(--accent)); }
+
+/* Setup first: the one solid button on Today, with the info cards as compact rows below */
+.btn.solid { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); font-weight: 700; }
+.btn.solid:active { filter: brightness(.92); }
+.setup-card.simple .setup-k { margin: 0 0 4px; font-weight: 700; color: var(--accent); font-size: calc(14px * var(--s)); }
+.setup-card.simple { margin-bottom: 14px; }
+.home-compact { display: grid; gap: 8px; margin: 0 0 14px; }
+.home-compact .expect-card, .home-compact .basics-box { padding: 10px 14px; margin: 0; border-radius: 16px; gap: 12px; }
+.home-compact em { display: none !important; }
+.home-compact .expect-icon, .home-compact .basics-box-icon { width: 34px; height: 34px; border-radius: 10px; }
+.home-compact .expect-icon svg, .home-compact .basics-box-icon svg { width: 20px; height: 20px; }
+.home-compact strong { font-size: calc(15.5px * var(--s)) !important; }

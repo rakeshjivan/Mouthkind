@@ -207,11 +207,12 @@ export function SetupCard({ setup, onSetup, slim, clin, who }) {
   // Clinician edition: one plain invitation, not the list of steps.
   if (clin) return (
     <section className="setup-card simple" aria-label="What can affect your dry mouth">
-      <h2>{setup.at ? `Let's finish looking at what can affect ${who ? `${who}'s` : "your"} dry mouth` : `Let's look at what can affect ${who ? `${who}'s` : "your"} dry mouth`}</h2>
+      <p className="setup-k">{setup.at ? "Carry on" : "Start here"}</p>
+      <h2>{setup.at ? `Finish the questions about ${who ? `${who}'s` : "your"} mouth` : `Answer some questions about ${who ? `${who}'s` : "your"} mouth`}</h2>
       <p className="setup-lede">{setup.at
-        ? `Tap Continue to pick up where you left off. About ${setup.minsLeft} minute${setup.minsLeft === 1 ? "" : "s"} to go.`
-        : "Tap Start when you're ready. It takes about 5 to 7 minutes."}</p>
-      <button className="btn primary big" onClick={onSetup}>{setup.at ? "Continue" : "Start"}</button>
+        ? `Pick up where you left off. About ${setup.minsLeft} minute${setup.minsLeft === 1 ? "" : "s"} to go.`
+        : `About 5 to 7 minutes. ${who ? `The answers help ${who}'s` : "Your answers help your"} dentist or health professional plan ${who ? "their" : "your"} care.`}</p>
+      <button className="btn solid big" onClick={onSetup}>{setup.at ? "Continue" : "Start"}</button>
       <p className="setup-warn"><strong>{who ? `This isn't a diagnosis. A dentist or health professional uses your answers to help guide ${who}'s plan to manage their dry mouth symptoms.` : "This isn't a diagnosis. A dentist or health professional uses your answers to help guide your plan to manage your dry mouth symptoms."}</strong></p>
     </section>
   );

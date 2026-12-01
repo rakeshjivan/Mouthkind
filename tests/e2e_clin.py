@@ -30,11 +30,12 @@ async def main():
     await wl.get_by_role("button", name="My medicines are drying my mouth").click(); await pg.locator(".welcome-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     await text("home setup"); await pg.screenshot(path=S + "1-home.png")
     card = await pg.locator(".setup-card").inner_text()
-    assert "Let's look at what can affect your dry mouth" in card and "risk" not in card.lower().replace("isn't a diagnosis","") and "isn't a diagnosis" in card, card
+    assert "Answer some questions about your mouth" in card and "Start here" in card and "risk" not in card.lower().replace("isn't a diagnosis","") and "isn't a diagnosis" in card, card
     assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
-    assert await pg.locator(".basics-box").count() == 1, "Dry mouth basics come first, before the risk check"
-    order = await pg.evaluate("() => { const b = document.querySelector('.basics-box'), c = document.querySelector('.setup-card'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); }")
-    assert order, "basics sit above the setup card"
+    assert await pg.locator(".home-compact .basics-box").count() == 1, "during setup the basics are a compact row"
+    order = await pg.evaluate("() => { const b = document.querySelector('.basics-box'), c = document.querySelector('.setup-card'); return !!(c.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); }")
+    assert order, "the questions card comes first, the basics below it"
+    assert await pg.locator(".btn.solid").count() == 1, "Start is the one solid button"
     await pg.locator("nav.tabbar").get_by_text("Learn", exact=True).click(); await pg.wait_for_timeout(300)
     assert "Your situation" not in await pg.locator("main").inner_text(), "no situations before any answers"
     await pg.locator("nav.tabbar").get_by_text("Today", exact=True).click(); await pg.wait_for_timeout(300)
