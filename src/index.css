@@ -1939,6 +1939,13 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .basics-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
 .basics-list li { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--card); }
 .basics-list li.on { border-color: var(--accent); }
+/* Same pastel colours as Learn */
+.basics-box[class*="tone-"] { background: var(--tbg); border-color: transparent; }
+.basics-box[class*="tone-"] .basics-box-icon { background: var(--card); color: var(--tfg); }
+.basics-list li[class*="tone-"] { background: var(--tbg); border: 2px solid transparent; }
+.basics-list li[class*="tone-"].on { border-color: var(--tfg); }
+.basics-list li[class*="tone-"] .basics-when { color: var(--tfg); }
+.basics-list li[class*="tone-"] .basics-why { color: var(--ink); opacity: .85; }
 .basics-when { margin: 0 0 2px; font-size: calc(13px * var(--s)); color: var(--ink2); font-weight: 600; }
 .basics-text { margin: 0 0 4px; }
 .basics-why { margin: 0 0 10px; color: var(--ink2); line-height: 1.4; }

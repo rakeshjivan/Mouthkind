@@ -4,7 +4,7 @@ import { BASICS } from "../data/basics.js";
 /** The Today box that opens the basics. */
 export function BasicsBox({ trying = [], onOpen, who }) {
   return (
-    <button type="button" className="basics-box" onClick={onOpen}>
+    <button type="button" className="basics-box tone-green" onClick={onOpen}>
       <span className="basics-box-icon" aria-hidden="true"><Icon name="leaf" size={24} /></span>
       <span><strong>Dry mouth basics</strong>
         <em>{trying.length ? `${who ? "Trying" : "You're trying"} ${trying.length} of ${BASICS.length}. Tap to change` : "Simple things that help most people with a dry mouth"}</em></span>
@@ -27,7 +27,7 @@ export function BasicsSheet({ trying = [], onChange, onClose, onShop, signed, wh
         {BASICS.map((b) => {
           const on = trying.includes(b.id);
           return (
-            <li key={b.id} className={on ? "on" : ""}>
+            <li key={b.id} className={`tone-${b.tone}${on ? " on" : ""}`}>
               <p className="basics-when">{b.when}</p>
               <p className="basics-text"><strong>{b.text}</strong></p>
               <p className="basics-why">{b.why}</p>
