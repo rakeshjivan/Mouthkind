@@ -114,7 +114,7 @@ export function Me({ profile, setProfile, prefs, setPrefs, open, onErase, about,
         <p><strong>Your privacy.</strong> Everything stays on this device. Nothing is sent anywhere unless you choose to share or back it up.</p>
       </details>}
 
-      <p className="foot-note">Mouthkind {__APP_VERSION__} · General information only, not a diagnosis — talk to your dentist, GP or pharmacist about your results.</p>
+      <p className="foot-note">Mouthkind {__APP_VERSION__} · General information only, not a diagnosis. Talk to your dentist, GP or pharmacist about your results.</p>
     </div>
   );
 }

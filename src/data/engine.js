@@ -422,7 +422,7 @@ const RULES = [
     const src = [...new Set([...[].concat(answered(m, "acidSource") || []), ...(m.sugarOften ? ["graze"] : [])])];
     const steps = [];
     if (src.includes("drinks")) steps.push("Swap soft drink, juice and sports drinks for water or milk, or keep them to mealtimes.");
-    if (src.includes("graze")) steps.push("Keep snacks and sweet drinks to mealtimes — every one starts a new acid attack.");
+    if (src.includes("graze")) steps.push("Keep snacks and sweet drinks to mealtimes. Every one starts a new acid attack.");
     if (src.includes("reflux")) steps.push("Ask your GP about treating the reflux. After heartburn, rinse with water and wait an hour to brush.");
     if (src.includes("vomit")) steps.push("After vomiting, rinse with water or a bicarbonate rinse, and wait at least 30 minutes before brushing.");
     steps.push(m.noTeeth ? "" : "After brushing, smear GC Tooth Mousse™ Plus (or Tooth Mousse™) over your teeth. Its CPP-ACP helps buffer acid and supplies the calcium and phosphate your saliva would normally bring, so softened enamel can repair.");
@@ -441,7 +441,7 @@ const RULES = [
       body: `You're doing the most important thing.${f.includes("tmp") ? " Keep using GC Tooth Mousse™ Plus after brushing, morning and night." : " After brushing, morning and night, GC Tooth Mousse™ Plus adds calcium, phosphate and fluoride."} See your dentist every 3 to 6 months, for life, and tell every dentist about your radiotherapy before any treatment.`,
       because: ["You've had radiotherapy to the head or neck."], refs: ["peterson2024"], products: ["neutrafluor", "gc-tmp"] };
     return { id: "rtFluoride", pri: 83, title: "Use high-strength fluoride every day, for life",
-      body: "Brush with a high-fluoride toothpaste (5,000 ppm) twice a day — spit, don't rinse. After brushing, morning and night, add GC Tooth Mousse™ Plus (fortified with 900 ppm fluoride) or GC Tooth Mousse™.",
+      body: "Brush with a high-fluoride toothpaste (5,000 ppm) twice a day. Spit, don't rinse. After brushing, morning and night, add GC Tooth Mousse™ Plus (fortified with 900 ppm fluoride) or GC Tooth Mousse™.",
       because: ["You've had radiotherapy to the head or neck. Teeth can decay very fast afterwards.",
         ...(f.includes("ff") ? ["Your toothpaste has no fluoride."] : f.includes("plain") ? ["You're using an ordinary-strength fluoride toothpaste."] : f.includes("none") ? ["You're not using any fluoride yet."] : [])],
       refs: ["peterson2024", "featherstone2021"], products: ["neutrafluor", "gc-tmp"] };
@@ -475,7 +475,7 @@ const RULES = [
   // Thrush under dentures.
   (m) => whiteRecent(m) && (["full", "partial"].includes(answered(m, "dentures")) || hasArr(m.decayAns.mouth, "partial")) && {
     id: "dentureThrush", pri: 73, title: "Check under your dentures for thrush",
-    body: "Take dentures out at night, brush and soak them every day, and show your team the white patches — drops or gel usually clear thrush within 1 to 2 weeks. If you take warfarin, say so first — miconazole gel can interact with it.",
+    body: "Take dentures out at night, brush and soak them every day, and show your team the white patches. Drops or gel usually clear thrush within 1 to 2 weeks. If you take warfarin, say so first. Miconazole gel can interact with it.",
     because: ["You noticed white patches.", "You wear dentures."], refs: ["ccaMouth2025"],
   },
   // Jaw opening after head and neck radiotherapy.
@@ -496,12 +496,12 @@ const RULES = [
     if (r.includes("drink")) return { id: "riseDrink", pri: 68, title: "Sip water through the day", body: "Keep a bottle with you and take small sips often. Water with every meal helps chewing and swallowing.", because: [...because, "You've been drinking less."] };
     if (r.includes("ill")) return { id: "riseIll", pri: 58, title: "Recheck in two weeks", body: "Being unwell, a fever and cold and flu tablets can dry the mouth for a while. Sip water often. If the score stays up, mention it to your GP.", because: [...because, "You've been unwell."], act: { label: "Remind me", open: "remind" } };
     if (r.includes("tx")) return { id: "riseTx", pri: 64, title: "Dryness often follows treatment", body: "Tell your team at your next visit, and use a saliva gel before meals and at bedtime.", because: [...because, "Your cancer treatment started or changed."], refs: ["mercadante2021"], products: ["gc-dmg"] };
-    return { id: "riseNone", pri: 60, title: "Recheck in two weeks", body: "If your score is still higher, show your results to your GP or dentist — there may be a cause worth finding.", because, act: { label: "Remind me", open: "remind" } };
+    return { id: "riseNone", pri: 60, title: "Recheck in two weeks", body: "If your score is still higher, show your results to your GP or dentist. There may be a cause worth finding.", because, act: { label: "Remind me", open: "remind" } };
   },
   // Saliva-stimulating medicine where the evidence supports it.
   (m) => sipNow(m) >= 11 && (m.rtHN || m.sjogren) && answered(m, "gelTried") === "meh" && {
     id: "sialogogue", pri: 64, title: "Ask your doctor about a saliva-stimulating medicine",
-    body: "Pilocarpine can help when the salivary glands still work a little. It needs a prescription and isn't suitable for everyone — your doctor will check.",
+    body: "Pilocarpine can help when the salivary glands still work a little. It needs a prescription and isn't suitable for everyone. Your doctor will check.",
     because: [`Your dry mouth assessment shows ${sipLevel(sipNow(m)).full.toLowerCase()}.`, "A saliva gel hasn't helped enough.", m.rtHN ? "You've had radiotherapy to the head or neck." : "You have Sjögren's."],
     refs: m.rtHN ? ["mercadante2021"] : ["ramosCasals2020"],
   },
@@ -515,7 +515,7 @@ const RULES = [
     const because = [dry ? `Your dry mouth assessment shows ${sipLevel(sipNow(m)).full.toLowerCase()}.`
       : "Chemotherapy, radiotherapy and immunotherapy commonly dry the mouth, and a moist mouth is more comfortable and heals better."];
     if (night) because.push("Your mouth is driest at night.");
-    if (a === "meh") return { id: "gel", pri: 50, title: "Get more from your saliva gel", body: "Use a pea-sized amount spread over the tongue, cheeks and gums with a clean finger — before meals, at bedtime and whenever you need it. Water alone wears off within minutes.", because: [...because, "You said gel didn't help much."], refs: ["nuchit2020"], products: ["gc-dmg"] };
+    if (a === "meh") return { id: "gel", pri: 50, title: "Get more from your saliva gel", body: "Use a pea-sized amount spread over the tongue, cheeks and gums with a clean finger. Use it before meals, at bedtime and whenever you need it. Water alone wears off within minutes.", because: [...because, "You said gel didn't help much."], refs: ["nuchit2020"], products: ["gc-dmg"] };
     return { id: "gel", pri: 66, title: night ? "Try GC Dry Mouth Gel at bedtime" : "Through the day: GC Dry Mouth Gel, as needed", body: "Spread a pea-sized amount over your tongue, cheeks and gums with a clean finger, before meals, at bedtime and whenever your mouth feels dry. It lasts longer than water." + ([].concat(answered(m, "allergy") || []).includes("milk") ? "" : " You can mix it with GC Tooth Mousse™ or Tooth Mousse™ Plus before you put it on."), because, refs: ["nuchit2020", "mercadante2021", ...(dry ? [] : ["jensen2010"])], products: ["gc-dmg"] };
   },
   // Night-time dryness.
@@ -530,7 +530,7 @@ const RULES = [
   },
   // CPAP without a humidifier (when nights weren't flagged).
   (m) => m.has("breathing", "cpap") && ["no", "unsure"].includes(answered(m, "cpapHumid")) && answered(m, "dryTime") !== "night" && {
-    id: "cpap", pri: 52, title: "Ask about a heated humidifier for your CPAP", body: "Heated humidification reduces dry mouth on CPAP. Your sleep clinic can also check for air leaking from your mouth — a chin strap or a better-fitting mask can help.",
+    id: "cpap", pri: 52, title: "Ask about a heated humidifier for your CPAP", body: "Heated humidification reduces dry mouth on CPAP. Your sleep clinic can also check for air leaking from your mouth. A chin strap or a better-fitting mask can help.",
     because: ["You use a CPAP machine.", answered(m, "cpapHumid") === "no" ? "It doesn't have a heated humidifier." : "You're not sure it has a humidifier."], refs: ["mador2005", "kennedy2019"],
   },
   // Medicines: name them.
@@ -573,7 +573,7 @@ const RULES = [
     body: "Sugar-free gum or sugar-free sweets bring up your own saliva without adding fluid, and GC Dry Mouth Gel moistens the mouth without counting as a drink. Rinse and spit rather than swallow. Ice chips and sips still count towards your daily fluid, so keep within the limit your kidney team has set.",
     because: ["You're on dialysis, so you probably have a daily fluid limit."], refs: ["sharifnia2024", "kumar2021"] },
   (m) => m.has("water", "low") && !fluidLimit(m) && { id: "water", pri: 40, title: "Drink a little more water",
-    body: m.has("conditions", "kidney") ? "Carry a bottle and take small sips often, unless your kidney team has set a fluid limit — then keep within it, and use sugar-free gum or a saliva gel instead." : "Carry a bottle and take small sips often — little and often, unless your doctor has limited how much you drink.",
+    body: m.has("conditions", "kidney") ? "Carry a bottle and take small sips often, unless your kidney team has set a fluid limit. Then keep within it, and use sugar-free gum or a saliva gel instead." : "Carry a bottle and take small sips often. Little and often, unless your doctor has limited how much you drink.",
     because: ["You drink less than 4 glasses of water a day."] },
   // Getting started.
   (m) => !m.risk && { id: "startRisk", pri: 35, title: "Do your dry mouth risk check", body: "Two minutes on your health, medicines and habits. It shapes everything else the app suggests.", because: ["The app doesn't know your risk factors yet."], act: { label: "Start", open: "risk" } },
@@ -691,7 +691,7 @@ function encourage(it, using) {
   const rest = it.products.filter((p) => !using.has(p));
   if (!rest.length) return { ...it, kept: true, pri: Math.min(it.pri, 45), title: `Keep going with ${list(names)}`,
     body: `You're already doing the right thing. ${it.body}`, because: [`You told us you use ${list(names)}.`, ...it.because] };
-  return { ...it, body: `You're already using ${list(names)} — keep going. ${it.body}`, because: [...it.because, `You already use ${list(names)}.`] };
+  return { ...it, body: `You're already using ${list(names)}. Keep going. ${it.body}`, because: [...it.because, `You already use ${list(names)}.`] };
 }
 
 /** The plan, most important first. The first three are "your focus". */

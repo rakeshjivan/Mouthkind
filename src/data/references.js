@@ -3,7 +3,7 @@
 export const REFS = {
   hong2019: {
     short: "Hong 2019",
-    title: "Basic oral care for oral mucositis — MASCC/ISOO systematic review",
+    title: "Basic oral care for oral mucositis: MASCC/ISOO systematic review",
     where: "Support Care Cancer 2019;27:3949–67",
     url: "https://doi.org/10.1007/s00520-019-04848-4",
   },
@@ -46,19 +46,19 @@ export const REFS = {
   },
   agarwal2022: {
     short: "Agarwal 2022",
-    title: "Topical fluorides to prevent radiation caries — meta-analysis",
+    title: "Topical fluorides to prevent radiation caries: meta-analysis",
     where: "Oral Oncol 2022;129:105869",
     url: "https://doi.org/10.1016/j.oraloncology.2022.105869",
   },
   sim2019: {
     short: "Sim 2019",
-    title: "CPP-ACP with fluoride in head and neck radiotherapy — RCT",
+    title: "CPP-ACP with fluoride in head and neck radiotherapy: RCT",
     where: "Aust Dent J 2019;64:47–54",
     url: "https://doi.org/10.1111/adj.12658",
   },
   nuchit2020: {
     short: "Nuchit 2020",
-    title: "Saliva substitutes after head and neck radiotherapy — RCT",
+    title: "Saliva substitutes after head and neck radiotherapy: RCT",
     where: "Support Care Cancer 2020;28:2817–28",
     url: "https://doi.org/10.1007/s00520-019-05132-1",
   },
@@ -70,7 +70,7 @@ export const REFS = {
   },
   healthdirectFN: {
     short: "healthdirect",
-    title: "Neutropenia — fever is a medical emergency",
+    title: "Neutropenia: fever is a medical emergency",
     where: "healthdirect Australia",
     url: "https://www.healthdirect.gov.au/neutropenia",
   },
@@ -107,7 +107,7 @@ export const REFS = {
   niceRecall: { short: "NICE CG19", title: "Dental checks: intervals between oral health reviews", where: "National Institute for Health and Care Excellence, clinical guideline CG19", url: "https://www.nice.org.uk/guidance/cg19" },
   bratthall2005: {
     short: "Bratthall 2005",
-    title: "Cariogram — a multifactorial risk assessment model for a multifactorial disease",
+    title: "Cariogram: a multifactorial risk assessment model for a multifactorial disease",
     where: "Community Dent Oral Epidemiol 2005;33:256–64",
     url: "https://pubmed.ncbi.nlm.nih.gov/16008632/",
   },
@@ -137,7 +137,7 @@ export const REFS = {
   },
   ruggiero2022: {
     short: "Ruggiero 2022",
-    title: "AAOMS position paper on medication-related osteonecrosis of the jaws — 2022 update",
+    title: "AAOMS position paper on medication-related osteonecrosis of the jaws: 2022 update",
     where: "J Oral Maxillofac Surg 2022;80:920–43",
     url: "https://doi.org/10.1016/j.joms.2022.02.008",
   },
@@ -156,7 +156,7 @@ export const REFS = {
   sunavala2022: { short: "Sunavala-Dossabhoy 2022", title: "Effect of recombinant human TSH on long-term salivary gland dysfunction in thyroid cancer patients treated with radioactive iodine: a systematic review", where: "Oral Oncol 2022;136:106280", url: "https://doi.org/10.1016/j.oraloncology.2022.106280" },
   usmani2019: { short: "Usmani 2019", title: "Relative risk of adverse events and treatment discontinuations between older and non-older adults treated with antimuscarinics for overactive bladder: a systematic review and meta-analysis", where: "Drugs Aging 2019;36:639–45", url: "https://doi.org/10.1007/s40266-019-00674-9" },
   shiboski2017: { short: "Shiboski 2017", title: "2016 ACR/EULAR classification criteria for primary Sjögren's syndrome", where: "Arthritis Rheumatol 2017;69:35–45", url: "https://doi.org/10.1002/art.39859" },
-  featherstone2021: { short: "Featherstone 2021", title: "Evidence-based caries management for all ages — practical guidelines (CAMBRA)", where: "Front Oral Health 2021;2:657518", url: "https://doi.org/10.3389/froh.2021.657518" },
+  featherstone2021: { short: "Featherstone 2021", title: "Evidence-based caries management for all ages: practical guidelines (CAMBRA)", where: "Front Oral Health 2021;2:657518", url: "https://doi.org/10.3389/froh.2021.657518" },
   senneby2015: { short: "Senneby 2015", title: "Diagnostic accuracy of different caries risk assessment methods: a systematic review", where: "J Dent 2015;43:1385–93", url: "https://doi.org/10.1016/j.jdent.2015.10.011" },
   walsh2019: { short: "Walsh 2019", title: "Fluoride toothpastes of different concentrations for preventing dental caries (Cochrane review)", where: "Cochrane Database Syst Rev 2019;3:CD007868", url: "https://doi.org/10.1002/14651858.CD007868.pub3" },
   moynihan2014: { short: "Moynihan 2014", title: "Effect on caries of restricting sugars intake: systematic review to inform WHO guidelines", where: "J Dent Res 2014;93:8–18", url: "https://doi.org/10.1177/0022034513508954" },
@@ -194,7 +194,7 @@ export const REFS = {
   basch2022: { short: "Basch 2022", title: "Effect of electronic symptom monitoring on patient-reported outcomes among patients with metastatic cancer: a randomized clinical trial (PRO-TECT)", where: "JAMA 2022;327:2413–22", url: "https://doi.org/10.1001/jama.2022.9265" },
   ccaMouth2025: { short: "Cancer Council 2025", title: "Mouth health and cancer treatment (fact sheet)", where: "Cancer Council Australia, 2025", url: "https://cancer.org.au/assets/pdf/mouth-health-and-cancer-treatment" },
   canberraHN: { short: "Canberra Health Services", title: "Self care for patients receiving head and neck radiotherapy", where: "Canberra Health Services", url: "https://www.canberrahealthservices.act.gov.au/__data/assets/pdf_file/0006/3107283/Self-care-for-patients-receiving-head-and-neck-radiotherapy.pdf" },
-  nciPdqHp: { short: "NCI PDQ", title: "Oral complications of cancer therapies (PDQ) — health professional version", where: "National Cancer Institute", url: "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-hp-pdq" },
+  nciPdqHp: { short: "NCI PDQ", title: "Oral complications of cancer therapies (PDQ): health professional version", where: "National Cancer Institute", url: "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-hp-pdq" },
   gcSalivaCheck: { short: "GC Saliva-Check BUFFER", title: "Saliva-Check BUFFER: resting saliva pH and testing instructions", where: "GC product brochure", url: "https://henryschein.com.au/Documents/brochure%20saliva%20check%20buffer.pdf" },
   ramosCasals2020: { short: "Ramos-Casals 2020", title: "EULAR recommendations for the management of Sjögren's syndrome with topical and systemic therapies", where: "Ann Rheum Dis 2020;79:3–18", url: "https://doi.org/10.1136/annrheumdis-2019-216114" },
   asthmaHandbook: { short: "Australian Asthma Handbook", title: "Managing side effects of inhaled corticosteroids (rinse and spit; use a spacer)", where: "National Asthma Council Australia", url: "https://www.asthmahandbook.org.au" },

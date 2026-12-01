@@ -97,7 +97,7 @@ test("radiotherapy somewhere else is an option, with its own card", () => {
 
 test("the questions list shares as plain text, still-to-ask first", () => {
   const t = questionsText({ firstName: "Ann", ownQuestions: ["A?", "B?", "C?"], asked: ["B?"] });
-  assert.match(t, /^Questions for my care team — Ann/);
+  assert.match(t, /^Questions for my care team: Ann/);
   assert.ok(t.indexOf("1. A?") < t.indexOf("2. C?") && t.indexOf("2. C?") < t.indexOf("✓ B?"));
 });
 test("pain is 0–10 with standard bands, and wording fits people not in cancer care", async () => {

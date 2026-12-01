@@ -93,6 +93,27 @@ export function deriveMeds(a, lookup) {
 }
 
 export const RISK_QUESTIONS = [
+  // Age and gender come first, so later lists only show what applies (no pregnancy or
+  // menopause for men, no pregnancy from 65). In most cases they come from Me and aren't asked.
+  {
+    id: "age", type: "one", section: "About you", text: "How old are you?",
+    options: [
+      { v: "u40", label: "Under 40", pts: 0 },
+      { v: "40", label: "40 to 64", as: "Age 40 to 64", pts: 3, why: "Dry mouth becomes more common with age, mostly because of medicines and health conditions.", refs: ["agostini2018", "villa2015"] },
+      { v: "65", label: "65 to 79", as: "Age 65 to 79", pts: 6, why: "Dry mouth affects many people over 65: more medicines, more conditions.", refs: ["agostini2018"] },
+      { v: "80", label: "80 or over", as: "Age 80 or over", pts: 8, why: "Dry mouth is most common in people over 80.", refs: ["agostini2018"] },
+    ],
+  },
+  {
+    id: "sex", type: "one", section: "About you", text: "Which best describes your gender?",
+    options: [
+      { v: "f", label: "Woman or female", as: "Woman or female", pts: 2, why: "Women report dry mouth more often than men.", refs: ["agostini2018"] },
+      { v: "m", label: "Man or male", pts: 0 },
+      { v: "nb", label: "Non-binary", pts: 0 },
+      { v: "diff", label: "I use a different term", pts: 0 },
+      { v: "x", label: "Prefer not to answer", pts: 0 },
+    ],
+  },
   {
     id: "conditions", type: "many", section: "Health", text: "Do you have any of these?", none: "None of these",
     options: [
@@ -127,7 +148,7 @@ export const RISK_QUESTIONS = [
   },
   {
     id: "medList", type: "lookup", section: "Medicines", text: "Add your medicine names",
-    hint: "Optional, but it makes your result more accurate. Copy them from your pharmacy labels — brand or generic names both work.",
+    hint: "Optional. The names help your health professional. Copy them from your pharmacy labels. Brand or generic names both work.",
     when: (a) => (a.medFor || []).length > 0,
   },
   {
@@ -248,26 +269,6 @@ export const RISK_QUESTIONS = [
       { v: "high", label: "8 glasses or more", pts: 0 },
     ],
   },
-  {
-    id: "age", type: "one", section: "About you", text: "How old are you?",
-    options: [
-      { v: "u40", label: "Under 40", pts: 0 },
-      { v: "40", label: "40 to 64", as: "Age 40 to 64", pts: 3, why: "Dry mouth becomes more common with age, mostly because of medicines and health conditions.", refs: ["agostini2018", "villa2015"] },
-      { v: "65", label: "65 to 79", as: "Age 65 to 79", pts: 6, why: "Dry mouth affects many people over 65 — more medicines, more conditions.", refs: ["agostini2018"] },
-      { v: "80", label: "80 or over", as: "Age 80 or over", pts: 8, why: "Dry mouth is most common in people over 80.", refs: ["agostini2018"] },
-    ],
-  },
-  {
-    id: "sex", type: "one", section: "About you", text: "Which best describes your gender?",
-    hint: "Options follow the Australian Bureau of Statistics standard.",
-    options: [
-      { v: "f", label: "Woman or female", as: "Woman or female", pts: 2, why: "Women report dry mouth more often than men.", refs: ["agostini2018"] },
-      { v: "m", label: "Man or male", pts: 0 },
-      { v: "nb", label: "Non-binary", pts: 0 },
-      { v: "diff", label: "I use a different term", pts: 0 },
-      { v: "x", label: "Prefer not to answer", pts: 0 },
-    ],
-  },
 ];
 export const RISK_SECTIONS = [...new Set(RISK_QUESTIONS.map((q) => q.section))];
 
@@ -282,6 +283,9 @@ export const RISK_BANDS = [
 function migrate(a) {
   a = deriveMeds(a, medicineById);
   if ((a.medTypes || []).includes("cannabis")) a = { ...a, medTypes: a.medTypes.filter((x) => x !== "cannabis"), habits: [...new Set([...(a.habits || []), "cannabis"])] };
+  // A condition that can't apply (pregnancy for a man, say) is left out if gender or age changed.
+  const no = notForPerson("conditions", a);
+  if (no.length && (a.conditions || []).some((c) => no.includes(c))) a = { ...a, conditions: a.conditions.filter((c) => !no.includes(c)) };
   if (!a.pregnant || a.pregnant === "no") return a;
   const v = a.pregnant === "sick" ? "pregnantSick" : "pregnant";
   const { pregnant, ...rest } = a;
@@ -338,7 +342,20 @@ export const unsureOf = (answers = {}) => [...new Set(RISK_QUESTIONS.filter((q) 
 export const fullAnswers = (a = {}) => migrate(a);
 
 /** Questions to show, given the answers so far. */
-export const visibleRiskQuestions = (answers = {}) => RISK_QUESTIONS.filter((q) => !q.hidden && (!q.when || q.when(answers))).map((q) => (q.id === "medFor" ? orderPurposes(q, answers) : q));
+// Options that can't apply to this person, from their gender and age. "Prefer not to
+// answer", a different term, or no answer shows everything.
+const NOT_MEN = { conditions: ["pregnant", "pregnantSick", "menopause"], medFor: ["menopause"], medTypes: ["hrt"] };
+const NOT_WOMEN = { medFor: ["prostate"] };
+const NOT_OLDER = { conditions: ["pregnant", "pregnantSick"] };
+export function notForPerson(qid, a = {}) {
+  const out = [];
+  if (a.sex === "m") out.push(...(NOT_MEN[qid] || []));
+  if (a.sex === "f") out.push(...(NOT_WOMEN[qid] || []));
+  if (a.age === "65" || a.age === "80") out.push(...(NOT_OLDER[qid] || []));
+  return out;
+}
+const fitPerson = (q, a) => { const no = notForPerson(q.id, a); return no.length && q.options ? { ...q, options: q.options.filter((o) => !no.includes(o.v)) } : q; };
+export const visibleRiskQuestions = (answers = {}) => RISK_QUESTIONS.filter((q) => !q.hidden && (!q.when || q.when(answers))).map((q) => fitPerson(q.id === "medFor" ? orderPurposes(q, answers) : q, answers));
 
 // Conditions come first, so the medicine screen can lead with the conditions the person ticked.
 const COND_PURPOSE = { dialysis: "kidney", kidney: "kidney", mood: "mood", parkinsons: "parkinsons", heart: "bp", diabetes: "diabetes", reflux: "stomach", pregnantSick: "stomach" };
@@ -387,8 +404,8 @@ export function riskAdvice(result, answers = {}) {
   if (has("conditions", "menopause") || has("medTypes", "hrt"))
     out.push({ id: "menopause", title: "Menopause and your mouth",
       body: has("medTypes", "hrt")
-        ? "Lower oestrogen after menopause can mean less saliva, sorer gums and more decay. HRT improves saliva for many women, so if your mouth got drier after starting or changing it, tell your GP — a different dose or type may suit you better. Don't stop it yourself. Keep up fluoride toothpaste twice a day and regular check-ups."
-        : "Lower oestrogen after menopause can mean less saliva, sorer gums and more decay. Keep up fluoride toothpaste twice a day and regular check-ups, and tell your GP and dentist if your mouth feels dry or burns. If you're considering HRT, studies suggest it can improve saliva for many women — ask your GP whether it suits you.",
+        ? "Lower oestrogen after menopause can mean less saliva, sorer gums and more decay. HRT improves saliva for many women, so if your mouth got drier after starting or changing it, tell your GP. A different dose or type may suit you better. Don't stop it yourself. Keep up fluoride toothpaste twice a day and regular check-ups."
+        : "Lower oestrogen after menopause can mean less saliva, sorer gums and more decay. Keep up fluoride toothpaste twice a day and regular check-ups, and tell your GP and dentist if your mouth feels dry or burns. If you're considering HRT, studies suggest it can improve saliva for many women. Ask your GP whether it suits you.",
       refs: ["butera2026", "arealquecuty2025", "lago2015", "eliasson2003"] });
   if (medPts >= 8)
     out.push({ id: "meds", title: "Ask for a medicine review", body: "Your pharmacist or GP may be able to change the dose, timing or type of a medicine that dries the mouth. Never stop a medicine without asking first.", refs: ["wolff2017"] });
@@ -401,17 +418,17 @@ export function riskAdvice(result, answers = {}) {
   if (has("breathing", "mouth"))
     out.push({ id: "nose", title: "Find out why you mouth-breathe", body: "A blocked nose, allergies or sleep apnoea are common causes. Your GP can check, and treating the cause helps the dryness." });
   if (has("habits", "smoke") || has("habits", "vape"))
-    out.push({ id: "smoke", title: "Smoking and vaping", body: "Both dry the mouth. Quitting helps your saliva and your teeth — Quitline (13 78 48 in Australia, 0800 778 778 in New Zealand) is free." });
+    out.push({ id: "smoke", title: "Smoking and vaping", body: "Both dry the mouth. Quitting helps your saliva and your teeth. Quitline (13 78 48 in Australia, 0800 778 778 in New Zealand) is free." });
   if (has("water", "low"))
     out.push({ id: "drink", title: "Drink more water", body: "Keep a water bottle nearby and sip through the day." });
   if (has("conditions", "pregnant") || has("conditions", "pregnantSick"))
-    out.push({ id: "pregnant", title: "Looking after your mouth in pregnancy", body: "Tell your dentist you're pregnant — check-ups and most treatment are safe, and the second trimester is often the most comfortable time. Gums often swell and bleed more in pregnancy: keep brushing gently twice a day and clean between your teeth. Keep sweet snacks to mealtimes.", refs: ["adaPregnancy", "pbbTeeth"] });
+    out.push({ id: "pregnant", title: "Looking after your mouth in pregnancy", body: "Tell your dentist you're pregnant. Check-ups and most treatment are safe, and the second trimester is often the most comfortable time. Gums often swell and bleed more in pregnancy: keep brushing gently twice a day and clean between your teeth. Keep sweet snacks to mealtimes.", refs: ["adaPregnancy", "pbbTeeth"] });
   if (result.factors.some((f) => f.acid) || has("medTypes", "glp1"))
-    out.push({ id: "acid", title: has("conditions", "pregnantSick") ? "After morning sickness, don't brush straight away" : "After vomiting or reflux, don't brush straight away", body: "Rinse with water, then wait about an hour before brushing — acid softens enamel and brushing straight away wears it. In the meantime, smear on fluoride toothpaste, GC Tooth Mousse™ or GC Tooth Mousse™ Plus (fortified with 900 ppm fluoride) with a clean finger, or chew sugar-free gum.", refs: ["adaPregnancy", "pbbTeeth"], products: ["gc-tm", "gc-tmp"] });
+    out.push({ id: "acid", title: has("conditions", "pregnantSick") ? "After morning sickness, don't brush straight away" : "After vomiting or reflux, don't brush straight away", body: "Rinse with water, then wait about an hour before brushing. Acid softens enamel and brushing straight away wears it. In the meantime, smear on fluoride toothpaste, GC Tooth Mousse™ or GC Tooth Mousse™ Plus (fortified with 900 ppm fluoride) with a clean finger, or chew sugar-free gum.", refs: ["adaPregnancy", "pbbTeeth"], products: ["gc-tm", "gc-tmp"] });
   if (has("medTypes", "glp1"))
     out.push({ id: "glp1", title: "On a GLP-1 medicine", body: "Nausea, reflux and simply drinking less are common on these medicines, and all three dry the mouth. Keep sipping water through the day and mention dry mouth to your prescriber.", refs: ["massarotto2026", "alzawawi2026"] });
   if (has("cancer", "immuno"))
-    out.push({ id: "immuno", title: "Tell your cancer team about dryness", body: "Dry mouth or dry eyes on immunotherapy can be an immune side effect that your team can treat. Report it early — don't wait for your next appointment.", refs: ["bitoun2024"] });
+    out.push({ id: "immuno", title: "Tell your cancer team about dryness", body: "Dry mouth or dry eyes on immunotherapy can be an immune side effect that your team can treat. Report it early. Don't wait for your next appointment.", refs: ["bitoun2024"] });
   if (has("conditions", "diabetes"))
     out.push({ id: "diabetes", title: "Keep blood sugar steady", body: "A dry mouth is more common when blood sugar runs high. Mention the dryness at your next diabetes check." , refs: ["huang2025"] });
   if (result.band.lo >= 25)

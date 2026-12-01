@@ -16,6 +16,7 @@ import { phPattern } from "../data/ph.js";
 import { scoreRisk } from "../data/risk.js";
 import { RiskFlow, dryModel } from "../screens/risk.jsx";
 import { profileAnswers } from "../data/person.js";
+import { about, theirs } from "../lib/voice.js";
 import { activeTreatment, inCancerCare } from "../data/journey.js";
 import { FrequencyPicker, LogReminder, PhFlow, Reminder, SipFlow } from "../screens/extras.jsx";
 import { Me } from "../screens/me.jsx";
@@ -66,7 +67,7 @@ const ABOUT = (
  * person's own record of what can affect a dry mouth: what they told us that is known to dry
  * the mouth, with the same general information everyone giving that answer sees.
  */
-function SavedForDentist({ entry, onClose, onRedo, next, what }) {
+function SavedForDentist({ entry, onClose, onRedo, next, what, who }) {
   const x = entry?.kind === "risk" ? dryFactors(entry.answers) : null;
   return (
     <Sheet title={what} onClose={onClose}
@@ -78,19 +79,20 @@ function SavedForDentist({ entry, onClose, onRedo, next, what }) {
         <h2 className="q">Saved</h2>
         <p className="lede">Saved on this phone, {fmtDate(entry.ts)}.</p></div>
       {/* How to share them is said once, at the end of setup and on the hand-over page. */}
-      {x && <DryFactors x={x} />}
-      {entry?.kind === "teeth" && <TeethRec answers={entry.answers} />}
+      {x && <DryFactors x={x} who={who} />}
+      {entry?.kind === "teeth" && <TeethRec answers={entry.answers} who={who} />}
     </Sheet>
   );
 }
 
-function TeethRec({ answers }) {
+function TeethRec({ answers, who }) {
   const r = teethRecord(answers);
+  const title = who ? `${who}'s teeth and gums` : "Your teeth and gums";
   return (
-    <section className="dryrec" aria-label="Your teeth and gums">
-      <h3 className="list-h first">Your teeth and gums</h3>
-      {r.book && <p className="teeth-book"><Icon name="alert" size={18} /> Book in with a dentist. Some of your answers are worth having checked.</p>}
-      <div className="dryrec-g"><ul>{r.rows.map((x) => <li key={x.q + x.label}><small className="dryrec-q">{x.text}</small><strong>{x.label}</strong><span>{x.info}</span></li>)}</ul></div>
+    <section className="dryrec" aria-label={title}>
+      <h3 className="list-h first">{title}</h3>
+      {r.book && <p className="teeth-book"><Icon name="alert" size={18} /> {who ? `Book ${who} in with a dentist. Some of the answers are worth having checked.` : "Book in with a dentist. Some of your answers are worth having checked."}</p>}
+      <div className="dryrec-g"><ul>{r.rows.map((x) => <li key={x.q + x.label}><small className="dryrec-q">{about(x.text, who)}</small><strong>{who ? theirs(x.label) : x.label}</strong><span>{x.info}</span></li>)}</ul></div>
     </section>
   );
 }
@@ -106,11 +108,11 @@ export function factorWords(x) {
   return `${n} thing${n === 1 ? "" : "s"} you told us about${list ? `: ${list}` : ""}`;
 }
 
-function DryFactors({ x }) {
+function DryFactors({ x, who }) {
   return (
     <section className="dryrec" aria-label="What can affect a dry mouth">
       <h3 className="list-h first">What can affect a dry mouth</h3>
-      <p className="soft-note">{x.none ? (x.unsure.length ? "Nothing you were sure of is known to dry the mouth." : "Nothing you told us is known to dry the mouth.") : "You told us about these. Each is known to affect saliva or to make a dry mouth more likely. This is general information, not a result. A dentist, doctor or pharmacist can go through it with you."}</p>
+      <p className="soft-note">{x.none ? (x.unsure.length ? "Nothing you were sure of is known to dry the mouth." : "Nothing you told us is known to dry the mouth.") : `You told us about these${who ? ` for ${who}` : ""}. Each is known to affect saliva or to make a dry mouth more likely. This is general information, not a result. A dentist, doctor or pharmacist can go through it with ${who ? "you both" : "you"}.`}</p>
       {x.groups.map((g) => (
         <div key={g.id} className="dryrec-g">
           <h4>{g.label}</h4>
@@ -118,7 +120,7 @@ function DryFactors({ x }) {
         </div>
       ))}
       {x.named.length > 0 && (
-        <div className="dryrec-g"><h4>Medicines you listed</h4>
+        <div className="dryrec-g"><h4>{who ? `${who}'s medicines` : "Medicines you listed"}</h4>
           <ul>{x.named.map((m) => <li key={m.name}><strong>{m.name}</strong><span>{KNOWN[m.known]}</span></li>)}</ul>
           <p className="soft-note">Never stop or change a medicine yourself. Your pharmacist or GP can review them with you.</p></div>
       )}
@@ -179,6 +181,8 @@ export default function AppClin() {
   const latestSip = sipReadings(entries).at(-1)?.sip ?? null;
   const phLevel = phPattern(phReadings(entries)).level;
   const fromProfile = profileAnswers(profile);
+  // A carer answers for the person they care for: questions use that person's name.
+  const who = profile.carer && (profile.carerFor || profile.firstName || "").trim() ? (profile.carerFor || profile.firstName).trim() : null;
   // No tooth decay check in this build: the dentist assesses decay in the chair. Any decay
   // answers saved by an older version are left out.
   const view = useMemo(() => entries.filter((e) => e.kind !== "decay"), [entries]);
@@ -216,9 +220,9 @@ export default function AppClin() {
   // Today: one box for the step that matters now, then the regular checks.
   const fx = risk ? dryFactors(risk.answers) : null;
   const tiles = (<>
-    <button type="button" className="tt t-sip" onClick={() => open("sip")}><Icon name="chart" size={24} /><strong>My {freqFor(every).short} mouth check</strong><em>{lastSip ? (sipDue.due ? "Due now" : dueWords(sipDue)) : "5 quick questions"}</em></button>
-    <button type="button" className="tt t-ph" onClick={() => open("ph")}><Icon name="drop" size={24} /><strong>Check my saliva pH</strong><em>{lastPh ? (phDue.due ? "Due now" : dueWords(phDue)) : "2 minutes with a test strip"}</em></button>
-    <button type="button" className="tt t-learn" onClick={() => open(risk ? "riskresult" : "risk")}><Icon name="user" size={24} /><strong>What can affect my dry mouth</strong><em>{fx ? factorWords(fx) : "A few questions, about 2 minutes"}</em></button>
+    <button type="button" className="tt t-sip" onClick={() => open("sip")}><Icon name="chart" size={24} /><strong>{who ? `${who}'s` : "My"} {freqFor(every).short} mouth check</strong><em>{lastSip ? (sipDue.due ? "Due now" : dueWords(sipDue)) : "5 quick questions"}</em></button>
+    <button type="button" className="tt t-ph" onClick={() => open("ph")}><Icon name="drop" size={24} /><strong>Check {who ? `${who}'s` : "my"} saliva pH</strong><em>{lastPh ? (phDue.due ? "Due now" : dueWords(phDue)) : "2 minutes with a test strip"}</em></button>
+    <button type="button" className="tt t-learn" onClick={() => open(risk ? "riskresult" : "risk")}><Icon name="user" size={24} /><strong>What can affect {who ? `${who}'s` : "my"} dry mouth</strong><em>{fx ? factorWords(fx) : "A few questions, about 2 minutes"}</em></button>
   </>);
   const top = signed ? <PlanFrom plan={signed} onOpen={() => setSheet("clinician")} onSee={() => go("plan")} onTeam={() => setSheet("forteam")} />
     : (
@@ -253,19 +257,19 @@ export default function AppClin() {
         ))}
       </nav>
 
-      {sheet === "risk" && <RiskFlow last={risk} model={{ ...dryModel(fromProfile), Result: (p) => <SavedForDentist {...p} what="Dry mouth risk questions" /> }} next={next} onClose={close} onSave={addEntry} />}
-      {sheet === "teeth" && <RiskFlow last={teeth} next={next} onClose={close}
+      {sheet === "risk" && <RiskFlow last={risk} model={{ ...dryModel(fromProfile), Result: (p) => <SavedForDentist {...p} who={who} what="Dry mouth risk questions" /> }} who={who} next={next} onClose={close} onSave={addEntry} />}
+      {sheet === "teeth" && <RiskFlow last={teeth} who={who} next={next} onClose={close}
         onSave={(e) => { addEntry(e); const d = denturesFrom(e.answers); if (d) setProfile({ ...profile, fu: { ...(profile.fu || {}), dentures: { v: d, ts: e.ts } } }); }}
-        model={{ title: "Your teeth and gums", draftKey: "teethDraft", questions: (a) => teethQuestions(a), info: (q, o) => infoFor(q.id, o.v),
+        model={{ title: who ? `${who}'s teeth and gums` : "Your teeth and gums", draftKey: "teethDraft", questions: (a) => teethQuestions(a), info: (q, o) => infoFor(q.id, o.v),
           entry: (a, id) => ({ id: id || `t_${Date.now()}`, ts: Date.now(), kind: "teeth", answers: { ...a } }),
-          Result: (p) => <SavedForDentist {...p} what="Teeth and gums" /> }} />}
-      {sheet === "teethresult" && teeth && <SavedForDentist entry={teeth} what="Teeth and gums" onClose={close} onRedo={() => setSheet("teeth")} />}
-      {sheet === "riskresult" && risk && <SavedForDentist entry={risk} what="Dry mouth risk questions" onClose={close} onRedo={() => setSheet("risk")} />}
+          Result: (p) => <SavedForDentist {...p} who={who} what="Teeth and gums" /> }} />}
+      {sheet === "teethresult" && teeth && <SavedForDentist entry={teeth} who={who} what="Teeth and gums" onClose={close} onRedo={() => setSheet("teeth")} />}
+      {sheet === "riskresult" && risk && <SavedForDentist entry={risk} who={who} what="Dry mouth risk questions" onClose={close} onRedo={() => setSheet("risk")} />}
       {sheet === "freq" && (
-        <FrequencyPicker value={prefs.sipEvery} first={!!afterFreq} onClose={() => { setAfterFreq(null); close(); }}
+        <FrequencyPicker who={who} value={prefs.sipEvery} first={!!afterFreq} onClose={() => { setAfterFreq(null); close(); }}
           onPick={(d) => { setPrefs({ ...prefs, sipEvery: d }); setSheet(afterFreq); setAfterFreq(null); }} />
       )}
-      {sheet === "sip" && prefs.sipEvery && <SipFlow plain every={prefs.sipEvery} previous={lastSip} onClose={close} onSave={addEntry} next={next} />}
+      {sheet === "sip" && prefs.sipEvery && <SipFlow plain who={who} every={prefs.sipEvery} previous={lastSip} onClose={close} onSave={addEntry} next={next} />}
       {sheet === "remind" && <Reminder every={prefs.sipEvery || 7} onClose={close} />}
       {sheet === "logremind" && <LogReminder prefs={prefs} setPrefs={setPrefs} onClose={close} weekly={!activeTreatment(profile)} />}
       {sheet === "ph" && <PhFlow plain readings={phReadings(entries)} next={next} onClose={close} onSave={addEntry} onCare={close}

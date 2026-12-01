@@ -84,9 +84,18 @@ test("age and gender from Me replace those questions", () => {
   assert.deepEqual(profileAnswers({}, now), {});
 });
 
-test("pregnancy is in the health list for everyone; vomiting brings acid advice", () => {
+test("pregnancy and menopause show only where they can apply; vomiting brings acid advice", () => {
   for (const sex of ["f", "m", "x"]) assert.ok(!visibleRiskQuestions({ sex }).some((q) => q.id === "pregnant"));
-  const a = { sex: "m", conditions: ["pregnantSick"] };
+  const conds = (a) => visibleRiskQuestions(a).find((q) => q.id === "conditions").options.map((o) => o.v);
+  const purposes = (a) => visibleRiskQuestions(a).find((q) => q.id === "medFor").options.map((o) => o.v);
+  assert.ok(!conds({ sex: "m" }).some((v) => ["pregnant", "pregnantSick", "menopause"].includes(v)));
+  assert.ok(!purposes({ sex: "m" }).includes("menopause") && purposes({ sex: "m" }).includes("prostate"));
+  assert.ok(!purposes({ sex: "f" }).includes("prostate") && purposes({ sex: "f" }).includes("menopause"));
+  for (const sex of ["f", "nb", "diff", "x", undefined]) assert.ok(conds({ sex }).includes("pregnant") && conds({ sex }).includes("menopause"));
+  assert.ok(!conds({ sex: "f", age: "65" }).includes("pregnant") && conds({ sex: "f", age: "65" }).includes("menopause"));
+  // A pregnancy saved before gender was changed to man no longer counts.
+  assert.ok(!scoreRisk({ sex: "m", conditions: ["pregnant"] }).factors.some((f) => f.v === "pregnant"));
+  const a = { sex: "f", conditions: ["pregnantSick"] };
   const r = scoreRisk(a);
   assert.ok(r.factors.some((f) => f.v === "pregnantSick" && f.acid));
   const ids = riskAdvice(r, a).map((x) => x.id);
@@ -137,10 +146,10 @@ test("cannabis counts once, prescribed or not", () => {
   assert.equal(r.factors.filter((f) => f.v === "cannabis").length, 1);
 });
 
-test("conditions come first, and the medicine screen leads with them", () => {
+test("age and gender come first, then conditions, and the medicine screen leads with them", () => {
   const ids = visibleRiskQuestions({}).map((q) => q.id);
-  assert.equal(ids[0], "conditions");
-  assert.ok(ids.indexOf("medFor") < ids.indexOf("cancer") && ids.indexOf("cancer") < ids.indexOf("age"));
+  assert.deepEqual(ids.slice(0, 3), ["age", "sex", "conditions"]);
+  assert.ok(ids.indexOf("medFor") < ids.indexOf("cancer"));
   const mf = visibleRiskQuestions({ conditions: ["parkinsons", "heart"] }).find((q) => q.id === "medFor");
   assert.deepEqual(mf.options.slice(0, 2).map((o) => o.v), ["parkinsons", "bp"]);
   const sex = RISK_QUESTIONS.find((q) => q.id === "sex");

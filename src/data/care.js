@@ -135,7 +135,7 @@ export const CARE_TOPICS = [
     steps: [
       "Look for white or red patches, or a white or yellow coating on your tongue or cheeks.",
       "It can change your taste or cause bad breath.",
-      "Tell your team. Antifungal drops or gel usually clear it within 1 to 2 weeks — finish the full course.",
+      "Tell your team. Antifungal drops or gel usually clear it within 1 to 2 weeks. Finish the full course.",
       "Take warfarin or another blood thinner? Say so before you start. Miconazole gel can raise warfarin levels dangerously.",
       "Clean dentures every day and leave them out overnight.",
     ],
@@ -271,7 +271,7 @@ export const CARE_TOPICS = [
     steps: [
       "Have less sugar overall, and keep sweet and acidic food and drinks to mealtimes. Every snack starts a new acid attack.",
       "Go easy on soft drink, juice, sports drinks, wine and citrus.",
-      "Finish a meal with cheese or milk — they help neutralise acid.",
+      "Finish a meal with cheese or milk. They help neutralise acid.",
       "Chew sugar-free gum after meals to get saliva flowing.",
       "Don't suck sweets to ease a dry mouth. Use sugar-free gum or a saliva gel.",
     ],
@@ -327,7 +327,7 @@ export const CARE_TOPICS = [
 
   {
     id: "acid", icon: "shield", title: "After vomiting or reflux",
-    short: "Acid softens enamel — rinse first, brush later.",
+    short: "Acid softens enamel. Rinse first, brush later.",
     forYou: (c) => has(c, "conditions.reflux", "conditions.eating", "conditions.pregnantSick", "medTypes.glp1"),
     steps: [
       "Rinse straight away with water, or with 1 teaspoon of bicarbonate of soda in a cup of water to neutralise the acid.",
@@ -340,7 +340,7 @@ export const CARE_TOPICS = [
   },
   {
     id: "pregnancy", icon: "user", title: "Your mouth in pregnancy",
-    short: "Gums change and snacking increases — a little extra care helps.",
+    short: "Gums change and snacking increases. A little extra care helps.",
     forYou: (c) => has(c, "conditions.pregnant", "conditions.pregnantSick"),
     steps: [
       "Tell your dentist you're pregnant. Check-ups and most treatment are safe.",
@@ -380,7 +380,7 @@ export const CARE_TOPICS = [
     forYou: (c) => c.ph === "flag" || c.risk === "veryhigh" || (c.sip ?? 0) >= 11 || c.decay === "high" || c.decay === "veryhigh",
     steps: [
       "Tell your dentist you have a dry mouth or acidic saliva. Show them this app.",
-      "Ask how often to come in — often every 3 to 6 months when risk is high.",
+      "Ask how often to come in. It's often every 3 to 6 months when risk is high.",
       "Your dentist can test your saliva, apply fluoride varnish and find early decay.",
     ],
     refs: ["niceRecall", "featherstone2021", "gcSalivaCheck"],

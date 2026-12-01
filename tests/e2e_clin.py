@@ -33,7 +33,10 @@ async def main():
     assert "Let's check your dry mouth risk" in card and "isn't a diagnosis" in card, card
     assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
     await pg.locator(".setup-card .btn").click(); await pg.wait_for_timeout(400)
-    # Dry mouth questions
+    # Dry mouth questions: age and gender first (not filled in on the welcome screens here)
+    assert "Part 1 of" in await pg.locator(".sheet-count").inner_text()
+    await dlg.get_by_role("button", name="65 to 79", exact=True).click(); await pg.wait_for_timeout(400)
+    await dlg.get_by_role("button", name="Woman or female", exact=True).click(); await pg.wait_for_timeout(400)
     await btn("None of these").click(); await pg.wait_for_timeout(250)
     await dlg.get_by_role("button", name="Bladder urgency or leaking", exact=True).click(); await btn("Next").click(); await pg.wait_for_timeout(250)
     await btn("Skip").click(); await pg.wait_for_timeout(250)
@@ -41,9 +44,7 @@ async def main():
     for _ in range(3): await btn("None of these").click(); await pg.wait_for_timeout(250)
     await dlg.get_by_role("button", name="6 to 10", exact=True).click(); await pg.wait_for_timeout(400)
     await dlg.get_by_role("button", name="4 or more", exact=True).click(); await pg.wait_for_timeout(400)
-    await dlg.get_by_role("button", name="Less than 4 glasses", exact=True).click(); await pg.wait_for_timeout(400)
-    await dlg.get_by_role("button", name="65 to 79", exact=True).click(); await pg.wait_for_timeout(400)
-    await dlg.get_by_role("button", name="Woman or female", exact=True).click(); await pg.wait_for_timeout(600)
+    await dlg.get_by_role("button", name="Less than 4 glasses", exact=True).click(); await pg.wait_for_timeout(600)
     await text("risk saved"); await pg.screenshot(path=S + "2-risk-saved.png", full_page=True)
     body = await dlg.inner_text()
     assert "Saved" in body and "for your dentist" not in body and "What can affect a dry mouth" in body, body
@@ -71,6 +72,11 @@ async def main():
     assert "Your teeth and gums" in body and not re.search(r"\bpts\b|/100|risk", body, re.I), body
     await dlg.locator(".sheet-foot .btn.primary").click(); await pg.wait_for_timeout(400)
     # Care team, then the follow-up questions
+    # Setup shows the GP only (no cancer care here); the rest open with "Add more contacts".
+    assert await dlg.get_by_label("Phone").count() == 1, "setup asks for the GP first"
+    await pg.screenshot(path=S + "3c-team-setup.png")
+    await btn("Add more contacts").click(); await pg.wait_for_timeout(200)
+    assert await dlg.get_by_label("Phone").count() >= 5, "Add more contacts shows the rest"
     await dlg.get_by_label("Phone").nth(1).fill("07 5444 1234")
     await btn("Save and continue").click(); await pg.wait_for_timeout(500)
     n = 0

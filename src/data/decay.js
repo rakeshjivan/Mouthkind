@@ -34,7 +34,7 @@ export const DECAY_QUESTIONS = [
     hint: "Count any of your own teeth, including ones with fillings or crowns.",
     options: [
       { v: "yes", label: "Yes", pts: 0 },
-      { v: "none", label: "No — full dentures or implants only", pts: 0 },
+      { v: "none", label: "No, full dentures or implants only", pts: 0 },
     ],
   },
   {
@@ -44,10 +44,10 @@ export const DECAY_QUESTIONS = [
     options: [
       { v: "no", label: "No", pts: 0 },
       { v: "one", label: "Yes, once", as: "Decay or a filling in the last 3 years", pts: 12, floor: "high",
-        why: "Recent decay is the strongest sign that more is on the way — it shows the conditions for decay are there now.", refs: ["featherstone2021", "senneby2015"] },
+        why: "Recent decay is the strongest sign that more is on the way. It shows the conditions for decay are there now.", refs: ["featherstone2021", "senneby2015"] },
       { v: "more", label: "Yes, more than once", as: "Decay or fillings more than once in 3 years", pts: 16, floor: "high",
         why: "Repeated decay shows the balance in your mouth is tipped towards decay.", refs: ["featherstone2021", "senneby2015"] },
-      { v: "unsure", label: "Not sure — I haven't seen a dentist", as: "No recent check-up to know", pts: 4,
+      { v: "unsure", label: "Not sure, I haven't seen a dentist", as: "No recent check-up to know", pts: 4,
         why: "Decay is often painless at first, and people without regular check-ups have more untreated decay.", refs: ["clarkson1993", "hagman2021"] },
     ],
   },
@@ -68,7 +68,7 @@ export const DECAY_QUESTIONS = [
   {
     id: "brush", type: "one", section: "Cleaning", when: NAT,
     text: "How often do you brush with a fluoride toothpaste?",
-    hint: "Most toothpastes have fluoride — look for “sodium fluoride” or “ppm” on the tube.",
+    hint: "Most toothpastes have fluoride. Look for “sodium fluoride” or “ppm” on the tube.",
     options: [
       { v: "2", label: "Twice a day or more", pts: 0 },
       { v: "1", label: "Once a day", as: "Brushing with fluoride once a day", pts: 4,
@@ -100,7 +100,7 @@ export const DECAY_QUESTIONS = [
     text: "Do either of these apply to your gums?",
     options: [
       { v: "bleed", label: "My gums bleed when I brush or floss", hint: "Even a little, most days", as: "Gums bleed when brushing", pts: 3,
-        why: "Bleeding gums usually mean plaque is being left along the gumline — and plaque is one of the strongest predictors of decay, especially on roots.", refs: ["hayes2016", "ritter2010"] },
+        why: "Bleeding gums usually mean plaque is being left along the gumline, and plaque is one of the strongest predictors of decay, especially on roots.", refs: ["hayes2016", "ritter2010"] },
       { v: "perio", label: "A dentist or hygienist has told me I have gum disease", hint: "Also called periodontitis or periodontal disease", as: "Diagnosed with gum disease", pts: 2,
         why: "Gum disease makes the gums shrink back, exposing roots, which decay more easily than enamel.", refs: ["cortellini2018", "hayes2016"] },
     ],
@@ -118,7 +118,7 @@ export const DECAY_QUESTIONS = [
   {
     id: "dry", type: "one", section: "Saliva", when: (a, ctx) => NAT(a) && !ctx.dry,
     text: "Does your mouth often feel dry?",
-    hint: "Your dry mouth check gives a better answer — this question is skipped once you've done it.",
+    hint: "Your dry mouth check gives a better answer. This question is skipped once you've done it.",
     options: [
       { v: "no", label: "No", pts: 0 },
       { v: "some", label: "Sometimes", as: "Mouth sometimes dry", pts: 4,
@@ -283,11 +283,11 @@ export function decayPlan(result, answers = {}, { dry = false, acid = false } = 
 
   if (hi)
     out.push({ id: "hf", title: uses("hf") ? "Keep using your high-fluoride toothpaste" : "Switch to a high-fluoride toothpaste",
-      body: "Brush twice a day with a 5,000 ppm fluoride toothpaste instead of your usual one. Spit, don't rinse. It's a Pharmacist Only medicine in Australia — ask your pharmacist or dentist.",
+      body: "Brush twice a day with a 5,000 ppm fluoride toothpaste instead of your usual one. Spit, don't rinse. It's a Pharmacist Only medicine in Australia. Ask your pharmacist or dentist.",
       products: ["neutrafluor"], refs: ["featherstone2021", "chen2026"] });
   else
     out.push({ id: "paste", title: "Brush twice a day with fluoride toothpaste",
-      body: "Use a standard fluoride toothpaste (1,000 to 1,450 ppm) morning and night. Spit, don't rinse — the fluoride left on your teeth keeps working. If mint flavour or foaming agents (SLS) sting or bother you, OraNurse is an unflavoured, SLS-free alternative with everyday fluoride.",
+      body: "Use a standard fluoride toothpaste (1,000 to 1,450 ppm) morning and night. Spit, don't rinse. The fluoride left on your teeth keeps working. If mint flavour or foaming agents (SLS) sting or bother you, OraNurse is an unflavoured, SLS-free alternative with everyday fluoride.",
       products: ["oranurse"], refs: ["walsh2019"] });
 
   // Everyone with natural teeth: Tooth Mousse for daily prevention. Recommended with a moderate or

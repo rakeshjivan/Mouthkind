@@ -88,7 +88,7 @@ export function journey(p, now = Date.now(), { general = false } = {}) {
   ] });
   if (hasTx(p, "immuno")) out.cards.push({ id: "immuno", title: "Immunotherapy", when: "Any time during or after", items: [
     { t: "Immunotherapy can cause a dry mouth or dry eyes at any point, even months in. It's an immune side effect your team can treat.", refs: ["bitoun2024", "villa2024"] },
-    { t: "Tell your team early if your mouth or eyes become dry — don't wait for your next appointment." },
+    { t: "Tell your team early if your mouth or eyes become dry. Don't wait for your next appointment." },
   ] });
   if (hasTx(p, "rai")) out.cards.push({ id: "rai", title: "Radioactive iodine", when: "In the weeks after", items: [
     { t: "Radioactive iodine can make the salivary glands sore or swollen and the mouth dry, sometimes for good.", refs: ["sunavala2022"] },
@@ -135,12 +135,12 @@ function rtCard(p, now, stage) {
     { t: "Taste and saliva may start to change. This is expected.", refs: ["lalla2008"] },
     { t: "Start rinsing at least 4 times a day: ¼ teaspoon bicarbonate of soda in a cup of warm water. Swish, then spit.", refs: ["canberraHN", "elad2020"] },
     { t: "Keep brushing gently with a soft brush and mild fluoride toothpaste after meals and at bedtime.", refs: ["ccaMouth2025"] },
-    { t: "Do the daily mouth check — it takes 10 seconds and shows your team how you're going." },
+    { t: "Do the daily mouth check. It takes 10 seconds and shows your team how you're going." },
   ], next: "Soreness usually builds from about week 2 or 3 as the dose adds up." };
   if (s.stage === "during") return { ...base, when: `Week ${s.week} of ${s.of}`, items: [
     { t: "Soreness often builds now and can be worst towards the end of treatment. You're not doing anything wrong.", refs: ["lalla2008"] },
     { t: "Ask your team about pain relief, and take it before meals so eating is easier." },
-    { t: "Choose soft, moist foods — soup, yoghurt, custard, mashed vegetables. Avoid spicy, acidic, crunchy and very hot foods.", refs: ["ccaMouth2025"] },
+    { t: "Choose soft, moist foods: soup, yoghurt, custard, mashed vegetables. Avoid spicy, acidic, crunchy and very hot foods.", refs: ["ccaMouth2025"] },
     { t: "Keep rinsing and brushing gently, even when it's sore. A clean mouth heals better.", refs: ["elad2020"] },
     { t: "Use GC Dry Mouth Gel before meals and at bedtime if your mouth is dry." },
   ], next: "Soreness can stay at its worst for a week or two after the last treatment, then heals." };
@@ -151,8 +151,8 @@ function rtCard(p, now, stage) {
   ], next: "Dryness may slowly improve over months, but often doesn't fully go." };
   if (s.stage === "after") return { ...base, when: s.monthsAfter ? `About ${s.monthsAfter} month${s.monthsAfter === 1 ? "" : "s"} after` : "In the year after", items: [
     { t: "Dryness may improve slowly over months but often doesn't fully recover. Keep tracking it here." },
-    { t: "Use fluoride every day — high-fluoride toothpaste or trays — and GC Tooth Mousse™ Plus after brushing, morning and night. A dry mouth decays fast.", refs: ["nciPdqHp", "featherstone2021"] },
-    { t: "Check how wide you can open once a month. If it's getting harder, ask about jaw exercises — they help once stiffness starts.", refs: ["shao2020"] },
+    { t: "Use fluoride every day (high-fluoride toothpaste or trays) and GC Tooth Mousse™ Plus after brushing, morning and night. A dry mouth decays fast.", refs: ["nciPdqHp", "featherstone2021"] },
+    { t: "Check how wide you can open once a month. If it's getting harder, ask about jaw exercises. They help once stiffness starts.", refs: ["shao2020"] },
     { t: "See your dentist every 3 to 6 months." },
   ], always: ORN };
   return { ...base, when: "For life", items: [

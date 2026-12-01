@@ -7,6 +7,7 @@ import { Pick, TickRows } from "../components/kit.jsx";
 import { STAGES, TREATMENTS } from "../data/journey.js";
 import { infoFor } from "../data/optionInfo.js";
 import { GENDERS, ageFrom } from "../data/person.js";
+import { theirs } from "../lib/voice.js";
 
 export const SITUATIONS = [
   { v: "cancer", label: "I'm having, or have had, cancer treatment" },
@@ -35,6 +36,8 @@ export function Welcome({ profile, onDone }) {
     : at === "tx" ? (p.treatments || []).length > 0 : at === "dates" ? p.stage != null : true;
   // The patient's details. For a carer, firstName is the person they care for.
   const setName = (v) => set({ firstName: v, name: v, ...(p.carer ? { carerFor: v } : {}) });
+  // A carer's screens name the person they care for ("What brings Margaret here?").
+  const them = p.carer ? (p.firstName || p.carerFor || "").trim() || null : null;
   return (
     <div className="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Mouthkind: Dry Mouth Tracker">
       <div className="welcome-in">
@@ -56,7 +59,7 @@ export function Welcome({ profile, onDone }) {
         {at === "about" && (<>
           <h2 className="q">{p.carer ? "About the person you care for" : "About you"}</h2>
           {p.carer
-            ? <div className="carer-note"><Icon name="info" size={18} /><p><b>Enter their details, not yours.</b> {EDITION === "compliant" ? "Everything in the app — the diary, scores and records — is about them." : "Everything in the app — the checks, results and plan — is about them."}</p></div>
+            ? <div className="carer-note"><Icon name="info" size={18} /><p><b>Thanks for helping them.</b> Please enter their details here, not yours. {EDITION === "compliant" ? "Their diary, scores and records in the app will all be about them." : "The checks, results and plan in the app will all be about them, and the questions will use their name."}</p></div>
             : <p className="lede tight">{EDITION === "compliant" ? "All optional. Used only on the summary for your care team." : "Your age and gender are used in your risk checks, so you won't be asked again."}</p>}
           <div className="field-row">
             <label className="field"><span>{p.carer ? "Their first name" : "First name"}</span>
@@ -79,22 +82,22 @@ export function Welcome({ profile, onDone }) {
         </>)}
 
         {at === "why" && (<>
-          <h2 className="q">{p.carer ? `What brings ${p.firstName || "them"} here?` : "What brings you here?"}</h2>
+          <h2 className="q">{p.carer ? `What brings ${them || "them"} here?` : "What brings you here?"}</h2>
           <p className="lede tight">Tick all that apply.</p>
-          <TickRows options={SITUATIONS} value={p.situation || []} onChange={(v) => set({ situation: v })} />
+          <TickRows options={p.carer ? SITUATIONS.map((o) => ({ ...o, label: theirs(o.label) })) : SITUATIONS} value={p.situation || []} onChange={(v) => set({ situation: v })} />
         </>)}
 
         {at === "tx" && (<>
-          <h2 className="q">{p.carer ? `Which treatments has ${p.carerFor || "the person you care for"} had, are they having or are they due to have?` : "Which treatments have you had, are having or are due to have?"}</h2>
+          <h2 className="q">{p.carer ? `Which treatments has ${them || "the person you care for"} had, are they having or are they due to have?` : "Which treatments have you had, are having or are due to have?"}</h2>
           <p className="lede tight">Tick all that apply.</p>
           <TickRows options={TREATMENTS} value={p.treatments || []} info={(o) => infoFor("tx", o.v)} onChange={(v) => set({ treatments: v })} />
         </>)}
 
         {at === "dates" && (<>
-          <h2 className="q">Where are you up to?</h2>
+          <h2 className="q">{p.carer ? `Where is ${them || "the person you care for"} up to?` : "Where are you up to?"}</h2>
           <Pick options={STAGES} value={p.stage} onPick={(v) => set({ stage: v })} />
           {(rt || chemo) && <h3 className="dates-h">Treatment dates</h3>}
-          {(rt || chemo) && <p className="dates-note">They let the app tell you which days to watch.</p>}
+          {(rt || chemo) && <p className="dates-note">{p.carer ? `They let the app show you which days to watch for ${them || "them"}.` : "They let the app tell you which days to watch."}</p>}
           {rt && (
             <div className="field-row dates-row">
               <label className="field"><span>Radiotherapy start date <em>(optional)</em></span>

@@ -219,18 +219,18 @@ export function LiteSummary({ entries, profile, onClose }) {
   const fullName = [profile.firstName ?? profile.name, profile.lastName].filter(Boolean).join(" ").trim();
   const diary = diaryOf(entries).slice(-14).reverse();
   const sips = sipsOf(entries).slice(-12).reverse(), phs = phsOf(entries).slice(-12).reverse();
-  const yn = (v) => (v == null ? "—" : String(v));
+  const yn = (v) => (v == null ? "–" : String(v));
   return (
     <Sheet title="Summary for your care team" onClose={onClose}
       footer={<button className="btn primary big" onClick={() => window.print()}><Icon name="doc" /> Print or save as PDF</button>}>
       <article className="report2">
-        <h1>Mouth diary and dry mouth records{fullName ? ` — ${fullName}` : ""}</h1>
+        <h1>Mouth diary and dry mouth records{fullName ? `: ${fullName}` : ""}</h1>
         {profile.dob && <p className="rep-meta">Date of birth {fmtDate(new Date(`${profile.dob}T00:00:00`).getTime())}</p>}
         <p className="rep-meta">Prepared {fmtDate(Date.now())} with Mouthkind. Patient-reported, not interpreted.</p>
         <section><h2>Mouth diary (last 14 entries)</h2>
           {diary.length ? <div className="rep-scroll" tabIndex={0} role="region" aria-label="Mouth diary entries"><table><thead><tr><th>Date</th><th>Dryness</th><th>Pain</th><th>Eating</th><th>Sores</th><th>Teeth/gums</th></tr></thead>
             <tbody>{diary.map((d) => <tr key={d.id}><td>{fmtDate(d.ts)}</td><td>{yn(d.dryness)}</td><td>{yn(d.pain)}</td><td>{yn(d.eat)}</td><td>{yn(d.sores)}</td>
-              <td>{teethFlags(d).map((v) => TEETH_FLAGS.find((f) => f.v === v)?.label).join(", ") || "—"}</td></tr>)}</tbody></table></div> : <p>None recorded.</p>}
+              <td>{teethFlags(d).map((v) => TEETH_FLAGS.find((f) => f.v === v)?.label).join(", ") || "–"}</td></tr>)}</tbody></table></div> : <p>None recorded.</p>}
         </section>
         <section><h2>Dry mouth assessment (5–15)</h2>
           {sips.length ? <table><thead><tr><th>Date</th><th>Score</th><th>Recall</th></tr></thead>

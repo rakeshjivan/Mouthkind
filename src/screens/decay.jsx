@@ -84,7 +84,7 @@ export function DecayResult({ entry, onClose, onRedo, onShop, next }) {
         {onShop && !r.noTeeth && <button className="btn primary big" onClick={onShop}><Icon name="cart" /> See these products</button>}
       </section>}
 
-      <p className="disclaimer"><Icon name="info" size={16} /> This is a screening check, based on the CAMBRA approach and using only questions you can answer yourself. Even the best-tested decay risk tools are only moderately accurate, so your dentist's examination and X-rays come first. It isn't a diagnosis — your dentist can find decay you can't see or feel.</p>
+      <p className="disclaimer"><Icon name="info" size={16} /> This is a screening check, based on the CAMBRA approach and using only questions you can answer yourself. Even the best-tested decay risk tools are only moderately accurate, so your dentist's examination and X-rays come first. It isn't a diagnosis. Your dentist can find decay you can't see or feel.</p>
       <Sources refs={[...new Set([...refs, "hasyim2026", "hayes2017"])]} />
     </Sheet>
   );
