@@ -106,8 +106,7 @@ export function Shop({ forYou = [], mineLabel = "Recommended for you", kind }) {
     <div className="screen shop2">
       <header className="hero"><h1 className="display">Shop</h1></header>
       {SHOP_URL ? (
-        <div className="soft-note shop-soon"><p className="shop-intro">Products that help a dry or acidic mouth and protect your teeth.</p>
-          <p>Available in Australia. Each button opens the seller's website.</p>
+        <div className="soft-note shop-soon"><p className="shop-intro">View and shop for products available in Australia that help a dry or acidic mouth and protect your teeth. Each button opens the seller's website.</p>
           <p className="shop-statement">ALWAYS READ THE LABEL AND FOLLOW THE DIRECTIONS FOR USE.</p></div>
       ) : (
         <p className="soft-note shop-soon">Online ordering is coming soon. In the meantime, ask your pharmacy or dentist for these products.</p>
