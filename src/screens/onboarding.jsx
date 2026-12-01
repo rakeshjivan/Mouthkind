@@ -30,7 +30,9 @@ export function Welcome({ profile, onDone }) {
   const rt = (p.treatments || []).includes("rt_hn");
   const chemo = (p.treatments || []).some((t) => t === "chemo" || t === "transplant");
 
-  const canNext = at === "who" ? p.carer != null : at === "why" ? (p.situation || []).length > 0 : true;
+  // No Skip in the welcome questions: each screen needs an answer (dates stay optional).
+  const canNext = at === "who" ? p.carer != null : at === "why" ? (p.situation || []).length > 0
+    : at === "tx" ? (p.treatments || []).length > 0 : at === "dates" ? p.stage != null : true;
   // The patient's details. For a carer, firstName is the person they care for.
   const setName = (v) => set({ firstName: v, name: v, ...(p.carer ? { carerFor: v } : {}) });
   return (
@@ -39,7 +41,7 @@ export function Welcome({ profile, onDone }) {
         <div className="welcome-top">
           {step > 0 ? <button className="icon-btn" onClick={() => setStep(step - 1)} aria-label="Back"><Icon name="back" /></button> : <span />}
           <div className="pips" aria-hidden="true">{steps.map((s, i) => <span key={s} className={i <= step ? "on" : ""} />)}</div>
-          {!["who", "about", "why"].includes(at) ? <button className="link-btn" onClick={finish}>Skip</button> : <span />}
+          <span />
         </div>
 
         {at === "who" && (<>
