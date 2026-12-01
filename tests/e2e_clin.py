@@ -32,7 +32,9 @@ async def main():
     card = await pg.locator(".setup-card").inner_text()
     assert "Let's check your dry mouth risk" in card and "isn't a diagnosis" in card, card
     assert await pg.locator(".helpbar").count() == 0, "Call my team and When to worry come after setup"
-    assert await pg.locator(".basics-box").count() == 0, "Dry mouth basics come after setup"
+    assert await pg.locator(".basics-box").count() == 1, "Dry mouth basics come first, before the risk check"
+    order = await pg.evaluate("() => { const b = document.querySelector('.basics-box'), c = document.querySelector('.setup-card'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); }")
+    assert order, "basics sit above the setup card"
     await pg.locator("nav.tabbar").get_by_text("Learn", exact=True).click(); await pg.wait_for_timeout(300)
     assert "Your situation" not in await pg.locator("main").inner_text(), "no situations before any answers"
     await pg.locator("nav.tabbar").get_by_text("Today", exact=True).click(); await pg.wait_for_timeout(300)
