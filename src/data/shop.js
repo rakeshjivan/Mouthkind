@@ -42,6 +42,13 @@ export const SHOP_KINDS = {
   creme: { label: "Calcium and phosphate tooth cremes", ids: ["gc-tm", "gc-tmp"] },
   paste: { label: "Toothpastes", ids: ["oranurse", "neutrafluor", "neutrafluor-plus"] },
 };
+/** The Shop's sections, by what people need, in this order. */
+export const SHOP_GROUPS = [
+  { id: "gel", label: "Moisten a dry mouth", short: "Saliva gels", ids: ["gc-dmg"] },
+  { id: "creme", label: "Protect your teeth", short: "Tooth cremes", ids: ["gc-tmp", "gc-tm"] },
+  { id: "paste", label: "Toothpastes", short: "Toothpastes", ids: ["neutrafluor", "neutrafluor-plus", "oranurse"] },
+  { id: "brush", label: "Soft toothbrushes", short: "Toothbrushes", ids: ["sensodyne-brush", "colgate-slimsoft", "colgate-gentle"] },
+];
 export const SHOP_PRODUCTS = ["gc-dmg", "gc-tmp", "gc-tm", "neutrafluor", "neutrafluor-plus", "oranurse", "sensodyne-brush", "colgate-slimsoft", "colgate-gentle"];
 // What each product has from Learn's "What to look for" lists, in the same words, so the
 // general information and the Shop line up without Learn naming a brand. Keep these to what
