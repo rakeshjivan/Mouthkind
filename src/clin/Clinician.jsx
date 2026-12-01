@@ -64,7 +64,7 @@ export const clinWhy = (t = "") => t
   .replace(/\bYou\b/g, "Patient").replace(/\byou\b/g, "they");
 
 /** `options` from buildOptions(model); `ctx` from careContext, for the Learn topics. */
-export function ClinicianSheet({ profile, setProfile, entries, options, ctx, onClose }) {
+export function ClinicianSheet({ profile, setProfile, entries, options, ctx, onClose, onReport }) {
   const signed = profile.clinPlan;
   const last = profile.clinBy || signed?.by || {};
   const [step, setStep] = useState("confirm");
@@ -226,6 +226,7 @@ export function ClinicianSheet({ profile, setProfile, entries, options, ctx, onC
         <p className="soft-note">Signing as {by.name.trim()}, {by.profession}, {by.ahpra.trim().toUpperCase()}.</p>
       </section>
       {sent === "mail" && <p className="soft-note">Your mail app should open with the findings. Add the address to send them.</p>}
+      {onReport && <p className="soft-note">Something in this view seems wrong, or a patient had a problem with a product? <button type="button" className="link-btn" onClick={onReport}>Report a problem or adverse event</button></p>}
     </Sheet>
   );
 }

@@ -144,3 +144,13 @@ test("dry mouth basics are the same for everyone and become ticks only when chos
   const r = basicsRoutine(["gel", "water"]);
   assert.deepEqual(r.map((x) => x.id), ["day.basic-water", "day.basic-gel", "night.basic-gel"]);
 });
+
+test("problem reports point to the TGA, and patient screens carry no maker's name", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../src/screens/report.jsx", import.meta.url), "utf8");
+  assert.match(src, /tga\.gov\.au\/safety\/report-problem/);
+  for (const f of ["../src/clin/AppClin.jsx", "../src/screens/me.jsx", "../src/lite/AppLite.jsx"])
+    assert.ok(!/Jivan|Rakesh/.test(fs.readFileSync(new URL(f, import.meta.url), "utf8")), f);
+  const shop = fs.readFileSync(new URL("../src/screens/shop.jsx", import.meta.url), "utf8");
+  assert.match(shop, /ASK YOUR PHARMACIST ABOUT THIS PRODUCT/);
+});

@@ -60,7 +60,7 @@ export function Welcome({ profile, onDone }) {
           <h2 className="q">{p.carer ? "About the person you care for" : "About you"}</h2>
           {p.carer
             ? <div className="carer-note"><Icon name="info" size={18} /><p><b>Thanks for helping them.</b> Please enter their details here, not yours. {EDITION === "compliant" ? "Their diary, scores and records in the app will all be about them." : "The checks, results and plan in the app will all be about them, and the questions will use their name."}</p></div>
-            : <p className="lede tight">{EDITION === "compliant" ? "All optional. Used only on the summary for your care team." : "Your age and gender are used in your risk checks, so you won't be asked again."}</p>}
+            : <p className="lede tight">{EDITION === "compliant" ? "All optional. Used only on the summary for your care team." : "Your age and gender are used in the questions, so you won't be asked again."}</p>}
           <div className="field-row">
             <label className="field"><span>{p.carer ? "Their first name" : "First name"}</span>
               <input value={p.firstName || ""} onChange={(e) => setName(e.target.value)} autoComplete={p.carer ? "off" : "given-name"} placeholder={p.carer ? "e.g. Margaret" : ""} /></label>
