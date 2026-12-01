@@ -1953,3 +1953,22 @@ html, body { font-feature-settings: "cv05" 1, "cv08" 1; }
 .basics-acts .btn.small { padding: 8px 14px; min-height: 0; display: inline-flex; gap: 6px; align-items: center; }
 .report-details { font-size: calc(13px * var(--s)); color: var(--ink2); background: var(--soft); border-radius: 10px; padding: 8px 10px; word-break: break-word; }
 .selectable { user-select: text; -webkit-user-select: text; }
+
+/* Shop: grouped, compact cards; full detail and Buy on the product's own screen */
+.shop-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.shop-jump .chip { font-weight: 600; }
+.shop-group { scroll-margin-top: calc(12px + env(safe-area-inset-top, 0px)); }
+.shop-card { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; width: 100%; text-align: left; border: 0; border-radius: 20px; padding: 14px; margin: 0 0 10px; cursor: pointer; font: inherit; color: var(--ink); background: var(--card); box-shadow: var(--shadow); }
+.shop-card[class*="tone-"] { background: var(--tbg); box-shadow: none; }
+.shop-card-img { width: 84px; height: 84px; border-radius: 14px; background: #fff; display: grid; place-items: center; overflow: hidden; }
+.shop-card-img .pimg { width: 78px; height: 78px; background: #fff; }
+.shop-card-img .pimg.ph-tile { border-radius: 12px; font-size: 12px; }
+.shop-card-text { display: grid; gap: 4px; min-width: 0; }
+.shop-card-text strong { font-family: var(--display); font-size: calc(17px * var(--s)); line-height: 1.25; }
+.shop-card-text em { font-style: normal; color: var(--ink2); font-size: calc(14px * var(--s)); line-height: 1.35; }
+.shop-card-meets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.shop-card-meets i { font-style: normal; display: inline-flex; align-items: center; gap: 4px; background: var(--card); border-radius: 999px; padding: 3px 9px; font-size: calc(12.5px * var(--s)); font-weight: 600; color: var(--tfg, var(--accent)); }
+.shop-card-meets i.more { color: var(--ink2); font-weight: 500; }
+.shop-card .shop-statement { margin: 4px 0 0; }
+.shop-card-go { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-weight: 700; color: var(--tfg, var(--accent)); }
+.shop-group.focus > h2 { color: var(--accent); }

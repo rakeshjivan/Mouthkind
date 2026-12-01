@@ -162,6 +162,12 @@ async def main():
         await pg.screenshot(path=S + "4-records.png", full_page=True)
       if t == "Shop":
         await pg.screenshot(path=S + "4e-shop.png", full_page=True)
+        assert await pg.locator(".shop-card").count() == 9 and await pg.locator(".shop-jump .chip").count() == 4
+        assert await pg.locator(".shop-card", has_text="NeutraFluor").first.locator(".shop-statement").inner_text() == "ASK YOUR PHARMACIST ABOUT THIS PRODUCT"
+        await pg.locator(".shop-card").first.click(); await pg.wait_for_timeout(300)
+        sd = await dlg.inner_text(); assert "Buy" in sd and "ALWAYS READ THE LABEL" in sd, sd
+        await pg.screenshot(path=S + "4g-shop-product.png")
+        await dlg.get_by_role("button", name="Close").first.click(); await pg.wait_for_timeout(200)
     await pg.click('nav >> text="Learn"'); await pg.wait_for_timeout(200); await text("learn unsigned")
     main = await pg.locator("main").inner_text()
     assert all(x in main for x in ["Start here", "What a dry mouth does", "Protecting your teeth", "Easing the dryness", "What's bothering you?", "Your situation"])
