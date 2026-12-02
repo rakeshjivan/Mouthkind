@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Gauge, Icon, PhInput, Sheet, Sources } from "../components/ui.jsx";
 import { Pick, ScoreScale, scoreTone } from "../components/kit.jsx";
 import { SIP_OPTIONS, SIP_QUESTIONS, phColor, sipLevel } from "../data/clinical.js";
-import { PH_STEPS, PH_WINDOW, phPattern, phZone } from "../data/ph.js";
+import { PH_STEPS, PH_WINDOW, phPattern, phZone, PH_SAY } from "../data/ph.js";
 import { FREQUENCIES, freqFor, reminderIcs } from "../data/schedule.js";
 import { downloadText } from "../lib/store.js";
 
@@ -150,9 +150,9 @@ export function PhFlow({ readings: atOpen, onClose, onSave, onCare, followUp, ne
         <div className={`ph-saved ${z.tone}`}>
           <span className="ph-big-swatch" style={{ background: phColor(saved.ph) }} />
           <p className="ph-big">pH {saved.ph.toFixed(1)}</p>
-          <p className="ph-zone">{z.label}</p>
+          {(plain ? PH_SAY[z.id] : z.label) && <p className="ph-zone">{plain ? PH_SAY[z.id] : z.label}</p>}
         </div>
-        {plain ? <p className="lede">Saved to your records. The colour zones are the ones printed on saliva pH test strips; your dentist can tell you what your results mean for you.</p> : pat.level === "flag" ? (
+        {plain ? <p className="lede">Saved to your records. The colours are the ones printed on pH test strips: red means acid and green means neutral. Your dentist can tell you what your results mean for you.</p> : pat.level === "flag" ? (
           <div className="alert-x red">
             <strong>Your saliva has been acidic in {pat.acid} of your last {pat.n} tests.</strong>
             <p>Saliva that stays acidic lets acid-loving bacteria take over and strips minerals from your teeth, even if your mouth doesn't feel dry. Book a dentist visit and show them these results. Until then, follow the steps in Care: protect your teeth, and keep sugar and acid to mealtimes.</p>

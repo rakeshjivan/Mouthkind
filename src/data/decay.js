@@ -100,7 +100,7 @@ export const DECAY_QUESTIONS = [
     text: "Do either of these apply to your gums?",
     options: [
       { v: "bleed", label: "My gums bleed when I brush or floss", hint: "Even a little, most days", as: "Gums bleed when brushing", pts: 3,
-        why: "Bleeding gums usually mean plaque is being left along the gumline, and plaque is one of the strongest predictors of decay, especially on roots.", refs: ["hayes2016", "ritter2010"] },
+        why: "Bleeding gums usually mean plaque is being left along the gumline. Plaque is one of the strongest signs that decay is likely, especially on roots.", refs: ["hayes2016", "ritter2010"] },
       { v: "perio", label: "A dentist or hygienist has told me I have gum disease", hint: "Also called periodontitis or periodontal disease", as: "Diagnosed with gum disease", pts: 2,
         why: "Gum disease makes the gums shrink back, exposing roots, which decay more easily than enamel.", refs: ["cortellini2018", "hayes2016"] },
     ],

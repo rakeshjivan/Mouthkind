@@ -2065,3 +2065,12 @@ h2.q { text-wrap: balance; }
 @keyframes mk-float { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
 .welcome-brand { font-size: calc(20px * var(--s)); margin: 0 0 6px; }
 @media (prefers-reduced-motion: reduce) { .welcome-hero .brand-mark { animation: none; } }
+
+/* Add to home screen, once, after setup */
+.install-hint { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 16px 16px 12px; margin: 0 0 14px; display: grid; gap: 8px; }
+.install-hint strong { font-size: var(--fs-title); padding-right: 36px; }
+.install-hint p { margin: 0; color: var(--ink2); line-height: 1.4; }
+.install-x { position: absolute; top: 8px; right: 8px; }
+.install-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; line-height: 1.4; }
+.ios-share { display: inline-grid; place-items: center; vertical-align: -3px; width: 24px; height: 22px; border: 1px solid var(--line); border-radius: 6px; color: var(--accent); }
+.install-hint .link-btn, .install-hint .btn { justify-self: start; }

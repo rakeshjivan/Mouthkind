@@ -1,6 +1,8 @@
+import { openBack } from "../lib/back.js";
 import { externalClick } from "../lib/external.js";
 import { useEffect, useRef } from "react";
-import { PH_VALUES, phColor, phBand, SIP_LEVELS, sipLevel } from "../data/clinical.js";
+import { phSay } from "../data/ph.js";
+import { PH_VALUES, phColor, SIP_LEVELS, sipLevel } from "../data/clinical.js";
 import { REFS } from "../data/references.js";
 
 // ─── Icons (inline, stroke-based) ──────────────────────────────────────────
@@ -32,6 +34,7 @@ const P = {
   calendar: ["M8 2v4", "M16 2v4", "M3 10h18", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"],
   jaw: ["M3.5 8.5c2.8-2.2 14.2-2.2 17 0-.8 7-4.4 11.5-8.5 11.5S4.3 15.5 3.5 8.5z", "M12 10.5v6.5", "m9.8 12.4 2.2-2.2 2.2 2.2", "m9.8 15.1 2.2 2.2 2.2-2.2"],
   moon: ["M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"],
+  share: ["M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8", "M16 6l-4-4-4 4", "M12 2v13"],
   sparkle: ["M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z", "M19 3v4", "M17 5h4"],
   users: ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z", "M22 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"],
   clipboard: ["M9 2h6a1 1 0 0 1 1 1v2H8V3a1 1 0 0 1 1-1z", "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2", "m9 14 2 2 4-4"],
@@ -103,13 +106,13 @@ export function Scale({ value, onPick, low, high, label }) {
 export function PhInput({ value, onPick, readOnly }) {
   const idx = value == null ? -1 : PH_VALUES.indexOf(value);
   const step = (d) => onPick(PH_VALUES[idx < 0 ? (d > 0 ? 0 : 14) : Math.min(14, Math.max(0, idx + d))]);
-  const groups = [["Highly acidic", PH_VALUES.slice(0, 5)], ["Moderately acidic", PH_VALUES.slice(5, 9)], ["Healthy", PH_VALUES.slice(9)]];
+  const groups = [["acid", "Acid", PH_VALUES.slice(0, 5)], ["mid", "", PH_VALUES.slice(5, 9)], ["neutral", "Neutral", PH_VALUES.slice(9)]];
   return (
     <div>
       <div className="ph-card">
-        {groups.map(([name, vals]) => (
-          <div key={name} className="ph-group">
-            <div className="ph-label">{name}</div>
+        {groups.map(([id, name, vals]) => (
+          <div key={id} className="ph-group">
+            {name && <div className="ph-label">{name}</div>}
             <div className="ph-row">
               {vals.map((v) => (
                 <button key={v} type="button" disabled={readOnly} onClick={() => onPick?.(v)}
@@ -127,7 +130,7 @@ export function PhInput({ value, onPick, readOnly }) {
           <button type="button" onClick={() => step(-1)} aria-label="Lower pH"><Icon name="minus" /></button>
           <div className="stepper-val">
             <strong style={{ color: value == null ? "var(--ink3)" : phColor(value) }}>{value == null ? "–" : value.toFixed(1)}</strong>
-            <span>{value == null ? "Tap the colour your strip turned" : phBand(value)}</span>
+            <span>{value == null ? "Tap the colour your strip turned" : phSay(value) || "\u00a0"}</span>
           </div>
           <button type="button" onClick={() => step(1)} aria-label="Raise pH"><Icon name="plus" /></button>
         </div>
@@ -142,6 +145,10 @@ export function Sheet({ title, onClose, onBack, progress, children, footer, tone
   const bodyRef = useRef(null);
   // A new question (or step) always opens at the top.
   useEffect(() => { bodyRef.current?.scrollTo?.(0, 0); }, [progress?.at, title]);
+  // The phone's Back gesture closes this sheet rather than leaving the app.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => openBack(() => closeRef.current()), []);
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", onKey);
